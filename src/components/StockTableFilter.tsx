@@ -530,7 +530,7 @@ export default function Filter({
                   </th>
                   <th
                     onClick={() => handleSort(`yield_${selectedPeriod}` as keyof StockWithPrice)}
-                    className="py-2.5 px-1 sm:px-6 text-right cursor-pointer hover:bg-dark-surface-hover transition-colors w-13.5 sm:w-28"
+                    className="py-2.5 px-2 sm:px-6 text-right cursor-pointer hover:bg-dark-surface-hover transition-colors w-20 sm:w-28"
                   >
                     <div className="flex flex-col items-end leading-tight">
                       <span className="whitespace-nowrap">수익률</span>
@@ -581,7 +581,7 @@ export default function Filter({
                            </div>
                          </div>
                        </td>
-                       <td className={`py-2.5 px-1 sm:px-6 text-right align-middle truncate tabular-nums ${yieldStyle.colorClass}`}>
+                       <td className={`py-2.5 px-2 sm:px-6 text-right align-middle whitespace-nowrap tabular-nums ${yieldStyle.colorClass}`}>
                          {yieldStyle.text}
                        </td>
                      </tr>
