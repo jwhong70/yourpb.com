@@ -193,9 +193,11 @@ export default function MacroClientPage({ data, brief, isLoggedIn = false }: Cli
     if (activeMain === id) {
       setActiveMain(null);
       setActiveSub(null);
+      setOpenCharts(new Set());
     } else {
       setActiveMain(id);
       setActiveSub(null);
+      setOpenCharts(new Set());
     }
   };
 
@@ -635,7 +637,10 @@ export default function MacroClientPage({ data, brief, isLoggedIn = false }: Cli
               return (
                 <div key={sub.id} className="cv-section flex flex-col border border-black/10 rounded-none overflow-hidden bg-[#FAF9F5]">
                   <button
-                    onClick={() => setActiveSub(isSubSelected ? null : sub.id)}
+                    onClick={() => {
+                      setActiveSub(isSubSelected ? null : sub.id);
+                      setOpenCharts(new Set());
+                    }}
                     className={`flex justify-between items-center p-3.5 sm:p-4 text-left transition-colors duration-200 ${isSubSelected ? 'bg-amber-50/60' : 'hover:bg-black/5'
                       }`}
                   >
