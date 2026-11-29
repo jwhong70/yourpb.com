@@ -257,7 +257,7 @@ export default function Header({ initialUser }: HeaderProps) {
                 <div className="text-[11px] font-bold text-gray-400 uppercase tracking-wider px-0.5">
                   Guide &amp; Insights
                 </div>
-                <div className="bg-white border border-black/10 divide-y divide-black/10">
+                <div className="bg-white border border-black/10">
                   {[
                     { name: '선행학습실', href: '/learning' },
                     { name: '행동 편향 진단', href: '/diagnosis' },
@@ -270,7 +270,7 @@ export default function Header({ initialUser }: HeaderProps) {
                         href={item.href}
                         prefetch={true}
                         onClick={() => setIsMobileMenuOpen(false)}
-                        className={`flex items-center justify-between px-3.5 py-3 min-h-[44px] text-sm font-bold transition-colors ${
+                        className={`flex items-center justify-between px-3.5 py-3 min-h-[44px] border-b border-black/10 last:border-b-0 text-sm font-bold transition-colors ${
                           isActive
                             ? 'bg-[#FFF7ED] text-[#9A3412]'
                             : 'text-gray-800 hover:bg-gray-50'
