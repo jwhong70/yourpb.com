@@ -59,7 +59,7 @@ interface ClientPageProps {
 }
 
 // 신호등 컴포넌트 (Premium Pulse Glow 효과 탑재)
-function TrafficLight({ value, label, isParentSelected = false }: { value: number | null; label: string; isParentSelected?: boolean }) {
+function TrafficLight({ value, label }: { value: number | null; label: string }) {
   if (value === null) {
     return (
       <div className="flex flex-col items-center gap-0.5">
@@ -93,7 +93,7 @@ function TrafficLight({ value, label, isParentSelected = false }: { value: numbe
 }
 
 // 2구 신호등 세트 컴포넌트
-function SignalBadge({ signal, isParentSelected = false }: { signal?: SignalState | null; isParentSelected?: boolean }) {
+function SignalBadge({ signal }: { signal?: SignalState | null }) {
   if (!signal) return null;
 
   if (signal.isText) {
@@ -135,8 +135,8 @@ function SignalBadge({ signal, isParentSelected = false }: { signal?: SignalStat
 
   return (
     <div className="flex items-center gap-1 md:gap-1.5 bg-transparent py-0.5 px-1 md:px-1.5 rounded-none backdrop-blur-md shrink-0">
-      <TrafficLight value={signal.prev} label="MOM" isParentSelected={isParentSelected} />
-      <TrafficLight value={signal.yoy} label="YOY" isParentSelected={isParentSelected} />
+      <TrafficLight value={signal.prev} label="MOM" />
+      <TrafficLight value={signal.yoy} label="YOY" />
     </div>
   );
 }
@@ -606,7 +606,7 @@ export default function MacroClientPage({ data, brief, isLoggedIn = false }: Cli
                   Category 0{cat.id}
                 </span>
                 {/* 대분류 신호등 표시 */}
-                <SignalBadge signal={cat.signal} isParentSelected={isSelected} />
+                <SignalBadge signal={cat.signal} />
               </div>
 
               <div className="mt-6 md:mt-8 flex items-center justify-between gap-1 w-full">

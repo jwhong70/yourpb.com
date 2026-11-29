@@ -1,7 +1,6 @@
 import React from 'react';
 import { notFound } from 'next/navigation';
 import {
-  ArrowLeft,
   Award,
 } from 'lucide-react';
 
