@@ -4,7 +4,7 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
-import { Menu, X, LogIn, LogOut, Award } from 'lucide-react';
+import { Menu, X, LogIn, LogOut, Award, ChevronRight } from 'lucide-react';
 import { signOut } from '@/app/actions/auth';
 
 interface HeaderProps {
@@ -38,9 +38,10 @@ export default function Header({ initialUser }: HeaderProps) {
   ];
 
   return (
-    <header
-      className="fixed top-0 left-0 w-full z-50 bg-[#F9F8F6]/95 backdrop-blur-md border-b border-black/10 py-3.5 transition-all duration-300 shadow-[0_2px_12px_rgba(0,0,0,0.04)]"
-    >
+    <>
+      <header
+        className="fixed top-0 left-0 w-full z-50 bg-[#F9F8F6]/95 backdrop-blur-md border-b border-black/10 py-3.5 transition-all duration-300 shadow-[0_2px_12px_rgba(0,0,0,0.04)]"
+      >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-14">
           {/* 로고 영역 */}
@@ -129,90 +130,183 @@ export default function Header({ initialUser }: HeaderProps) {
           </div>
 
           {/* 모바일 햄버거 버튼 */}
-          <div className="flex lg:hidden items-center gap-2">
+          <div className="flex lg:hidden items-center">
             <button
+              type="button"
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="text-gray-900 hover:text-black p-2 focus:outline-none transition-colors"
+              aria-label={isMobileMenuOpen ? '메뉴 닫기' : '메뉴 열기'}
+              aria-expanded={isMobileMenuOpen}
+              className="p-2 bg-white/80 border border-black/10 hover:border-[#EA580C] text-gray-900 active:scale-95 transition-all cursor-pointer"
             >
-              {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+              {isMobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
           </div>
         </div>
       </div>
+    </header>
 
-      {/* 모바일 메뉴 드롭다운 */}
+      {/* 모바일 우측 슬라이드 드로어 메뉴 */}
       {isMobileMenuOpen && (
-        <div className="lg:hidden bg-[#F9F8F6]/98 backdrop-blur-2xl border-b border-black/10 transition-all duration-300">
-          <div className="px-4 pt-3 pb-8 space-y-2">
-            {navLinks.map((link) => {
-              const isActive = pathname === link.href;
-              return (
-                <Link
-                  key={link.name}
-                  href={link.href}
-                  prefetch={true}
-                  onClick={() => setIsMobileMenuOpen(false)}
-                  className={`block px-4 py-3 rounded-none text-base font-black transition-colors duration-200 ${isActive
-                    ? 'text-black bg-[#EA580C]/15 border-l-4 border-[#EA580C]'
-                    : 'text-gray-700 hover:bg-black/5 hover:text-black'
-                    }`}
-                >
-                  {link.name}
-                </Link>
-              );
-            })}
+        <div className="fixed inset-0 z-50 lg:hidden flex">
+          {/* 반투명 백드롭 (터치 시 닫힘) */}
+          <div
+            onClick={() => setIsMobileMenuOpen(false)}
+            className="fixed inset-0 bg-black/40 backdrop-blur-xs"
+            aria-hidden="true"
+          />
 
-            {/* 모바일 사용자 계정 상태 */}
-            <div className="pt-6 border-t border-black/10">
+          {/* 우측 슬라이드 패널 */}
+          <aside className="relative ml-auto h-full w-full max-w-[320px] bg-[#F9F8F6] border-l border-black/10 shadow-2xl flex flex-col animate-drawer-in overflow-y-auto">
+            {/* 상단 패널 헤더 */}
+            <div className="flex items-center justify-between px-5 py-4 border-b border-black/10 bg-white">
+              <Image
+                src="/logo-luxury-gold.png"
+                alt="당신의 피비"
+                width={112}
+                height={28}
+                className="h-6.5 w-auto object-contain select-none"
+              />
+              <button
+                type="button"
+                onClick={() => setIsMobileMenuOpen(false)}
+                aria-label="메뉴 닫기"
+                className="p-1.5 border border-black/10 bg-[#F9F8F6] text-gray-700 hover:text-black hover:border-black/30 transition-colors cursor-pointer"
+              >
+                <X className="w-4.5 h-4.5" />
+              </button>
+            </div>
+
+            <div className="p-4 space-y-5 flex-1">
+              {/* 1. 회원 상태 카드 (최상단 배치) */}
               {user ? (
-                <div className="px-4 space-y-4">
-                  <Link
-                    href="/mypage"
-                    onClick={() => setIsMobileMenuOpen(false)}
-                    className="flex items-center justify-between p-3 bg-white border border-black/10 hover:border-[#EA580C] transition-colors"
-                  >
-                    <div className="flex items-center gap-3">
-                      <span className="text-lg font-black text-gray-900">
-                        {user.name}
+                <Link
+                  href="/mypage"
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className="flex items-center justify-between p-3.5 bg-white border border-black/10 hover:border-[#EA580C] shadow-2xs transition-colors"
+                >
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    <span className="text-base font-black text-gray-900 truncate">
+                      {user.name}
+                    </span>
+                    {user.membership_status === 'premium' ? (
+                      <span className="flex items-center gap-1 text-[11px] font-black text-white bg-[#EA580C] px-2 py-0.5 rounded-full shrink-0">
+                        <Award className="w-3 h-3 text-white" />
+                        Premium
                       </span>
-                      {user.membership_status === 'premium' ? (
-                        <span className="flex items-center gap-1 text-xs font-black text-white bg-[#EA580C] border border-[#EA580C]/50 px-2.5 py-0.5 rounded-full animate-badge-glow">
-                          <Award className="w-3 h-3 text-black" />
-                          Premium
-                        </span>
-                      ) : (
-                        <span className="text-xs font-semibold text-gray-600 bg-gray-100 border border-black/10 px-2.5 py-0.5 rounded-full">
-                          Free
-                        </span>
-                      )}
-                    </div>
-                    <span className="text-xs font-bold text-[#EA580C]">내 정보 관리 &gt;</span>
-                  </Link>
-                  <button
-                    onClick={() => {
-                      setIsMobileMenuOpen(false);
-                      handleLogout();
-                    }}
-                    className="w-full flex items-center justify-center gap-2 px-4 py-2 border border-black/15 hover:bg-black/5 text-gray-900 rounded-xl text-sm font-black transition-colors cursor-pointer"
-                  >
-                    <LogOut className="w-4 h-4" />
-                    <span>로그아웃</span>
-                  </button>
-                </div>
+                    ) : (
+                      <span className="text-[11px] font-semibold text-gray-600 bg-gray-100 border border-black/10 px-2 py-0.5 rounded-full shrink-0">
+                        Free
+                      </span>
+                    )}
+                  </div>
+                  <span className="text-xs font-bold text-[#9A3412] flex items-center gap-0.5 shrink-0">
+                    내 정보
+                    <ChevronRight className="w-3.5 h-3.5" />
+                  </span>
+                </Link>
               ) : (
                 <Link
                   href={`/login?redirectTo=${encodeURIComponent(pathname)}`}
                   onClick={() => setIsMobileMenuOpen(false)}
-                  className="w-full flex items-center justify-center gap-2 px-4 py-2 bg-[#EA580C] hover:bg-[#c2410c] text-white rounded-xl text-sm font-black shadow-md transition-colors cursor-pointer"
+                  className="w-full flex items-center justify-center gap-2 px-4 py-3 bg-[#EA580C] hover:bg-[#c2410c] active:scale-[0.99] text-white text-sm font-black shadow-xs transition-all"
                 >
-                  <LogIn className="w-3.5 h-3.5" />
-                  <span>로그인</span>
+                  <LogIn className="w-4 h-4" />
+                  <span>로그인 / 회원가입</span>
                 </Link>
               )}
+
+              {/* 2. 핵심 4대 메뉴 (2x2 타일 그리드) */}
+              <div className="space-y-2">
+                <div className="text-[11px] font-bold text-gray-400 uppercase tracking-wider px-0.5">
+                  Core Service
+                </div>
+                <div className="grid grid-cols-2 gap-2.5">
+                  {[
+                    { name: 'HOME', desc: '자산배분 홈', href: '/' },
+                    { name: '매크로', desc: '4대 거시 지표', href: '/macro' },
+                    { name: 'ETF', desc: '글로벌 X-Ray', href: '/etf' },
+                    { name: '주식', desc: '1,000대 우량주', href: '/stock' },
+                  ].map((item) => {
+                    const isActive = pathname === item.href;
+                    return (
+                      <Link
+                        key={item.href}
+                        href={item.href}
+                        prefetch={true}
+                        onClick={() => setIsMobileMenuOpen(false)}
+                        className={`p-3 border transition-all flex flex-col justify-between min-h-[68px] ${
+                          isActive
+                            ? 'bg-[#FFF7ED] border-[#EA580C] shadow-2xs'
+                            : 'bg-white border-black/10 hover:border-[#EA580C]/50'
+                        }`}
+                      >
+                        <span className={`text-sm font-black tracking-tight ${isActive ? 'text-[#9A3412]' : 'text-gray-900'}`}>
+                          {item.name}
+                        </span>
+                        <span className="text-[11px] font-medium text-gray-500 mt-1 break-keep">
+                          {item.desc}
+                        </span>
+                      </Link>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* 3. 보조 메뉴 (슬림 리스트) */}
+              <div className="space-y-2">
+                <div className="text-[11px] font-bold text-gray-400 uppercase tracking-wider px-0.5">
+                  Guide &amp; Insights
+                </div>
+                <div className="bg-white border border-black/10 divide-y divide-black/10">
+                  {[
+                    { name: '선행학습실', href: '/learning' },
+                    { name: '행동 편향 진단', href: '/diagnosis' },
+                    { name: '당신의 피비는?', href: '/about' },
+                  ].map((item) => {
+                    const isActive = pathname === item.href;
+                    return (
+                      <Link
+                        key={item.href}
+                        href={item.href}
+                        prefetch={true}
+                        onClick={() => setIsMobileMenuOpen(false)}
+                        className={`flex items-center justify-between px-3.5 py-3 min-h-[44px] text-sm font-bold transition-colors ${
+                          isActive
+                            ? 'bg-[#FFF7ED] text-[#9A3412]'
+                            : 'text-gray-800 hover:bg-gray-50'
+                        }`}
+                      >
+                        <span>{item.name}</span>
+                        <ChevronRight className={`w-4 h-4 ${isActive ? 'text-[#EA580C]' : 'text-gray-400'}`} />
+                      </Link>
+                    );
+                  })}
+                </div>
+              </div>
             </div>
-          </div>
+
+            {/* 하단 로그아웃 / 푸터 */}
+            <div className="p-4 border-t border-black/10 bg-white/70 space-y-2.5">
+              {user && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setIsMobileMenuOpen(false);
+                    handleLogout();
+                  }}
+                  className="w-full flex items-center justify-center gap-2 px-4 py-2.5 bg-white border border-black/15 hover:border-black/30 hover:bg-gray-50 text-gray-800 text-xs font-bold transition-colors cursor-pointer"
+                >
+                  <LogOut className="w-3.5 h-3.5" />
+                  <span>로그아웃</span>
+                </button>
+              )}
+              <p className="text-[10px] text-center text-gray-400 font-medium">
+                당신의 피비 · ETF 포트폴리오 자산관리 파트너
+              </p>
+            </div>
+          </aside>
         </div>
       )}
-    </header>
+    </>
   );
 }
