@@ -3,7 +3,6 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { motion } from 'framer-motion';
 import { HeartOff, LogIn } from 'lucide-react';
 import WishlistButton from '@/components/WishlistButton';
 
@@ -56,12 +55,12 @@ export default function WishlistGrid({ wishlist, isLoggedIn }: WishlistGridProps
 
   if (!isLoggedIn) {
     return (
-      <div className="flex flex-col items-center justify-center py-20 bg-box-bg border border-t-[#000000] border-b-[#000000] border-l-white border-r-white rounded-none text-center space-y-6 max-w-2xl mx-auto shadow-sm">
-        <div className="w-16 h-16 bg-red-accent/10 rounded-full flex items-center justify-center text-[#000000]">
+      <div className="flex flex-col items-center justify-center py-20 bg-white border border-black/10 rounded-none text-center space-y-6 max-w-2xl mx-auto shadow-xs">
+        <div className="w-16 h-16 bg-brand/10 rounded-full flex items-center justify-center text-brand-dark">
           <LogIn className="w-8 h-8" />
         </div>
         <div className="space-y-2">
-          <h3 className="text-2xl font-extrabold select-none">로그인이 필요한 service입니다</h3>
+          <h3 className="text-2xl font-extrabold select-none">로그인이 필요한 서비스입니다</h3>
           <p className="text-base text-gray-500">찜 목록을 확인하고 관리하려면 로그인해 주세요.</p>
         </div>
         <Link
@@ -76,7 +75,7 @@ export default function WishlistGrid({ wishlist, isLoggedIn }: WishlistGridProps
 
   if (wishlist.length === 0) {
     return (
-      <div className="flex flex-col items-center justify-center py-24 bg-box-bg border border-t-[#000000] border-b-[#000000] border-l-white border-r-white rounded-none text-center space-y-4 max-w-2xl mx-auto shadow-sm">
+      <div className="flex flex-col items-center justify-center py-24 bg-white border border-black/10 rounded-none text-center space-y-4 max-w-2xl mx-auto shadow-xs">
         <div className="w-16 h-16 bg-black/5 rounded-full flex items-center justify-center text-gray-400">
           <HeartOff className="w-7 h-7" />
         </div>
@@ -85,8 +84,8 @@ export default function WishlistGrid({ wishlist, isLoggedIn }: WishlistGridProps
           <p className="text-base text-gray-500">관심 있는 ETF를 찾아 하트를 눌러보세요!</p>
         </div>
         <Link
-          href="/"
-          className="text-base font-bold text-sky-600 hover:text-sky-700 hover:underline"
+          href="/etf"
+          className="text-base font-bold text-brand-dark hover:underline"
         >
           ETF 목록 둘러보기 &rarr;
         </Link>
@@ -97,7 +96,7 @@ export default function WishlistGrid({ wishlist, isLoggedIn }: WishlistGridProps
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between px-2">
-        <span className="text-sm text-gray-500 font-semibold">
+        <span className="text-sm text-gray-500 font-semibold tabular-nums">
           내가 찜한 ETF: <strong className="text-gray-900 text-base">{wishlist.length}</strong>개 항목
         </span>
       </div>
@@ -108,19 +107,14 @@ export default function WishlistGrid({ wishlist, isLoggedIn }: WishlistGridProps
         onScroll={handleScroll}
         className="flex flex-nowrap overflow-x-auto min-[561px]:grid min-[561px]:grid-cols-3 lg:grid-cols-6 gap-6 snap-x snap-mandatory scroll-smooth pb-4 scrollbar-none"
       >
-        {wishlist.map((etf, idx) => {
+        {wishlist.map((etf) => {
           const isError = imageErrors[etf.ticker];
           const storageUrl = `https://vypehsjeufupmrpgcsbd.supabase.co/storage/v1/object/public/upload/poster-etf/${etf.ticker.toUpperCase()}.png`;
 
           return (
-            <motion.div
+            <div
               key={etf.ticker}
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: (idx % 6) * 0.08 }}
-              whileHover={{ scale: 1.05 }}
-              className="w-[calc(50%-12px)] shrink-0 min-[561px]:w-auto snap-start group flex flex-col bg-box-bg border border-t-[#000000] border-b-[#000000] border-l-white border-r-white rounded-none hover:shadow-xl transition-all"
+              className="cv-card w-[calc(50%-12px)] shrink-0 min-[561px]:w-auto snap-start group flex flex-col bg-white border border-black/10 rounded-none shadow-xs hover:-translate-y-1 hover:border-brand/50 hover:shadow-lg transition-all duration-200"
             >
               <Link href={`/etf/${etf.ticker}`} className="block relative aspect-2/3 w-full overflow-hidden bg-navy/60">
                 {/* poster 상단 테두리 위에 이름 표시 */}
@@ -161,18 +155,18 @@ export default function WishlistGrid({ wishlist, isLoggedIn }: WishlistGridProps
               </Link>
 
               {/* 하단 정보 영역 */}
-              <div className="p-3 flex flex-col justify-between grow gap-2 bg-box-bg">
-                <Link href={`/etf/${etf.ticker}`} className="block group-hover:text-sky-primary transition-colors">
-                  <span className="text-sm font-bold text-[#000000] tracking-wide block mb-0.5">
+              <div className="p-3 flex flex-col justify-between grow gap-2 bg-white">
+                <Link href={`/etf/${etf.ticker}`} className="block group-hover:text-brand-dark transition-colors">
+                  <span className="text-sm font-bold text-gray-900 tracking-wide block mb-0.5 font-mono">
                     {etf.ticker}
                   </span>
-                  <h3 className="text-base font-semibold line-clamp-2 leading-snug">
+                  <h3 className="text-base font-semibold line-clamp-2 leading-snug break-keep">
                     {etf.name}
                   </h3>
                 </Link>
 
-                <div className="flex items-center justify-between border-t border-dark-surface pt-2 mt-auto">
-                  <span className="text-sm text-gray-700 font-medium">
+                <div className="flex items-center justify-between border-t border-black/10 pt-2 mt-auto">
+                  <span className="text-sm text-gray-600 font-medium">
                     {etf.category}
                   </span>
                   <WishlistButton
@@ -182,7 +176,7 @@ export default function WishlistGrid({ wishlist, isLoggedIn }: WishlistGridProps
                   />
                 </div>
               </div>
-            </motion.div>
+            </div>
           );
         })}
       </div>

@@ -119,7 +119,7 @@ export default function PortfolioCalculator({
   };
 
   return (
-    <div className="bg-white border-2 border-black p-6 sm:p-8 space-y-6 shadow-sm">
+    <div className="bg-white border border-black/10 p-6 sm:p-8 space-y-6 shadow-xs">
       {/* 1. 상단 타이틀 & 내년 차세대 확장 탭 */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 border-b border-black/10 pb-4">
         <div>
@@ -127,7 +127,7 @@ export default function PortfolioCalculator({
             <Calculator className="w-5 h-5 text-brand shrink-0" />
             모델 포트폴리오 배분 계산기
           </h3>
-          <p className="text-xs text-gray-500 mt-1">
+          <p className="text-xs text-gray-500 mt-1 break-keep">
             내 투자금을 입력하면 당월 모델 포트폴리오 비중에 맞춘 <b>목표 금액(원화/달러)</b>과 <b>예상 매수 주수</b>를 즉시 산출합니다.
           </p>
         </div>
@@ -136,7 +136,7 @@ export default function PortfolioCalculator({
         <div className="inline-flex items-center p-0.5 sm:p-1 bg-gray-100 border border-black/10 rounded-none self-start sm:self-auto text-[11px] sm:text-xs font-bold shrink-0">
           <button
             type="button"
-            className="px-2.5 sm:px-3 py-1 sm:py-1.5 bg-black text-white shadow-xs rounded-none transition-all cursor-default whitespace-nowrap"
+            className="px-2.5 sm:px-3 py-1 sm:py-1.5 bg-dark-surface text-white shadow-xs rounded-none transition-all cursor-default whitespace-nowrap"
           >
             간편 비중 계산기
           </button>
@@ -151,7 +151,7 @@ export default function PortfolioCalculator({
       </div>
 
       {/* 2. 투자금 입력 및 프리셋 컨트롤 */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center bg-gray-50 p-5 border border-black/10">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center bg-[#FAF9F5] p-5 border border-black/10">
         <div className="lg:col-span-7 space-y-3">
           <label className="block text-xs font-bold text-gray-700 tracking-wider">
             내 총 투자 금액 (KRW)
@@ -162,7 +162,7 @@ export default function PortfolioCalculator({
               value={inputStr}
               onChange={handleAmountChange}
               placeholder="0"
-              className="w-full pl-4 pr-14 py-3 bg-white border-2 border-black text-xl sm:text-2xl font-black font-mono text-black focus:outline-none focus:ring-2 focus:ring-[#EA580C]"
+              className="w-full pl-4 pr-14 py-3 bg-white border border-black/20 text-xl sm:text-2xl font-black font-mono tabular-nums text-gray-900 focus:outline-none focus:border-brand focus:ring-2 focus:ring-[#EA580C]/30"
             />
             <span className="absolute right-4 text-sm font-bold text-gray-500">원</span>
           </div>
@@ -177,10 +177,10 @@ export default function PortfolioCalculator({
                   key={p.value}
                   type="button"
                   onClick={() => handlePresetClick(p.value)}
-                  className={`px-3 py-1 text-xs font-bold font-mono transition-all border ${
+                  className={`px-3 py-1 text-xs font-bold font-mono tabular-nums transition-all border cursor-pointer ${
                     isActive
-                      ? 'bg-black text-white border-black shadow-xs'
-                      : 'bg-white text-gray-700 border-gray-300 hover:border-black'
+                      ? 'bg-dark-surface text-white border-dark-surface shadow-xs'
+                      : 'bg-white text-gray-700 border-black/15 hover:border-brand'
                   }`}
                 >
                   {p.label}
@@ -197,7 +197,7 @@ export default function PortfolioCalculator({
             <button
               type="button"
               onClick={() => setIsEditingRate(!isEditingRate)}
-              className="text-[11px] font-bold text-[#9E533F] hover:underline"
+              className="text-[11px] font-bold text-brand-dark hover:underline cursor-pointer"
             >
               {isEditingRate ? '완료' : '환율 변경'}
             </button>
@@ -208,16 +208,16 @@ export default function PortfolioCalculator({
                 type="number"
                 value={exchangeRate}
                 onChange={(e) => setExchangeRate(Number(e.target.value) || 1400)}
-                className="w-28 px-2 py-1 border border-black font-mono text-sm font-bold"
+                className="w-28 px-2 py-1 border border-black/20 focus:border-brand focus:outline-none font-mono tabular-nums text-sm font-bold"
               />
               <span className="text-xs text-gray-500">원/$</span>
             </div>
           ) : (
-            <div className="text-xl font-black font-mono text-black">
+            <div className="text-xl font-black font-mono tabular-nums text-gray-900">
               1$ = {exchangeRate.toLocaleString('ko-KR')} 원
             </div>
           )}
-          <p className="text-[11px] text-gray-500 leading-tight">
+          <p className="text-[11px] text-gray-500 leading-tight break-keep">
             미국 달러 ETF는 위 기준 환율로 자동 환산되어 목표 금액과 수량이 계산됩니다.
           </p>
         </div>
@@ -232,7 +232,7 @@ export default function PortfolioCalculator({
           return (
             <div
               key={item.type}
-              className="bg-white border border-black p-4 flex flex-col justify-between hover:border-[#EA580C] transition-all group"
+              className="bg-white border border-black/10 shadow-2xs p-4 flex flex-col justify-between hover:border-[#EA580C] transition-all group"
             >
               {/* 상단: 자산군 & 비중 뱃지 */}
               <div>
@@ -242,9 +242,9 @@ export default function PortfolioCalculator({
                       className="w-3 h-3 rounded-full shrink-0"
                       style={{ backgroundColor: item.color }}
                     />
-                    <span className="text-sm font-bold text-black">{item.type}</span>
+                    <span className="text-sm font-bold text-gray-900">{item.type}</span>
                   </div>
-                  <span className="text-xs font-black font-mono bg-black text-white px-2 py-0.5">
+                  <span className="text-xs font-black font-mono tabular-nums bg-dark-surface text-white px-2 py-0.5">
                     {item.pct}%
                   </span>
                 </div>
@@ -268,9 +268,9 @@ export default function PortfolioCalculator({
                 </div>
 
                 {/* 목표 배분 금액 (원화 & 달러) */}
-                <div className="bg-gray-50 p-2.5 border border-black/5 space-y-1 mb-3">
+                <div className="bg-[#FAF9F5] p-2.5 border border-black/5 space-y-1 mb-3 tabular-nums">
                   <div className="text-[10px] font-bold text-gray-500">목표 배분 금액</div>
-                  <div className="text-base sm:text-lg font-black font-mono text-black">
+                  <div className="text-base sm:text-lg font-black font-mono text-gray-900">
                     {item.targetKrw.toLocaleString('ko-KR')} <span className="text-xs font-normal">원</span>
                   </div>
                   {!isCash && (
@@ -282,10 +282,10 @@ export default function PortfolioCalculator({
 
                 {/* 예상 매수 수량 (하나증권 등 수량 입력 전용 HTS 대응) */}
                 {!isCash ? (
-                  <div className="border-t border-dashed border-black/15 pt-2 space-y-0.5">
+                  <div className="border-t border-dashed border-black/15 pt-2 space-y-0.5 tabular-nums">
                     <div className="flex items-center justify-between text-[11px]">
                       <span className="font-bold text-gray-600">예상 매수 수량</span>
-                      <span className="font-mono font-black text-sm text-[#9E533F]">
+                      <span className="font-mono font-black text-sm text-brand-dark">
                         약 {item.estimatedShares.toLocaleString('ko-KR')} 주
                       </span>
                     </div>
@@ -348,7 +348,7 @@ export default function PortfolioCalculator({
         <button
           type="button"
           onClick={handleCopyAll}
-          className="w-full sm:w-auto px-5 py-3 bg-black text-white hover:bg-[#EA580C] hover:text-black font-extrabold text-xs sm:text-sm tracking-tight flex items-center justify-center gap-2 transition-all shrink-0 border border-black shadow-xs"
+          className="w-full sm:w-auto px-5 py-3 bg-dark-surface text-white hover:bg-[#EA580C] font-extrabold text-xs sm:text-sm tracking-tight flex items-center justify-center gap-2 transition-all shrink-0 border border-black/15 shadow-xs cursor-pointer"
         >
           {copiedAll ? (
             <>

@@ -391,7 +391,7 @@ export default async function StockDetailPage({ params }: PageProps) {
                 <span className="px-2.5 py-1 text-xs font-extrabold bg-dark-surface text-white rounded-none uppercase tracking-wider">
                   {stock.listed === 'us' ? 'US Stock' : 'KR Stock'}
                 </span>
-                <span className="px-2.5 py-1 text-xs font-bold bg-box-bg text-gray-700 border border-black rounded-none">
+                <span className="px-2.5 py-1 text-xs font-bold bg-white text-gray-700 border border-black/15 rounded-none tabular-nums">
                   현재가: {closePrice !== null ? formatPrice(closePrice) : '-'}
                 </span>
               </div>
@@ -427,7 +427,7 @@ export default async function StockDetailPage({ params }: PageProps) {
               <div className="grid grid-cols-1 min-[480px]:grid-cols-2 gap-6 sm:gap-8">
 
                 {/* 1단: 주식 기초 정보 (컴팩트 폰트) */}
-                <section className="p-3.5 sm:p-5 rounded-none bg-box-bg border border-t-[#000000] border-b-[#000000] border-l-white border-r-white shadow-md flex flex-col justify-between relative overflow-hidden">
+                <section className="p-3.5 sm:p-5 rounded-none bg-white border border-black/10 shadow-xs flex flex-col justify-between relative overflow-hidden">
                   <div className="absolute -right-20 -top-20 w-60 h-60 rounded-full bg-navy/20 blur-[60px] pointer-events-none" />
                   <div>
                     <div className="text-[#000000]/60 text-xs uppercase tracking-wider mb-2">
@@ -463,13 +463,13 @@ export default async function StockDetailPage({ params }: PageProps) {
                 </section>
 
                 {/* 2단: 개요 (Description) */}
-                <div className="p-3.5 sm:p-5 rounded-none bg-box-bg border border-t-[#000000] border-b-[#000000] border-l-white border-r-white shadow-md flex flex-col justify-between">
+                <div className="p-3.5 sm:p-5 rounded-none bg-white border border-black/10 shadow-xs flex flex-col justify-between">
                   <div>
                     <div className="text-[#000000]/60 text-xs uppercase tracking-wider mb-2">
                       <span>기업 개요 (Overview)</span>
                     </div>
                     <h3 className="text-base sm:text-lg font-bold mb-2 select-none">기업 소개 및 투자 가이드</h3>
-                    <p className="text-gray-800 text-sm font-normal leading-relaxed whitespace-pre-line font-sans">
+                    <p className="text-gray-800 text-sm font-normal leading-relaxed whitespace-pre-line font-sans text-pretty break-keep">
                       {isLoggedIn
                         ? (stock.description || '이 종목에 대한 상세 리서치 요약 정보가 아직 등록되지 않았습니다.')
                         : '회원에게만 공개되는 기업 개요 정보입니다. 무료 회원가입 및 로그인을 통해 전체 기업 정보와 리서치 분석 자료를 확인해 보세요.'}
@@ -518,21 +518,21 @@ export default async function StockDetailPage({ params }: PageProps) {
               {/* 대가별 AI 투자 시그널 섹션 (B안: 무료 회원에게 종합 게이지 + 상위 3명 맛보기 공개, 나머지 유료 잠금) */}
               {isLoggedIn && totalSignalCount > 0 && (
                 <section className="space-y-6 pt-4">
-                  <div className="border-b-2 border-black pb-2">
+                  <div className="border-b border-black/15 pb-2">
                     <h2 className="text-xl sm:text-2xl font-black flex items-center gap-2">
-                      <Brain className="w-6 h-6 text-black animate-pulse" />
+                      <Brain className="w-6 h-6 text-brand animate-pulse" />
                       <span>21대 투자 대가 및 AI 종합 분석</span>
                     </h2>
-                    <p className="text-sm font-semibold text-gray-500 mt-1 leading-relaxed">
+                    <p className="text-sm font-semibold text-gray-500 mt-1 leading-relaxed text-pretty break-keep">
                       전설적인 투자 대가들의 투자원칙과 AI 모델의 투자전략을 적용한 이 종목에 대한 투자 의견 및 세부 판단입니다.<br />
                       <strong className="text-red-600 font-extrabold">※ 참고용으로만 활용하십시오. 제시되는 투자 의견은 수익률을 보장하는 것이 아닙니다.</strong>
                     </p>
                   </div>
 
                   {/* 상단: 종합 의견 게이지 바 */}
-                  <div className="p-5 bg-box-bg border border-black rounded-none shadow-md space-y-4">
+                  <div className="p-5 bg-white border border-black/10 rounded-none shadow-xs space-y-4">
                     <h3 className="text-base font-extrabold">종합 투자 매력도 의견 분포</h3>
-                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 tabular-nums">
                       {/* Bullish */}
                       <div className="p-3 bg-green-50 border border-green-200 flex items-center justify-between rounded-none">
                         <div>
@@ -575,7 +575,7 @@ export default async function StockDetailPage({ params }: PageProps) {
                       }
 
                       return (
-                        <div key={idx} className="p-5 bg-box-bg border border-black rounded-none shadow-md flex flex-col justify-between hover:shadow-lg transition-all relative overflow-hidden group">
+                        <div key={idx} className="cv-card p-5 bg-white border border-black/10 rounded-none shadow-xs flex flex-col justify-between hover:border-brand/40 hover:shadow-md transition-all relative overflow-hidden group">
                           {/* 탑 헤더 영역 */}
                           <div>
                             <div className="flex items-start justify-between mb-4 gap-3">
@@ -606,7 +606,7 @@ export default async function StockDetailPage({ params }: PageProps) {
                             
                             {/* 신뢰도 게이지 바 */}
                             <div className="mb-4">
-                              <div className="flex justify-between items-center text-xs font-bold text-gray-500 mb-1">
+                              <div className="flex justify-between items-center text-xs font-bold text-gray-500 mb-1 tabular-nums">
                                 <span>AI 분석 신뢰도</span>
                                 <span>{sig.confidence}%</span>
                               </div>
@@ -621,7 +621,7 @@ export default async function StockDetailPage({ params }: PageProps) {
                             </div>
 
                             {/* 분석 세부 내용 */}
-                            <p className="text-gray-700 text-sm font-semibold leading-relaxed font-sans whitespace-pre-line italic">
+                            <p className="text-gray-700 text-sm font-semibold leading-relaxed font-sans whitespace-pre-line italic text-pretty break-keep">
                               &ldquo;{sig.reasoning}&rdquo;
                             </p>
                           </div>

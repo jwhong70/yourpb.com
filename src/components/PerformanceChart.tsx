@@ -78,11 +78,11 @@ export default function PerformanceChart({
   };
 
   return (
-    <div className="lg:h-115 flex flex-col px-2 py-4 sm:p-6 rounded-none bg-box-bg border border-t-[#000000] border-b-[#000000] border-l-white border-r-white shadow-xl">
+    <div className="lg:h-115 flex flex-col px-2 py-4 sm:p-6 rounded-none bg-white border border-black/10 shadow-xs">
       <div className="flex items-center justify-between border-b border-black/10 pb-3 mb-4 px-0.5 sm:px-0">
         <div>
           <h4 className="text-base sm:text-lg font-bold tracking-tight">수익률 성과 지표</h4>
-          <p className="text-[11px] sm:text-xs text-[#000000]/60 mt-0.5">{resolvedSubtitle}</p>
+          <p className="text-[11px] sm:text-xs text-gray-500 mt-0.5">{resolvedSubtitle}</p>
         </div>
       </div>
 

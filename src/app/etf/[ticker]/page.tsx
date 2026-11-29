@@ -270,7 +270,7 @@ export default async function EtfDetailPage({ params, searchParams }: PageProps)
                 <span className="px-2.5 py-1 text-xs font-extrabold bg-dark-surface text-white rounded-none uppercase tracking-wider">
                   {etfList.category || 'ETF'}
                 </span>
-                <span className="px-2.5 py-1 text-xs font-bold bg-box-bg text-gray-700 border border-black rounded-none">
+                <span className="px-2.5 py-1 text-xs font-bold bg-white text-gray-700 border border-black/15 rounded-none tabular-nums">
                   레버리지: {etfList.leverage || '1X'}
                 </span>
               </div>
@@ -303,7 +303,7 @@ export default async function EtfDetailPage({ params, searchParams }: PageProps)
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8">
 
               {/* 1단: ETF 분류 체계 박스 (컴팩트 폰트) */}
-              <section className="lg:col-span-1 p-3.5 sm:p-5 rounded-none bg-box-bg border border-t-[#000000] border-b-[#000000] border-l-white border-r-white shadow-md flex flex-col justify-between relative overflow-hidden">
+              <section className="lg:col-span-1 p-3.5 sm:p-5 rounded-none bg-white border border-black/10 shadow-xs flex flex-col justify-between relative overflow-hidden">
                 <div className="absolute -right-20 -top-20 w-60 h-60 rounded-full bg-navy/20 blur-[60px] pointer-events-none" />
                 <div>
                   <div className="text-[#000000]/60 text-xs uppercase tracking-wider mb-2">
@@ -346,13 +346,13 @@ export default async function EtfDetailPage({ params, searchParams }: PageProps)
               </section>
 
               {/* 2단: 개요 (Description) - 평가지표 박스가 생략되면 lg:col-span-2로 와이드 확장 */}
-              <div className={`${showMetricsBox ? 'lg:col-span-1' : 'lg:col-span-2'} p-3.5 sm:p-5 rounded-none bg-box-bg border border-t-[#000000] border-b-[#000000] border-l-white border-r-white shadow-md flex flex-col justify-between`}>
+              <div className={`${showMetricsBox ? 'lg:col-span-1' : 'lg:col-span-2'} p-3.5 sm:p-5 rounded-none bg-white border border-black/10 shadow-xs flex flex-col justify-between`}>
                 <div>
                   <div className="text-[#000000]/60 text-xs uppercase tracking-wider mb-2">
                     <span>ETF 개요 및 투자 포인트</span>
                   </div>
                   <h3 className="text-base sm:text-lg font-bold mb-2 select-none">펀드 분석 요약</h3>
-                  <p className="text-gray-800 text-sm font-normal leading-relaxed whitespace-pre-line font-sans">
+                  <p className="text-gray-800 text-sm font-normal leading-relaxed whitespace-pre-line font-sans text-pretty break-keep">
                     {isLoggedIn
                       ? (etfList.description || '이 펀드에 대한 상세 리서치 요약 정보가 아직 등록되지 않았습니다.')
                       : '무료 회원가입 및 로그인 후 이 ETF의 투자 전략, 편입 기준 및 핵심 투자 포인트를 확인하실 수 있습니다.'}
@@ -362,26 +362,26 @@ export default async function EtfDetailPage({ params, searchParams }: PageProps)
 
               {/* 3단: 핵심 평가지표 수치 (레버리지/국내상장이 아니고 지표가 존재할 때만 렌더링) */}
               {showMetricsBox && (
-                <div className="lg:col-span-1 p-3.5 sm:p-5 rounded-none bg-box-bg border border-t-[#000000] border-b-[#000000] border-l-white border-r-white shadow-md space-y-3">
+                <div className="lg:col-span-1 p-3.5 sm:p-5 rounded-none bg-white border border-black/10 shadow-xs space-y-3">
                   <div className="text-[#000000]/60 text-xs uppercase tracking-wider mb-1.5">
                     <span>펀드 핵심 평가지표</span>
                   </div>
                   <h3 className="text-base sm:text-lg font-bold select-none">가치 평가 & 분배 지표</h3>
 
-                  <div className="space-y-2 pt-1">
-                    <div className="flex items-center justify-between border-b border-dark-surface pb-1.5">
+                  <div className="space-y-2 pt-1 tabular-nums">
+                    <div className="flex items-center justify-between border-b border-black/10 pb-1.5">
                       <span className="text-xs sm:text-sm font-medium text-gray-500">PER (주가수익비율)</span>
                       <span className="text-xs sm:text-sm font-bold text-gray-900">
                         {formatNum(etfInfo?.pe_ratio)}
                       </span>
                     </div>
-                    <div className="flex items-center justify-between border-b border-dark-surface pb-1.5">
+                    <div className="flex items-center justify-between border-b border-black/10 pb-1.5">
                       <span className="text-xs sm:text-sm font-medium text-gray-500">PBR (주가순자산비율)</span>
                       <span className="text-xs sm:text-sm font-bold text-gray-900">
                         {formatNum(etfInfo?.pb_ratio)}
                       </span>
                     </div>
-                    <div className="flex items-center justify-between border-b border-dark-surface pb-1.5">
+                    <div className="flex items-center justify-between border-b border-black/10 pb-1.5">
                       <span className="text-xs sm:text-sm font-medium text-gray-500">분배율 (Distribution Yield)</span>
                       <span className="text-xs sm:text-sm font-bold text-gray-900">
                         {formatPercent(etfInfo?.distribution_yield)}
@@ -419,7 +419,7 @@ export default async function EtfDetailPage({ params, searchParams }: PageProps)
 
             {/* 2행: 보유 비중 상위 10종목 (가로 전체 Full Width 독립 배치, 좌우 여백 최소화, 순위 열 제거, 비중 버그 수정) */}
             <section className="pt-2">
-              <div className="p-3.5 sm:p-5 rounded-none bg-box-bg border border-t-[#000000] border-b-[#000000] border-l-white border-r-white shadow-md space-y-3 w-full">
+              <div className="p-3.5 sm:p-5 rounded-none bg-white border border-black/10 shadow-xs space-y-3 w-full">
                 <div className="flex items-center justify-between pb-2 border-b border-black/10">
                   <h3 className="text-base sm:text-lg font-bold tracking-tight select-none">
                     보유 비중 상위 10종목
@@ -434,7 +434,7 @@ export default async function EtfDetailPage({ params, searchParams }: PageProps)
                     보유종목 편입 정보가 없습니다.
                   </div>
                 ) : (
-                  <div className="rounded-none bg-[#F9F8F6] overflow-hidden">
+                  <div className="rounded-none bg-[#F9F8F6] border border-black/5 overflow-hidden">
                     <table className="w-full table-fixed text-left border-collapse">
                       <thead>
                         <tr className="bg-dark-surface text-white select-none">
@@ -453,7 +453,7 @@ export default async function EtfDetailPage({ params, searchParams }: PageProps)
                               <td className="py-2 px-2.5 text-xs sm:text-sm font-semibold text-gray-900 truncate" title={h.holding_name}>
                                 {h.holding_name || '-'}
                               </td>
-                              <td className="py-2 px-2.5 text-right text-xs sm:text-sm font-bold text-gray-900 whitespace-nowrap">
+                              <td className="py-2 px-2.5 text-right text-xs sm:text-sm font-bold text-gray-900 whitespace-nowrap tabular-nums">
                                 {formatPercent(weightVal)}
                               </td>
                             </tr>

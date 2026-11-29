@@ -41,16 +41,16 @@ export default function PortfolioHistoryTimeline() {
           return (
             <div
               key={item.id}
-              className="border border-black bg-white shadow-xs transition-all duration-200"
+              className="border border-black/10 bg-white shadow-xs transition-all duration-200"
             >
               {/* 타임라인 헤더 (클릭 시 아코디언 토글) */}
               <button
                 type="button"
                 onClick={() => toggleExpand(item.id)}
-                className="w-full text-left p-4 sm:p-5 flex items-start sm:items-center justify-between gap-3 hover:bg-gray-50 transition-colors select-none"
+                className="w-full text-left p-4 sm:p-5 flex items-start sm:items-center justify-between gap-3 hover:bg-gray-50 transition-colors select-none cursor-pointer"
               >
                 <div className="flex flex-col items-start gap-2">
-                  <span className="px-2.5 py-1 bg-black text-white text-xs font-mono font-bold shrink-0">
+                  <span className="px-2.5 py-1 bg-dark-surface text-white text-xs font-mono tabular-nums font-bold shrink-0">
                     {item.date}
                   </span>
                   <div>
@@ -87,10 +87,10 @@ export default function PortfolioHistoryTimeline() {
 
               {/* 타임라인 상세 내용 */}
               {isExpanded && (
-                <div className="p-4 sm:p-6 border-t border-black/10 bg-[#F9F8F6] space-y-5">
+                <div className="p-4 sm:p-6 border-t border-black/10 bg-[#FAF9F5] space-y-5 animate-accordion-in">
                   {/* 리밸런싱 요약 설명 */}
-                  <div className="p-3.5 sm:p-4 bg-white border border-black/10 border-l-4 border-l-black shadow-2xs">
-                    <p className="text-xs sm:text-sm font-semibold text-gray-800 leading-relaxed">
+                  <div className="p-3.5 sm:p-4 bg-white border border-black/10 border-l-4 border-l-[#EA580C] shadow-2xs">
+                    <p className="text-xs sm:text-sm font-semibold text-gray-800 leading-relaxed text-pretty break-keep">
                       💡 {item.summary}
                     </p>
                   </div>
@@ -127,7 +127,7 @@ export default function PortfolioHistoryTimeline() {
                               {trade.ticker ? (
                                 <Link
                                   href={`/etf/${trade.ticker}`}
-                                  className="px-2 py-0.5 border border-black text-xs font-mono font-extrabold text-black hover:bg-black hover:text-white transition-colors"
+                                  className="px-2 py-0.5 border border-black/15 text-xs font-mono font-extrabold text-gray-900 hover:bg-dark-surface hover:text-white transition-colors"
                                 >
                                   {trade.ticker}
                                 </Link>
@@ -145,10 +145,10 @@ export default function PortfolioHistoryTimeline() {
                               <span className="text-[11px] font-bold text-gray-500 bg-gray-100 px-1.5 py-0.5">
                                 {trade.country}
                               </span>
-                              <div className="flex items-center gap-2 font-mono">
+                              <div className="flex items-center gap-2 font-mono tabular-nums">
                                 <span className="text-xs text-gray-500 font-bold">{trade.prevPct}%</span>
                                 <ArrowRight className="w-3 h-3 text-gray-400" />
-                                <span className="text-sm font-black text-black">{trade.newPct}%</span>
+                                <span className="text-sm font-black text-gray-900">{trade.newPct}%</span>
                                 <span
                                   className={`text-xs font-bold ${
                                     isSell ? 'text-[#D60016]' : 'text-[#007C1F]'

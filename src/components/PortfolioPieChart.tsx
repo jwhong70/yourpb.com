@@ -73,8 +73,8 @@ export default function PortfolioPieChart({ data }: PortfolioPieChartProps) {
             <path
               d={slice.d}
               fill={slice.color}
-              stroke="#000000"
-              strokeWidth="1.5"
+              stroke="#F9F8F6"
+              strokeWidth="2"
               className="transition-opacity duration-200 hover:opacity-90"
             />
             <text
@@ -83,7 +83,7 @@ export default function PortfolioPieChart({ data }: PortfolioPieChartProps) {
               textAnchor="middle"
               dominantBaseline="central"
               fill="#ffffff"
-              className="font-bold text-[13.5px] font-sans pointer-events-none fill-white"
+              className="font-bold text-[13.5px] font-sans tabular-nums pointer-events-none fill-white"
               style={{
                 textShadow: '0 1px 3px rgba(0,0,0,0.9)',
                 filter: 'drop-shadow(0 1px 2px rgba(0,0,0,0.85))',
@@ -97,7 +97,7 @@ export default function PortfolioPieChart({ data }: PortfolioPieChartProps) {
 
       {/* 마우스 호버 툴팁 */}
       {hoveredItem && (
-        <div className="absolute -top-9 left-1/2 -translate-x-1/2 bg-black text-white text-xs px-2.5 py-1 font-bold shadow-lg pointer-events-none whitespace-nowrap z-20">
+        <div className="absolute -top-9 left-1/2 -translate-x-1/2 bg-dark-surface text-white text-xs px-2.5 py-1 font-bold tabular-nums shadow-lg pointer-events-none whitespace-nowrap z-20">
           {hoveredItem.name} ({hoveredItem.pct}%)
         </div>
       )}

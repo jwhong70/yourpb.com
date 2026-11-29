@@ -4,7 +4,6 @@ import React, { useState, useTransition } from 'react';
 import { Heart } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { toggleWishlist } from '@/app/actions/wishlist';
-import { motion } from 'framer-motion';
 import { toast } from 'sonner';
 
 interface WishlistButtonProps {
@@ -72,13 +71,11 @@ export default function WishlistButton({
   };
 
   return (
-    <motion.button
+    <button
       type="button"
       onClick={handleToggle}
       disabled={isPending}
-      whileHover={{ scale: 1.15 }}
-      whileTap={{ scale: 0.85 }}
-      className={`p-1.5 rounded-full transition-all cursor-pointer bg-gray-50 hover:bg-gray-100 hover:shadow-xs border border-gray-100 ${
+      className={`p-1.5 rounded-full transition-all duration-150 hover:scale-110 active:scale-90 cursor-pointer bg-gray-50 hover:bg-gray-100 hover:shadow-xs border border-gray-100 ${
         isPending ? 'opacity-60 cursor-not-allowed' : ''
       }`}
       title={isWished ? '찜 해제' : '찜하기'}
@@ -90,6 +87,6 @@ export default function WishlistButton({
             : 'text-gray-400 hover:text-[#dc2626]'
         }`}
       />
-    </motion.button>
+    </button>
   );
 }

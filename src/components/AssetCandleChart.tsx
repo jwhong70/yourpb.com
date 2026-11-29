@@ -369,16 +369,16 @@ export default function AssetCandleChart({ prices, source }: AssetCandleChartPro
   } : null);
 
   return (
-    <div className="flex flex-col h-full px-2 py-3.5 sm:p-6 rounded-none bg-box-bg border border-t-[#000000] border-b-[#000000] border-l-white border-r-white shadow-xl">
+    <div className="flex flex-col h-full px-2 py-3.5 sm:p-6 rounded-none bg-white border border-black/10 shadow-xs">
       {/* 1. 타이틀 영역 */}
       <div className="border-b border-black/10 pb-2.5 mb-2.5 px-0.5 sm:px-0">
         <div className="flex items-center gap-2">
           <h3 className="text-base sm:text-lg font-bold tracking-tight">주가 추이 (주봉)</h3>
-          <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-semibold bg-[#EA580C]/15 text-[#AA820A] border border-[#EA580C]/30">
-            블랙 & 골드
+          <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-semibold bg-[#EA580C]/15 text-[#9A3412] border border-[#EA580C]/30">
+            앰버 & 차콜
           </span>
         </div>
-        <p className="text-[11px] sm:text-xs text-[#000000]/60 mt-0.5">
+        <p className="text-[11px] sm:text-xs text-gray-500 mt-0.5">
           마우스 휠이나 터치 드래그로 확대/축소 및 이동하여 시계열을 탐색할 수 있습니다.
         </p>
       </div>
@@ -393,7 +393,7 @@ export default function AssetCandleChart({ prices, source }: AssetCandleChartPro
               onClick={() => setChartMode('candle')}
               className={`px-2 sm:px-2.5 py-1 text-xs font-bold transition-all cursor-pointer ${
                 chartMode === 'candle'
-                  ? 'bg-black text-[#EA580C] shadow-xs'
+                  ? 'bg-dark-surface text-[#EA580C] shadow-xs'
                   : 'text-gray-600 hover:text-black'
               }`}
             >
@@ -404,7 +404,7 @@ export default function AssetCandleChart({ prices, source }: AssetCandleChartPro
               onClick={() => setChartMode('line')}
               className={`px-2 sm:px-2.5 py-1 text-xs font-bold transition-all cursor-pointer ${
                 chartMode === 'line'
-                  ? 'bg-black text-[#EA580C] shadow-xs'
+                  ? 'bg-dark-surface text-[#EA580C] shadow-xs'
                   : 'text-gray-600 hover:text-black'
               }`}
             >

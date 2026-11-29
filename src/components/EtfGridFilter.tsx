@@ -3,7 +3,6 @@
 import React, { useState, useRef, useMemo, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { motion } from 'framer-motion';
 import { useQueryState, parseAsString, parseAsStringLiteral } from 'nuqs';
 import WishlistButton from '@/components/WishlistButton';
 import Fuse from 'fuse.js';
@@ -23,38 +22,6 @@ interface FilterProps {
   isLoggedIn?: boolean;
   children?: (filteredEtfs: ETF[]) => React.ReactNode;
 }
-
-const containerVariants = {
-  hidden: {},
-  show: {
-    transition: {
-      staggerChildren: 0.08,
-    },
-  },
-};
-
-const cardVariants = {
-  hidden: { 
-    opacity: 0, 
-    y: 16 
-  },
-  show: { 
-    opacity: 1, 
-    y: 0,
-    transition: { 
-      duration: 0.5, 
-      ease: [0.25, 1, 0.5, 1],
-    },
-  },
-  hover: {
-    scale: 1.05,
-    transition: { 
-      type: 'spring', 
-      stiffness: 300, 
-      damping: 20 
-    },
-  },
-};
 
 export default function Filter({ 
   initialEtfs, 
@@ -417,20 +384,16 @@ export default function Filter({
         /* 필터링 결과 그리드 */
         <div className="space-y-4">
           <div className="flex items-center justify-between px-2">
-            <span className="text-xs text-gray-500 font-semibold">
+            <span className="text-xs text-gray-500 font-semibold tabular-nums">
               조회 결과: <strong className="text-gray-900 text-sm">{filteredEtfs.length}</strong>개 항목
             </span>
           </div>
 
           {filteredEtfs.length > 0 ? (
             <div className="relative">
-              <motion.div
+              <div
                 ref={scrollContainerRef}
                 onScroll={handleScroll}
-                variants={containerVariants}
-                initial="hidden"
-                whileInView="show"
-                viewport={{ once: true, amount: 0.2 }}
                 style={{
                   scrollbarWidth: 'none',
                   msOverflowStyle: 'none'
@@ -443,11 +406,9 @@ export default function Filter({
                   const storageUrl = `https://vypehsjeufupmrpgcsbd.supabase.co/storage/v1/object/public/upload/poster-etf/${etf.ticker.toUpperCase()}.png`;
 
                   return (
-                    <motion.div
+                    <div
                       key={etf.ticker}
-                      variants={cardVariants}
-                      whileHover="hover"
-                      className={`group flex flex-col bg-box-bg border border-t-[#000000] border-b-[#000000] border-l-white border-r-white rounded-none hover:shadow-xl transition-all max-[560px]:w-[calc(50%-8px)] max-[560px]:shrink-0 ${
+                      className={`cv-card group flex flex-col bg-white border border-black/10 rounded-none shadow-xs hover:-translate-y-1 hover:border-brand/50 hover:shadow-lg transition-all duration-200 max-[560px]:w-[calc(50%-8px)] max-[560px]:shrink-0 ${
                         index % 2 === 0 ? 'max-[560px]:snap-start' : ''
                       }`}
                     >
@@ -495,22 +456,22 @@ export default function Filter({
                       </Link>
 
                       {/* 하단 정보 영역 */}
-                      <div className="p-3 flex flex-col justify-between grow gap-2 bg-box-bg">
+                      <div className="p-3 flex flex-col justify-between grow gap-2 bg-white">
                         <Link
                           href={`/etf/${etf.ticker}`}
                           onClick={recordListNav}
-                          className="block group-hover:text-sky-primary transition-colors"
+                          className="block group-hover:text-brand-dark transition-colors"
                         >
-                          <span className="text-sm font-bold text-[#000000] tracking-wide block mb-0.5">
+                          <span className="text-sm font-bold text-gray-900 tracking-wide block mb-0.5 font-mono">
                             {etf.ticker}
                           </span>
-                          <h3 className="text-base font-semibold line-clamp-2 leading-snug">
+                          <h3 className="text-base font-semibold line-clamp-2 leading-snug break-keep">
                             {etf.name}
                           </h3>
                         </Link>
 
-                        <div className="flex items-center justify-between border-t border-dark-surface pt-2 mt-auto">
-                          <span className="text-sm text-gray-700 font-medium">
+                        <div className="flex items-center justify-between border-t border-black/10 pt-2 mt-auto">
+                          <span className="text-sm text-gray-600 font-medium">
                             {etf.category}
                           </span>
                           <WishlistButton
@@ -520,15 +481,15 @@ export default function Filter({
                           />
                         </div>
                       </div>
-                    </motion.div>
+                    </div>
                   );
                 })}
-              </motion.div>
+              </div>
 
               {/* 모바일 위치 인디케이터 (화면 너비 560px 이하) */}
               {filteredEtfs.length > 2 && (
                 <div className="flex min-[561px]:hidden justify-center items-center gap-2 pt-4">
-                  <div className="px-3.5 py-1 bg-black text-[#EA580C] text-xs font-mono font-bold rounded-full border border-[#EA580C]/40 shadow-sm select-none">
+                  <div className="px-3.5 py-1 bg-dark-surface text-[#EA580C] text-xs font-mono font-bold tabular-nums rounded-full border border-[#EA580C]/40 shadow-sm select-none">
                     {Math.min(Math.floor(activeIndex / 2) + 1, Math.ceil(filteredEtfs.length / 2))} / {Math.ceil(filteredEtfs.length / 2)}
                   </div>
                 </div>
@@ -542,7 +503,7 @@ export default function Filter({
               )}
             </div>
           ) : (
-            <div className="flex flex-col items-center justify-center py-20 bg-box-bg border border-t-[#000000] border-b-[#000000] border-l-white border-r-white rounded-none text-center">
+            <div className="flex flex-col items-center justify-center py-20 bg-white border border-black/10 rounded-none text-center shadow-xs">
               <span className="text-sm text-gray-400 font-semibold">
                 해당하는 관심 ETF 상품이 존재하지 않습니다.
               </span>

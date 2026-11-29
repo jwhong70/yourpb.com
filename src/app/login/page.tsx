@@ -2,7 +2,6 @@
 
 import React, { useState, Suspense } from 'react';
 import { Mail, Lock, User, AlertCircle, CheckCircle2 } from 'lucide-react';
-import { motion, AnimatePresence } from 'framer-motion';
 import Image from 'next/image';
 import { useSearchParams } from 'next/navigation';
 import { signIn, signUp, signInWithGoogle, signInWithKakao } from '../actions/auth';
@@ -76,11 +75,8 @@ function LoginContent() {
 
   return (
     <div className="relative min-h-screen flex items-center justify-center p-4 bg-[#F9F8F6] overflow-hidden font-sans">
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8, ease: 'easeOut' }}
-        className="w-full max-w-md z-10"
+      <div
+        className="w-full max-w-md z-10 animate-modal-in"
       >
         {/* activeTab 상태에 따른 동적 배경색 지정 및 얇은 테두리 적용 */}
         <div className={`${boxBgColor} border border-white/15 rounded-none p-8 sm:p-10 shadow-2xl relative overflow-hidden transition-all duration-500`}>
@@ -129,31 +125,23 @@ function LoginContent() {
           </div>
 
           {/* 에러/성공 메시지 피드백 (다크 톤) */}
-          <AnimatePresence mode="wait">
-            {error && (
-              <motion.div
-                initial={{ opacity: 0, height: 0 }}
-                animate={{ opacity: 1, height: 'auto' }}
-                exit={{ opacity: 0, height: 0 }}
-                className="bg-red-500/10 border border-red-500/30 rounded-none p-3 mb-6 flex items-start gap-2.5"
-              >
-                <AlertCircle className="w-5 h-5 text-red-500 shrink-0 mt-0.5" />
-                <span className="text-xs text-red-200 leading-relaxed font-semibold">{error}</span>
-              </motion.div>
-            )}
+          {error && (
+            <div
+              className="bg-red-500/10 border border-red-500/30 rounded-none p-3 mb-6 flex items-start gap-2.5 animate-accordion-in"
+            >
+              <AlertCircle className="w-5 h-5 text-red-500 shrink-0 mt-0.5" />
+              <span className="text-xs text-red-200 leading-relaxed font-semibold">{error}</span>
+            </div>
+          )}
 
-            {successMessage && (
-              <motion.div
-                initial={{ opacity: 0, height: 0 }}
-                animate={{ opacity: 1, height: 'auto' }}
-                exit={{ opacity: 0, height: 0 }}
-                className="bg-green-500/10 border border-green-500/30 rounded-none p-3 mb-6 flex items-start gap-2.5"
-              >
-                <CheckCircle2 className="w-5 h-5 text-green-500 shrink-0 mt-0.5" />
-                <span className="text-xs text-green-200 leading-relaxed font-semibold">{successMessage}</span>
-              </motion.div>
-            )}
-          </AnimatePresence>
+          {successMessage && (
+            <div
+              className="bg-green-500/10 border border-green-500/30 rounded-none p-3 mb-6 flex items-start gap-2.5 animate-accordion-in"
+            >
+              <CheckCircle2 className="w-5 h-5 text-green-500 shrink-0 mt-0.5" />
+              <span className="text-xs text-green-200 leading-relaxed font-semibold">{successMessage}</span>
+            </div>
+          )}
 
           {/* 폼 */}
           <form onSubmit={handleSubmit} className="space-y-5">
@@ -288,7 +276,7 @@ function LoginContent() {
             </div>
           </div>
         </div>
-      </motion.div>
+      </div>
     </div>
   );
 }

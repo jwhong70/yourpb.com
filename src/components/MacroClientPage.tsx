@@ -2,7 +2,6 @@
 
 import React, { useState } from 'react';
 import dynamic from 'next/dynamic';
-import { motion, AnimatePresence } from 'framer-motion';
 import { downloadSvgAsPng } from './MacroCharts';
 import { useIsMounted } from '@/hooks/useIsMounted';
 import MemberPaywall from './MemberPaywall';
@@ -624,52 +623,42 @@ export default function MacroClientPage({ data, brief, isLoggedIn = false }: Cli
       </div>
 
       {/* 2단계: 중분류 & 소분류 아코디언 컨테이너 */}
-      <AnimatePresence mode="wait">
-        {activeMain !== null && (
-          <motion.div
-            key={activeMain}
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.3 }}
-            className="overflow-hidden bg-white border border-black/10 rounded-none p-2 sm:p-6 shadow-sm"
-          >
-            <div className="flex flex-col gap-4">
-              {/* 중분류 목록 출력 */}
-              {getSubCategories(activeMain).map((sub) => {
-                const isSubSelected = activeSub === sub.id;
-                return (
-                  <div key={sub.id} className="flex flex-col border border-black/10 rounded-none overflow-hidden bg-[#FAF9F5]">
-                    <button
-                      onClick={() => setActiveSub(isSubSelected ? null : sub.id)}
-                      className={`flex justify-between items-center p-3.5 sm:p-4 text-left transition-colors duration-200 ${isSubSelected ? 'bg-amber-50/60' : 'hover:bg-black/5'
-                        }`}
+      {activeMain !== null && (
+        <div
+          key={activeMain}
+          className="overflow-hidden bg-white border border-black/10 rounded-none p-2 sm:p-6 shadow-sm animate-accordion-in"
+        >
+          <div className="flex flex-col gap-4">
+            {/* 중분류 목록 출력 */}
+            {getSubCategories(activeMain).map((sub) => {
+              const isSubSelected = activeSub === sub.id;
+              return (
+                <div key={sub.id} className="cv-section flex flex-col border border-black/10 rounded-none overflow-hidden bg-[#FAF9F5]">
+                  <button
+                    onClick={() => setActiveSub(isSubSelected ? null : sub.id)}
+                    className={`flex justify-between items-center p-3.5 sm:p-4 text-left transition-colors duration-200 ${isSubSelected ? 'bg-amber-50/60' : 'hover:bg-black/5'
+                      }`}
+                  >
+                    <h4
+                      className="text-xs min-[380px]:text-sm sm:text-base md:text-lg font-bold tracking-tight flex items-center gap-2 select-none"
                     >
-                      <h4
-                        className="text-xs min-[380px]:text-sm sm:text-base md:text-lg font-bold tracking-tight flex items-center gap-2 select-none"
-                      >
-                        {sub.title}
-                      </h4>
-                      <div className="flex items-center gap-4">
-                        {/* 중분류 신호등 표시 */}
-                        <SignalBadge signal={sub.signal} />
-                        <ChevronDown
-                          className={`w-3.5 h-3.5 md:w-5 md:h-5 transition-transform duration-200 text-gray-500 ${isSubSelected ? 'transform rotate-180 text-amber-700' : ''
-                            }`}
-                        />
-                      </div>
-                    </button>
+                      {sub.title}
+                    </h4>
+                    <div className="flex items-center gap-4">
+                      {/* 중분류 신호등 표시 */}
+                      <SignalBadge signal={sub.signal} />
+                      <ChevronDown
+                        className={`w-3.5 h-3.5 md:w-5 md:h-5 transition-transform duration-200 text-gray-500 ${isSubSelected ? 'transform rotate-180 text-amber-700' : ''
+                          }`}
+                      />
+                    </div>
+                  </button>
 
-                    {/* 3단계: 소분류 아이템 리스트 아코디언 */}
-                    <AnimatePresence>
-                      {isSubSelected && (
-                        <motion.div
-                          initial={{ opacity: 0, height: 0 }}
-                          animate={{ opacity: 1, height: 'auto' }}
-                          exit={{ opacity: 0, height: 0 }}
-                          transition={{ duration: 0.25 }}
-                          className="overflow-hidden border-t border-black/10 bg-white"
-                        >
+                  {/* 3단계: 소분류 아이템 리스트 아코디언 */}
+                  {isSubSelected && (
+                    <div
+                      className="overflow-hidden border-t border-black/10 bg-white animate-accordion-in"
+                    >
                           <div className="p-4 flex flex-col gap-3">
                             {getItemsForSub(sub.id).map((item, itemIdx) => {
                               const chartKey = `${sub.id}-${itemIdx}`;
@@ -733,21 +722,17 @@ export default function MacroClientPage({ data, brief, isLoggedIn = false }: Cli
                                     <div className="flex items-center gap-4">
                                       {/* 신호등 제거 */}
                                       <ChevronDown
-                                        className={`w-3.5 h-3.5 text-white transition-transform duration-200 ${isChartOpen ? 'transform rotate-180 text-white' : ''
+                                        className={`w-3.5 h-3.5 text-white transition-transform duration-200 ${isChartOpen ? 'transform rotate-180' : ''
                                           }`}
                                       />
                                     </div>
                                   </div>
 
                                   {/* 소분류 차트 렌더링 영역 */}
-                                  <AnimatePresence>
-                                    {isChartOpen && (
-                                      <motion.div
-                                        initial={{ opacity: 0, height: 0 }}
-                                        animate={{ opacity: 1, height: 'auto' }}
-                                        exit={{ opacity: 0, height: 0 }}
-                                        className="overflow-hidden bg-[#F9F8F6] border-t border-[#000000]"
-                                      >
+                                  {isChartOpen && (
+                                    <div
+                                      className="overflow-hidden bg-[#F9F8F6] border-t border-black/15 animate-accordion-in"
+                                    >
                                         <div className="p-1 sm:p-4">
                                           {!isLoggedIn ? (
                                             <MemberPaywall
@@ -793,25 +778,22 @@ export default function MacroClientPage({ data, brief, isLoggedIn = false }: Cli
                                                 />
                                               )}
                                             </>
-                                          )}
-                                        </div>
-                                      </motion.div>
-                                    )}
-                                  </AnimatePresence>
+                                            )}
+                                          </div>
+                                    </div>
+                                  )}
                                 </div>
                               );
                             })}
                           </div>
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
-                  </div>
-                );
-              })}
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      )}
     </div>
   );
 }

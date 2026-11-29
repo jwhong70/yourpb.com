@@ -426,9 +426,9 @@ export default function DiagnosisClientPage({ initialUser }: DiagnosisClientPage
         {(!isCompleted || !isStarted) && (
           <div ref={cardRef} className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
             {isStarted && (
-              <div className="bg-white border border-black p-6 sm:p-8 space-y-6 shadow-xl relative">
+              <div className="bg-white border border-black/10 p-6 sm:p-8 space-y-6 shadow-md relative">
                 {/* 상단 프로그레스 바 */}
-                <div className="space-y-2">
+                <div className="space-y-2 tabular-nums">
                   <div className="flex items-center justify-between text-xs">
                     <span className="font-extrabold text-black tracking-wider">
                       QUESTION {currentStep + 1} / {BIAS_QUESTIONS.length}
@@ -470,7 +470,7 @@ export default function DiagnosisClientPage({ initialUser }: DiagnosisClientPage
                 </div>
 
                 {/* 질문 박스 */}
-                <div className="p-4 sm:p-5 bg-box-bg border border-black text-sm sm:text-base font-semibold text-gray-900 leading-relaxed">
+                <div className="p-4 sm:p-5 bg-[#FAF9F5] border border-black/10 text-sm sm:text-base font-semibold text-gray-900 leading-relaxed text-pretty break-keep">
                   <span className="text-[#EA580C] font-black mr-2">Q.</span>
                   {currentQ.question}
                 </div>
@@ -482,9 +482,9 @@ export default function DiagnosisClientPage({ initialUser }: DiagnosisClientPage
                     const isSubmitted = isCurrentSubmitted;
                     const isOptBiased = opt.isBias;
 
-                    let borderClass = 'border-gray-300 hover:border-black bg-white text-gray-800 hover:bg-gray-50';
+                    let borderClass = 'border-black/15 hover:border-brand bg-white text-gray-800 hover:bg-gray-50';
                     if (isSelected && !isSubmitted) {
-                      borderClass = 'border-black bg-amber-50/70 ring-2 ring-black text-black';
+                      borderClass = 'border-brand bg-amber-50/70 ring-2 ring-brand text-gray-900';
                     } else if (isSubmitted) {
                       if (isSelected) {
                         borderClass = isOptBiased
@@ -669,30 +669,30 @@ export default function DiagnosisClientPage({ initialUser }: DiagnosisClientPage
         {isCompleted && (
           <div ref={resultRef} className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
             {/* 결과 종합 헤더 카드 */}
-            <div className="bg-white border border-black p-6 sm:p-8 space-y-6 shadow-xl relative overflow-hidden">
+            <div className="bg-white border border-black/10 p-6 sm:p-8 space-y-6 shadow-md relative overflow-hidden">
               <div className="space-y-2 text-center sm:text-left">
                 <span className="text-xs font-bold text-[#EA580C] uppercase tracking-widest flex items-center justify-center sm:justify-start gap-1.5">
                   <Sparkles className="w-3.5 h-3.5" />
                   진단 완료 리포트
                 </span>
-                <h2 className="text-2xl sm:text-3xl font-black tracking-tight">
+                <h2 className="text-2xl sm:text-3xl font-black tracking-tight break-keep">
                   {initialUser?.name || '고객'}님의 투자 행동 편향 진단 종합 결과
                 </h2>
-                <p className="text-xs sm:text-sm text-gray-600 leading-relaxed font-normal">
+                <p className="text-xs sm:text-sm text-gray-600 leading-relaxed font-normal text-pretty break-keep">
                   19가지 행동재무학적 투자 문항을 정밀 분석한 결과, 아래와 같은 심리적 취약점이 확인되었습니다.
                 </p>
               </div>
 
               {/* 스코어보드 그리드 */}
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
-                <div className="p-4 bg-box-bg border border-gray-300 text-center space-y-1">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2 tabular-nums">
+                <div className="p-4 bg-[#FAF9F5] border border-black/10 text-center space-y-1">
                   <span className="text-xs text-gray-600 font-medium">주의 판정 편향 수</span>
                   <div className="text-3xl font-black text-gray-900">
                     {totalBiasedCount} <span className="text-sm font-normal text-gray-500">/ 19개</span>
                   </div>
                 </div>
 
-                <div className="p-4 bg-box-bg border border-gray-300 text-center space-y-1">
+                <div className="p-4 bg-[#FAF9F5] border border-black/10 text-center space-y-1">
                   <span className="text-xs text-gray-600 font-medium">유형별 취약도</span>
                   <div className="text-xs text-gray-800 font-bold pt-1 space-y-0.5">
                     <div>인지적 오류: <span className="text-blue-700">{cognitiveBiasedCount}개</span></div>
@@ -700,7 +700,7 @@ export default function DiagnosisClientPage({ initialUser }: DiagnosisClientPage
                   </div>
                 </div>
 
-                <div className="p-4 bg-box-bg border border-gray-300 text-center space-y-1">
+                <div className="p-4 bg-[#FAF9F5] border border-black/10 text-center space-y-1">
                   <span className="text-xs text-gray-600 font-medium">심리적 위험도 등급</span>
                   <div className="pt-0.5">
                     <span className={`inline-block px-3 py-1 text-xs font-black border ${riskGrade.badge}`}>
@@ -806,7 +806,7 @@ export default function DiagnosisClientPage({ initialUser }: DiagnosisClientPage
             </div>
 
             {/* 전체 19개 편향 점검 매트릭스 표 */}
-            <div className="bg-white border border-black p-5 sm:p-6 space-y-4 shadow-md">
+            <div className="bg-white border border-black/10 p-5 sm:p-6 space-y-4 shadow-xs">
               <h3 className="text-base font-bold flex items-center gap-2">
                 <Brain className="w-4 h-4 text-[#EA580C]" />
                 <span>19개 행동 편향 종합 진단 현황표</span>
@@ -837,7 +837,7 @@ export default function DiagnosisClientPage({ initialUser }: DiagnosisClientPage
             </div>
 
             {/* 진단 완료 고객 전용: 4단계 심리 극복 & 자산관리 연계 로드맵 (CX 향상) */}
-            <div className="bg-white border border-black p-6 sm:p-8 space-y-6 shadow-xl">
+            <div className="bg-white border border-black/10 p-6 sm:p-8 space-y-6 shadow-md">
               <div className="space-y-1.5 border-b border-gray-200 pb-4">
                 <span className="text-xs font-bold text-[#EA580C] uppercase tracking-widest flex items-center gap-1.5">
                   <Compass className="w-4 h-4 text-[#EA580C]" />
@@ -945,7 +945,7 @@ export default function DiagnosisClientPage({ initialUser }: DiagnosisClientPage
               </Link>
               <Link
                 href="/monthly"
-                className="w-full sm:w-auto px-6 py-3.5 bg-white/10 hover:bg-white/20 text-white font-bold text-sm flex items-center justify-center gap-2 border border-white/20 transition-all cursor-pointer"
+                className="w-full sm:w-auto px-6 py-3.5 bg-dark-surface hover:bg-dark-surface-hover text-white font-bold text-sm flex items-center justify-center gap-2 border border-black/15 transition-all cursor-pointer shadow-xs"
               >
                 <Layers className="w-4 h-4" />
                 <span>이달의 모델 포트폴리오 둘러보기</span>
@@ -959,8 +959,8 @@ export default function DiagnosisClientPage({ initialUser }: DiagnosisClientPage
       {/* 5. 프리미엄 유료 혜택 안내 모달 (무료 회원 클릭 시) */}
       {/* ============================================================ */}
       {showPremiumModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-xs p-4 print:hidden animate-in fade-in duration-200">
-          <div className="bg-white border border-black max-w-md w-full p-6 sm:p-8 space-y-5 shadow-2xl relative text-gray-900">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-xs p-4 print:hidden">
+          <div className="bg-white border border-black/15 max-w-md w-full p-6 sm:p-8 space-y-5 shadow-2xl relative text-gray-900 animate-modal-in">
             <button
               onClick={() => setShowPremiumModal(false)}
               className="absolute top-4 right-4 text-gray-400 hover:text-black transition-colors cursor-pointer"

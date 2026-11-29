@@ -3,7 +3,6 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { Download, Lock, Sparkles, X, ArrowRight } from 'lucide-react';
-import { motion, AnimatePresence } from 'framer-motion';
 import { toast } from 'sonner';
 
 interface EtfPdfDownloadButtonProps {
@@ -66,16 +65,11 @@ export default function EtfPdfDownloadButton({
       </div>
 
       {/* 프리미엄 안내 모달 */}
-      <AnimatePresence>
-        {isModalOpen && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
-            <motion.div
-              initial={{ opacity: 0, scale: 0.95, y: 10 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.95, y: 10 }}
-              transition={{ duration: 0.2 }}
-              className="relative w-full max-w-lg bg-dark-surface border border-white/20 p-6 sm:p-8 rounded-none shadow-2xl text-center font-sans text-white overflow-hidden"
-            >
+      {isModalOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
+          <div
+            className="relative w-full max-w-lg bg-dark-surface border border-white/20 p-6 sm:p-8 rounded-none shadow-2xl text-center font-sans text-white overflow-hidden animate-modal-in"
+          >
               {/* 닫기 버튼 */}
               <button
                 onClick={() => setIsModalOpen(false)}
@@ -136,10 +130,9 @@ export default function EtfPdfDownloadButton({
                   </Link>
                 )}
               </div>
-            </motion.div>
           </div>
-        )}
-      </AnimatePresence>
+        </div>
+      )}
     </>
   );
 }

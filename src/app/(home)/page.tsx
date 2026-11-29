@@ -11,7 +11,7 @@ import { getMonthlyBrief } from '@/lib/monthly-brief';
 
 const PortfolioCalculator = dynamic(() => import('@/components/PortfolioCalculator'), {
   loading: () => (
-    <div className="p-6 bg-white border border-black shadow-xs animate-pulse">
+    <div className="p-6 bg-white border border-black/10 shadow-xs animate-pulse">
       <div className="h-6 w-48 bg-black/10 mb-4" />
       <div className="h-10 bg-black/5" />
     </div>
@@ -20,7 +20,7 @@ const PortfolioCalculator = dynamic(() => import('@/components/PortfolioCalculat
 
 const PortfolioHistoryTimeline = dynamic(() => import('@/components/PortfolioHistoryTimeline'), {
   loading: () => (
-    <div className="p-6 bg-white border border-black shadow-xs animate-pulse">
+    <div className="p-6 bg-white border border-black/10 shadow-xs animate-pulse">
       <div className="h-6 w-56 bg-black/10 mb-4" />
       <div className="h-20 bg-black/5" />
     </div>
@@ -124,8 +124,8 @@ export default async function Home() {
             </div>
           </summary>
 
-          <div className="p-5 sm:p-6 border-t border-black/10 bg-[#FAF9F5] space-y-4 animate-in fade-in duration-150">
-            <p className="text-sm sm:text-base text-gray-800 leading-relaxed font-normal whitespace-pre-line break-keep">
+          <div className="p-5 sm:p-6 border-t border-black/10 bg-[#FAF9F5] space-y-4">
+            <p className="text-sm sm:text-base text-gray-800 leading-relaxed font-normal whitespace-pre-line text-pretty break-keep">
               {brief.sections.strategy}
             </p>
             <div className="pt-3 border-t border-black/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-gray-500">
@@ -167,31 +167,31 @@ export default async function Home() {
               return (
                 <div
                   key={row.type}
-                  className={`flex flex-col sm:flex-row sm:items-center justify-between p-4 bg-white border border-[#000000] rounded-none transition-all duration-200 ${isZero ? 'opacity-30' : 'hover:bg-gray-50'}`}
+                  className={`flex flex-col sm:flex-row sm:items-center justify-between p-4 bg-white border border-black/10 shadow-2xs rounded-none transition-all duration-200 ${isZero ? 'opacity-30' : 'hover:border-brand/40 hover:bg-gray-50/70'}`}
                 >
                   {/* 좌측: 컬러칩 + 자산 유형 + 자산 설명 */}
-                  <div className="flex items-center gap-3.5 text-base font-bold text-[#000000]">
+                  <div className="flex items-center gap-3.5 text-base font-bold text-gray-900">
                     <span className="w-3.5 h-3.5 rounded-full shrink-0" style={{ backgroundColor: row.color }} />
                     <span className="min-w-10">{row.type}</span>
                     <span className="text-gray-300 font-normal hidden sm:inline">|</span>
-                    <span className="text-sm font-semibold text-[#000000] truncate max-w-45 sm:max-w-70">
+                    <span className="text-sm font-semibold text-gray-800 truncate max-w-45 sm:max-w-70">
                       {row.name}
                     </span>
                   </div>
 
                   {/* 우측: 티커 링크 + 비중 퍼센트 */}
-                  <div className="flex items-center justify-between sm:justify-end gap-6 mt-2 sm:mt-0 border-t border-[#000000]/10 pt-2 sm:pt-0 sm:border-0">
+                  <div className="flex items-center justify-between sm:justify-end gap-6 mt-2 sm:mt-0 border-t border-black/10 pt-2 sm:pt-0 sm:border-0">
                     {row.ticker ? (
                       <Link
                         href={`/etf/${row.ticker}`}
-                        className="px-2 py-0.5 border border-black text-[#000000] text-xs font-bold font-mono rounded-none hover:bg-black hover:text-white transition-colors"
+                        className="px-2 py-0.5 border border-black/15 text-gray-900 text-xs font-bold font-mono rounded-none hover:bg-dark-surface hover:text-white transition-colors"
                       >
                         {row.ticker}
                       </Link>
                     ) : (
-                      <span className="text-[10px] text-[#000000]/30 select-none uppercase tracking-wider">no ticker</span>
+                      <span className="text-[10px] text-gray-400 select-none uppercase tracking-wider">no ticker</span>
                     )}
-                    <span className="text-lg font-extrabold font-mono text-[#000000] min-w-10 text-right">
+                    <span className="text-lg font-extrabold font-mono tabular-nums text-gray-900 min-w-10 text-right">
                       {row.pct}%
                     </span>
                   </div>

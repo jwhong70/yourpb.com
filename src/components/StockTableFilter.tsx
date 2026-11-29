@@ -515,10 +515,10 @@ export default function Filter({
         </div>
 
         {sortedStocks.length > 0 ? (
-          <div className="overflow-x-auto rounded-none border border-t-[#000000] border-b-[#000000] border-l-white border-r-white bg-box-bg shadow-lg">
+          <div className="overflow-x-auto rounded-none border border-black/10 bg-white shadow-sm">
             <table className="w-full text-left border-collapse text-xs font-sans table-fixed">
               <thead>
-                <tr className="bg-dark-surface text-white font-bold text-xs uppercase tracking-wider select-none divide-x divide-white">
+                <tr className="bg-dark-surface text-white font-bold text-xs uppercase tracking-wider select-none divide-x divide-white/15">
                   <th
                     onClick={() => handleSort('name')}
                     className="py-2.5 px-3 sm:px-6 cursor-pointer hover:bg-dark-surface-hover transition-colors"
@@ -539,7 +539,7 @@ export default function Filter({
                   </th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#000000] text-xs text-gray-900 font-sans">
+              <tbody className="divide-y divide-black/10 text-xs text-gray-900 font-sans">
                 {displayedStocks.map((stock) => {
                   const periodYield = stock[`yield_${selectedPeriod}` as keyof StockWithPrice] as number | null;
                   const yieldStyle = getYieldStyle(periodYield);
@@ -550,7 +550,7 @@ export default function Filter({
                         key={stock.ticker}
                         onClick={() => handleRowClick(stock.ticker)}
                         onMouseEnter={() => router.prefetch(`/stock/${stock.ticker}`)}
-                        className="hover:bg-black/5 transition-colors cursor-pointer group divide-x divide-white"
+                        className="hover:bg-black/5 transition-colors cursor-pointer group divide-x divide-black/5"
                       >
                        <td className="py-2.5 px-3 sm:px-6 align-middle" title={`${stock.name} (${stock.ticker})`}>
                          <div className="flex items-center gap-2.5">
@@ -581,7 +581,7 @@ export default function Filter({
                            </div>
                          </div>
                        </td>
-                       <td className={`py-2.5 px-1 sm:px-6 text-right align-middle truncate ${yieldStyle.colorClass}`}>
+                       <td className={`py-2.5 px-1 sm:px-6 text-right align-middle truncate tabular-nums ${yieldStyle.colorClass}`}>
                          {yieldStyle.text}
                        </td>
                      </tr>
@@ -596,7 +596,7 @@ export default function Filter({
             )}
           </div>
         ) : (
-          <div className="flex flex-col items-center justify-center py-20 bg-box-bg border border-t-[#000000] border-b-[#000000] border-l-white border-r-white rounded-none text-center">
+          <div className="flex flex-col items-center justify-center py-20 bg-white border border-black/10 rounded-none text-center shadow-xs">
             <span className="text-sm text-gray-400 font-semibold">
               필터에 해당하는 주식 종목이 존재하지 않습니다.
             </span>
