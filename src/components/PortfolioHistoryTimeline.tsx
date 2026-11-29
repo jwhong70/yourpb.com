@@ -5,6 +5,14 @@ import Link from 'next/link';
 import { ChevronDown, ChevronUp, History, TrendingUp, TrendingDown, ArrowRight } from 'lucide-react';
 import { PB_PORTFOLIO_HISTORY, RebalancingHistoryItem } from '@/config/portfolio-history';
 
+const formatPortfolioSummary = (raw: string) =>
+  raw
+    .replace(/^\[|\]$/g, '')
+    .trim()
+    .split(',')
+    .map((part) => part.trim().replace(/:(\d+(?:\.\d+)?)$/, ':$1%'))
+    .join(', ');
+
 export default function PortfolioHistoryTimeline() {
   const [expandedId, setExpandedId] = useState<string | null>(
     PB_PORTFOLIO_HISTORY.length > 0 ? PB_PORTFOLIO_HISTORY[0].id : null
@@ -164,15 +172,15 @@ export default function PortfolioHistoryTimeline() {
                     </div>
                   </div>
 
-                  {/* 변경 전후 포트폴리오 비교 문자열 칩 */}
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pt-2 text-xs font-mono">
+                  {/* 변경 전후 포트폴리오 비교 문자열 */}
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pt-2 text-xs font-mono tabular-nums">
                     <div className="p-2.5 bg-white border border-black/10">
                       <span className="font-bold text-gray-500 block mb-1">기존 비중</span>
-                      <span className="text-gray-800 font-semibold">{item.previousPortfolio}</span>
+                      <span className="text-gray-800 font-semibold break-keep">{formatPortfolioSummary(item.previousPortfolio)}</span>
                     </div>
                     <div className="p-2.5 bg-white border border-black/10">
                       <span className="font-bold text-gray-500 block mb-1">변경 후 비중</span>
-                      <span className="text-black font-extrabold">{item.newPortfolio}</span>
+                      <span className="text-gray-900 font-extrabold break-keep">{formatPortfolioSummary(item.newPortfolio)}</span>
                     </div>
                   </div>
                 </div>
