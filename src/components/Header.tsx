@@ -262,7 +262,7 @@ export default function Header({ initialUser }: HeaderProps) {
                     { name: '선행학습실', href: '/learning' },
                     { name: '행동 편향 진단', href: '/diagnosis' },
                     { name: '당신의 피비는?', href: '/about' },
-                  ].map((item) => {
+                  ].map((item, idx) => {
                     const isActive = pathname === item.href;
                     return (
                       <Link
@@ -270,7 +270,9 @@ export default function Header({ initialUser }: HeaderProps) {
                         href={item.href}
                         prefetch={true}
                         onClick={() => setIsMobileMenuOpen(false)}
-                        className={`flex items-center justify-between px-3.5 py-3 min-h-[44px] border-b border-black/10 last:border-b-0 text-sm font-bold transition-colors ${
+                        className={`flex items-center justify-between px-3.5 py-3 min-h-[44px] text-sm font-bold transition-colors ${
+                          idx > 0 ? 'border-t border-black/10' : ''
+                        } ${
                           isActive
                             ? 'bg-[#FFF7ED] text-[#9A3412]'
                             : 'text-gray-800 hover:bg-gray-50'
