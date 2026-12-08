@@ -517,8 +517,8 @@ export default function Filter({
         {sortedStocks.length > 0 ? (
           <div className="ui-table-wrap">
             <table className="w-full text-left border-collapse text-xs font-sans table-fixed">
-              <thead>
-                <tr className="bg-dark-surface text-white font-bold text-xs uppercase tracking-wider select-none divide-x divide-white/15 border-b-2 border-brand">
+              <thead className="border-b-2 border-b-brand">
+                <tr className="bg-dark-surface text-white font-bold text-xs uppercase tracking-wider select-none divide-x divide-white/15">
                   <th
                     onClick={() => handleSort('name')}
                     className="py-2.5 px-3 sm:px-6 cursor-pointer hover:bg-dark-surface-hover transition-colors"
