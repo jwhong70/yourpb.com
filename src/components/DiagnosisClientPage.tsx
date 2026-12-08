@@ -282,22 +282,22 @@ export default function DiagnosisClientPage({ initialUser }: DiagnosisClientPage
       <div className="print:hidden">
         {/* 상단 히어로 배너 */}
         <section className="relative overflow-hidden bg-white border-b border-black/10 pt-28 pb-14 select-none shadow-xs">
-          <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4">
+          <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-left space-y-4">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-[#EA580C]/15 border border-[#EA580C]/40 text-[#EA580C] text-xs font-bold uppercase tracking-widest">
               <Sparkles className="w-3.5 h-3.5" />
               <span>행동재무학 기반 실전 진단 솔루션</span>
             </div>
             
-            <h1 className="text-xl sm:text-2xl lg:text-3xl font-extrabold tracking-tight select-none">
+            <h1 className="ui-section-heading w-full text-xl sm:text-2xl font-extrabold tracking-tight select-none">
               투자 행동 편향 정밀 진단
             </h1>
             
-            <p className="text-xs sm:text-sm text-gray-600 max-w-2xl mx-auto leading-relaxed font-normal">
+            <p className="text-xs sm:text-sm text-gray-600 max-w-2xl leading-relaxed font-normal">
               워런 버핏은 &ldquo;투자는 지능이 아니라 감정을 다스리는 싸움&rdquo;이라 했습니다.<br className="hidden sm:inline" />
               19가지 실전 문항을 통해 나의 무의식적 투자 심리 약점을 진단하고, 맞춤형 극복 처방전을 발급받으세요.
             </p>
 
-            <div className="flex flex-wrap items-center justify-center gap-2.5 pt-2 text-xs text-gray-600 font-semibold">
+            <div className="flex flex-wrap items-center justify-start gap-2.5 pt-2 text-xs text-gray-600 font-semibold">
               <span className="px-3 py-1 bg-box-bg border border-gray-300">⏱️ 소요시간 약 5분</span>
               <span className="px-3 py-1 bg-box-bg border border-gray-300">📊 총 19문항 정밀 분석</span>
               <span className="px-3 py-1 bg-box-bg border border-gray-300">🎁 진단 및 해설 100% 무료</span>
@@ -305,7 +305,7 @@ export default function DiagnosisClientPage({ initialUser }: DiagnosisClientPage
 
             {/* 진단 완료 고객 전용 요약 스냅샷 배너 */}
             {isCompleted && (
-              <div className="max-w-xl mx-auto mt-4 p-3.5 bg-box-bg border border-black/20 text-xs text-gray-800 flex flex-wrap items-center justify-between gap-3 shadow-xs">
+              <div className="max-w-xl mt-4 p-3.5 bg-box-bg border border-black/20 text-xs text-gray-800 flex flex-wrap items-center justify-between gap-3 shadow-xs">
                 <div className="flex items-center gap-2 font-bold">
                   <Award className="w-4 h-4 text-[#EA580C]" />
                   <span>
@@ -921,7 +921,7 @@ export default function DiagnosisClientPage({ initialUser }: DiagnosisClientPage
         {/* 4. 하단 Contact Us & 1:1 VIP 자산관리 상담 배너 (Monthly 스타일) */}
         {/* ============================================================ */}
         <section className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 pt-4">
-          <div className="p-6 sm:p-8 bg-linear-to-br from-amber-50/90 via-white to-amber-50/60 border border-black/10 border-l-4 border-l-[#EA580C] text-gray-900 space-y-6 shadow-xs">
+          <div className="p-6 sm:p-8 bg-linear-to-br from-amber-50/90 via-white to-amber-50/60 border border-black/20 text-gray-900 space-y-6 shadow-xs">
             <div className="space-y-2 text-center sm:text-left">
               <span className="text-xs font-bold text-[#EA580C] uppercase tracking-widest flex items-center justify-center sm:justify-start gap-1.5">
                 <Sparkles className="w-3.5 h-3.5" />
@@ -1050,22 +1050,22 @@ export default function DiagnosisClientPage({ initialUser }: DiagnosisClientPage
           </div>
 
           {/* 19개 편향 매트릭스 표 (현황표 소제목 생략) */}
-          <table className="w-full text-[9px] border-collapse border border-gray-300">
+          <table className="w-full text-[9px] border-collapse border-y border-gray-300">
             <thead>
               <tr className="bg-gray-100 text-gray-800">
-                <th className="border border-gray-300 py-1 px-1.5 text-center w-8">No</th>
-                <th className="border border-gray-300 py-1 px-1.5 text-left">편향 명칭</th>
-                <th className="border border-gray-300 py-1 px-1.5 text-center w-16">구분</th>
-                <th className="border border-gray-300 py-1 px-1.5 text-center w-20">진단 결과</th>
+                <th className="border-y border-gray-300 py-1 px-1.5 text-center w-8">No</th>
+                <th className="border-y border-gray-300 py-1 px-1.5 text-left">편향 명칭</th>
+                <th className="border-y border-gray-300 py-1 px-1.5 text-center w-16">구분</th>
+                <th className="border-y border-gray-300 py-1 px-1.5 text-center w-20">진단 결과</th>
               </tr>
             </thead>
             <tbody>
               {evaluatedQuestions.map((q) => (
                 <tr key={q.id} className={q.isBiased ? 'bg-red-50/60' : ''}>
-                  <td className="border border-gray-300 py-0.5 px-1 text-center font-bold">{q.id}</td>
-                  <td className="border border-gray-300 py-0.5 px-1.5 font-medium">{q.name} ({q.englishName})</td>
-                  <td className="border border-gray-300 py-0.5 px-1 text-center text-gray-600">{q.categoryLabel}</td>
-                  <td className="border border-gray-300 py-0.5 px-1 text-center font-bold">
+                  <td className="border-y border-gray-300 py-0.5 px-1 text-center font-bold">{q.id}</td>
+                  <td className="border-y border-gray-300 py-0.5 px-1.5 font-medium">{q.name} ({q.englishName})</td>
+                  <td className="border-y border-gray-300 py-0.5 px-1 text-center text-gray-600">{q.categoryLabel}</td>
+                  <td className="border-y border-gray-300 py-0.5 px-1 text-center font-bold">
                     {q.isBiased ? (
                       <span className="text-red-600">⚠️ 주의 판정</span>
                     ) : (

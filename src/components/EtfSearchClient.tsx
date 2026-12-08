@@ -173,8 +173,8 @@ function EtfTableContent({
       {sortedList.length > 0 ? (
         <div className="ui-table-wrap">
           <table className="w-full text-left border-collapse text-xs font-sans table-fixed">
-            <thead className="border-b-2 border-b-brand">
-              <tr className="bg-dark-surface text-white font-bold text-xs uppercase tracking-wider select-none divide-x divide-white/15">
+            <thead>
+              <tr className="bg-dark-surface text-white font-bold text-xs uppercase tracking-wider select-none">
                 <th
                   onClick={() => handleSort('name')}
                   className="py-2.5 px-3 sm:px-6 cursor-pointer hover:bg-dark-surface-hover transition-colors"
@@ -204,7 +204,7 @@ function EtfTableContent({
                     key={etf.ticker}
                     onClick={() => router.push(`/etf/${etf.ticker}`)}
                     onMouseEnter={() => router.prefetch(`/etf/${etf.ticker}`)}
-                    className="even:bg-[#FAF9F5] hover:bg-brand-surface/50 transition-colors cursor-pointer group divide-x divide-black/15"
+                    className="even:bg-[#FAF9F5] hover:bg-brand-surface/50 transition-colors cursor-pointer group"
                   >
                     <td className="py-2.5 px-3 sm:px-6 align-middle" title={`${etf.name} (${etf.ticker})`}>
                       <div className="flex items-center gap-2.5">

@@ -42,7 +42,7 @@ export default async function SupportPage() {
               <div className="space-y-3">
                 <div className="flex items-center gap-3">
                   <Headphones className="w-8 h-8 text-[#EA580C]" />
-                  <h1 className="text-2xl sm:text-3xl font-black tracking-tight">고객센터</h1>
+                  <h1 className="text-xl sm:text-2xl font-extrabold tracking-tight select-none">고객센터</h1>
                 </div>
                 <p className="text-white/60 text-sm sm:text-base leading-relaxed">
                   당신의 피비 서비스 이용 중 불편한 점이 있으시거나 제휴 및 기타 문의 사항이 있으시다면 언제든 아래의 채널로 연락 주시기 바랍니다. 친절하고 신속하게 답변해 드리겠습니다.

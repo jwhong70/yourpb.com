@@ -30,7 +30,7 @@ export default async function SubscribeFailPage({ searchParams }: FailPageProps)
               <div className="flex justify-center">
                 <XCircle className="w-16 h-16 text-[#D60016]" />
               </div>
-              <h1 className="text-2xl sm:text-3xl font-black tracking-tight">
+              <h1 className="text-xl sm:text-2xl font-extrabold tracking-tight select-none">
                 결제에 실패하였습니다
               </h1>
               <p className="text-sm text-gray-500 leading-relaxed">

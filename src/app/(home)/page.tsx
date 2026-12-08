@@ -78,7 +78,7 @@ export default async function Home() {
       <section className="space-y-6">
         <div className="space-y-2.5 border-b border-black/10 pb-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
           <div>
-            <h2 className="text-xl font-extrabold tracking-tight sm:text-2xl select-none">
+            <h2 className="ui-section-heading text-xl font-extrabold tracking-tight sm:text-2xl select-none">
               당신의 피비 월간 자산배분 전략
             </h2>
             <p className="text-xs sm:text-sm text-gray-500 mt-0.5">
@@ -101,7 +101,7 @@ export default async function Home() {
         </div>
 
         {/* 한줄 시장 테마 헤드라인 (에르메스 앰버 오렌지 포인트) */}
-        <div className="p-4 sm:p-5 bg-linear-to-r from-brand-surface/80 via-white to-white border border-black/20 border-l-4 border-l-brand shadow-sm">
+        <div className="p-4 sm:p-5 bg-linear-to-r from-brand-surface/80 via-white to-white border border-black/20 shadow-sm">
           <p className="text-base sm:text-lg font-bold leading-relaxed tracking-tight text-[#9A3412] break-keep">
             &ldquo;{brief.headline}&rdquo;
           </p>
@@ -167,7 +167,7 @@ export default async function Home() {
               return (
                 <div
                   key={row.type}
-                  className={`flex flex-col sm:flex-row sm:items-center justify-between p-4 bg-white border border-black/20 shadow-sm rounded-none ${isZero ? 'opacity-35' : 'border-l-4 border-l-brand'}`}
+                  className={`flex flex-col sm:flex-row sm:items-center justify-between p-4 bg-white border border-black/20 shadow-sm rounded-none ${isZero ? 'opacity-35' : ''}`}
                 >
                   {/* 좌측: 컬러칩 + 자산 유형 + 자산 설명 */}
                   <div className="flex items-center gap-3.5 text-base font-bold text-gray-900">

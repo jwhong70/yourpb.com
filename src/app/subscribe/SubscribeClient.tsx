@@ -177,7 +177,7 @@ export default function SubscribeClient({ initialUser }: SubscribeClientProps) {
   if (user && user.membership_status === 'premium') {
     return (
       <div className="max-w-2xl mx-auto space-y-8 pt-6">
-        <div className="bg-white border-2 border-[#EA580C] p-8 sm:p-10 shadow-md space-y-6 text-gray-900 text-center">
+        <div className="bg-white border border-black/20 p-8 sm:p-10 shadow-md space-y-6 text-gray-900 text-center">
           <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-[#EA580C]/10 border border-[#EA580C] mb-2">
             <Award className="w-8 h-8 text-[#EA580C]" />
           </div>
@@ -294,7 +294,7 @@ export default function SubscribeClient({ initialUser }: SubscribeClientProps) {
           onClick={() => setSelectedPlan('6months')}
           className={`flex flex-col bg-white border cursor-pointer rounded-none p-8 lg:p-10 shadow-md justify-between space-y-8 relative transition-all duration-300 ${
             selectedPlan === '6months' 
-              ? 'border-2 border-[#EA580C] scale-105 z-10 ring-2 ring-[#EA580C]/20 shadow-lg' 
+              ? 'border-2 border-gray-900 scale-105 z-10 ring-2 ring-black/10 shadow-lg' 
               : 'border-black/10 opacity-80 hover:opacity-100'
           }`}
         >

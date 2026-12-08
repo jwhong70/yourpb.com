@@ -13,7 +13,7 @@ export default async function TermsPage() {
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="bg-box-bg border border-[#000000] p-6 sm:p-10 shadow-lg space-y-8 rounded-none">
             <div className="border-b border-[#000000] pb-6">
-              <h1 className="text-2xl sm:text-3xl font-black tracking-tight">
+              <h1 className="ui-section-heading w-full text-xl sm:text-2xl font-extrabold tracking-tight select-none">
                 서비스 이용약관
               </h1>
               <p className="text-xs text-gray-500 mt-2">

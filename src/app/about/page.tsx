@@ -93,9 +93,9 @@ export default async function AboutPage() {
               </div>
 
               {/* 이력서 요약 문구 및 메인 설명 */}
-              <div className="flex-1 space-y-3.5 text-center md:text-left">
+              <div className="flex-1 space-y-3.5 text-left">
                 <div className="space-y-1.5">
-                  <h1 className="text-xl font-extrabold tracking-tight sm:text-2xl select-none">
+                  <h1 className="ui-section-heading w-full text-xl font-extrabold tracking-tight sm:text-2xl select-none">
                     홍선생
                   </h1>
                 </div>
@@ -114,7 +114,7 @@ export default async function AboutPage() {
 
           {/* 2. 서비스 헌장 & 핵심 고객 페르소나 (신설 블록) */}
           <section className="space-y-6">
-            <div className="text-center md:text-left space-y-1.5 pb-1">
+            <div className="text-left space-y-1.5 pb-1">
               <div className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-brand-surface border border-brand/30 text-brand-dark text-xs font-bold uppercase tracking-wider">
                 <span>Service Philosophy & Charter</span>
               </div>

@@ -204,7 +204,7 @@ export default async function MonthlyBriefPage() {
                 </div>
 
                 <div className="space-y-2 print:space-y-1">
-                  <h1 className="text-xl sm:text-2xl lg:text-3xl print:text-2xl font-extrabold tracking-tight leading-tight">
+                  <h1 className="ui-section-heading w-full text-xl sm:text-2xl print:text-2xl font-extrabold tracking-tight leading-tight select-none">
                     {brief.title}
                   </h1>
                   <p className="text-sm sm:text-base print:text-xs font-bold text-gray-500 print:text-gray-700">
@@ -252,7 +252,7 @@ export default async function MonthlyBriefPage() {
                       <span className="w-2 h-2 rounded-full bg-[#EA580C]" />
                       <h3>금리·유동성 및 금융시장 리스크 지형</h3>
                     </div>
-                    <p className="text-sm sm:text-base print:text-[10.5px] text-gray-700 print:text-black leading-relaxed print:leading-[1.6] font-normal whitespace-pre-line pl-4 print:pl-2.5 border-l-2 border-[#EA580C]/30">
+                    <p className="text-sm sm:text-base print:text-[10.5px] text-gray-700 print:text-black leading-relaxed print:leading-[1.6] font-normal whitespace-pre-line">
                       {brief.sections.liquidity}
                     </p>
                   </article>

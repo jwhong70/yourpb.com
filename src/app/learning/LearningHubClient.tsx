@@ -172,7 +172,7 @@ export default function LearningHubClient({ initialUser }: LearningHubClientProp
               <Sparkles className="w-3.5 h-3.5" />
               <span>3인 패밀리 50부작 선행학습</span>
             </div>
-            <h1 className="text-xl sm:text-2xl font-extrabold tracking-tight select-none">
+            <h1 className="ui-section-heading text-xl sm:text-2xl font-extrabold tracking-tight select-none">
               자산관리 선행학습
             </h1>
             <p className="mt-1.5 text-xs sm:text-sm text-gray-600">
@@ -181,7 +181,7 @@ export default function LearningHubClient({ initialUser }: LearningHubClientProp
           </div>
 
           {/* 완강 진행률 뱃지 */}
-          <div className="ui-card-accent rounded-2xl p-3.5 sm:p-4 min-w-45 sm:min-w-50">
+          <div className="ui-card-accent p-3.5 sm:p-4 min-w-45 sm:min-w-50">
             <div className="flex items-center justify-between text-xs text-gray-600 mb-1.5 font-bold">
               <span>50강 완강 달성률</span>
               <span className="text-brand-dark font-black">{completedEps.length} / 50강 ({progressPercent}%)</span>
@@ -203,21 +203,21 @@ export default function LearningHubClient({ initialUser }: LearningHubClientProp
         {/* ========================================================= */}
         <div className="lg:col-span-7 space-y-5 sm:space-y-6">
           {/* A. 뷰어 카드 헤더 (강의 타이틀 + 탭 토글 + 공유) */}
-          <div className="ui-card rounded-2xl p-4 sm:p-5">
+          <div className="ui-card p-4 sm:p-5">
             {/* 모바일 2단 개행 (챕터 ➔ 버튼) */}
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 sm:gap-4 mb-3.5">
               <div className="flex items-center gap-2">
-                <span className="px-2 py-0.5 bg-brand-surface border border-brand/30 text-brand-dark text-xs font-black rounded-md">
+                <span className="px-2 py-0.5 bg-brand-surface border border-brand/30 text-brand-dark text-xs font-black">
                   #{selectedEp.episodeNumber.toString().padStart(2, '0')}
                 </span>
                 <span className="text-xs font-bold text-gray-400 break-keep">{selectedEp.chapter}</span>
               </div>
 
               {/* 탭 토글: 카드뉴스 vs 릴스 영상 */}
-              <div className="flex items-center gap-1 bg-black/5 p-1 rounded-lg border border-black/10 w-fit">
+              <div className="flex items-center gap-1 bg-black/5 p-1 border border-black/10 w-fit">
                 <button
                   onClick={() => setViewMode('cards')}
-                  className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-black transition-all cursor-pointer ${
+                  className={`flex items-center gap-1.5 px-3 py-1.5 text-xs font-black transition-all cursor-pointer ${
                     viewMode === 'cards'
                       ? 'bg-dark-surface text-[#EA580C] shadow-xs'
                       : 'text-gray-600 hover:text-gray-900'
@@ -229,7 +229,7 @@ export default function LearningHubClient({ initialUser }: LearningHubClientProp
                 {selectedEp.hasVideo && (
                   <button
                     onClick={() => setViewMode('video')}
-                    className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-black transition-all cursor-pointer ${
+                    className={`flex items-center gap-1.5 px-3 py-1.5 text-xs font-black transition-all cursor-pointer ${
                       viewMode === 'video'
                         ? 'bg-dark-surface text-[#EA580C] shadow-xs'
                         : 'text-gray-600 hover:text-gray-900'
@@ -249,7 +249,7 @@ export default function LearningHubClient({ initialUser }: LearningHubClientProp
 
             {/* B. 카드뉴스 슬라이더 뷰어 */}
             {viewMode === 'cards' ? (
-              <div className="relative bg-[#F9F8F6] rounded-xl border border-black/10 overflow-hidden flex flex-col items-center select-none shadow-sm">
+              <div className="relative bg-[#F9F8F6] border border-black/10 overflow-hidden flex flex-col items-center select-none shadow-sm">
                 {/* 메인 이미지 디스플레이 (종횡비 4:5 인스타 카드뉴스 규격, 웅장한 가독성 확보) */}
                 <div className="relative w-full aspect-4/5 max-h-205 flex items-center justify-center bg-[#F9F8F6]">
                   <Image
@@ -282,7 +282,7 @@ export default function LearningHubClient({ initialUser }: LearningHubClientProp
                   {/* 전체화면 확대 버튼 */}
                   <button
                     onClick={() => setIsFullScreenModal(true)}
-                    className="absolute top-3 right-3 p-2 rounded-lg bg-white/90 hover:bg-white text-gray-700 hover:text-black transition-colors border border-black/10 cursor-pointer shadow-xs"
+                    className="absolute top-3 right-3 p-2 bg-white/90 hover:bg-white text-gray-700 hover:text-black transition-colors border border-black/10 cursor-pointer shadow-xs"
                     title="크게 보기"
                   >
                     <Maximize2 className="w-4 h-4" />
@@ -314,7 +314,7 @@ export default function LearningHubClient({ initialUser }: LearningHubClientProp
 
                     <button
                       onClick={handleShare}
-                      className="flex items-center gap-1 px-2.5 py-1 text-xs font-bold text-gray-700 hover:text-black bg-black/5 hover:bg-black/10 border border-black/10 rounded-md transition-colors cursor-pointer"
+                      className="flex items-center gap-1 px-2.5 py-1 text-xs font-bold text-gray-700 hover:text-black bg-black/5 hover:bg-black/10 border border-black/10 transition-colors cursor-pointer"
                     >
                       <Share2 className="w-3.5 h-3.5" />
                       <span>{copiedAlert ? '복사 완료!' : '공유'}</span>
@@ -324,7 +324,7 @@ export default function LearningHubClient({ initialUser }: LearningHubClientProp
               </div>
             ) : (
               /* C. 릴스 동영상 뷰어 */
-              <div className="relative bg-black rounded-xl border border-white/10 overflow-hidden flex flex-col items-center shadow-2xl">
+              <div className="relative bg-black border border-white/10 overflow-hidden flex flex-col items-center shadow-2xl">
                 <div className="w-full aspect-9/16 max-h-160 bg-black flex items-center justify-center">
                   {selectedEp.videoUrl ? (
                     <video
@@ -349,7 +349,7 @@ export default function LearningHubClient({ initialUser }: LearningHubClientProp
           </div>
 
           {/* D. 3인 패밀리 대화 요약 (티키타카 & 캐릭터 스토리) */}
-          <div className="bg-white border border-black/10 rounded-2xl p-6 shadow-xs space-y-4">
+          <div className="ui-card p-6 space-y-4">
             <div className="border-b border-black/10 pb-2.5">
               <h3 className="text-sm sm:text-base font-bold flex items-center gap-1.5">
                 <span className="text-[#EA580C]">💬</span> 3인 패밀리 리얼 머니 토크
@@ -358,9 +358,9 @@ export default function LearningHubClient({ initialUser }: LearningHubClientProp
             </div>
 
             {/* 처제 한과장의 말 */}
-            <div className="bg-red-50/70 border border-red-200 rounded-xl p-3.5 sm:p-4">
+            <div className="bg-red-50/70 border border-red-200 p-3.5 sm:p-4">
               <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-2 mb-2">
-                <span className="w-fit px-2 py-0.5 bg-red-100 text-red-800 text-xs font-bold rounded">
+                <span className="w-fit px-2 py-0.5 bg-red-100 text-red-800 text-xs font-bold">
                   🚨 처제 한과장 (44세)
                 </span>
                 <span className="text-xs text-gray-400">작년 분양 아파트 대출 상환 중</span>
@@ -371,9 +371,9 @@ export default function LearningHubClient({ initialUser }: LearningHubClientProp
             </div>
 
             {/* 아내 한실장의 말 */}
-            <div className="bg-pink-50/70 border border-pink-200 rounded-xl p-3.5 sm:p-4">
+            <div className="bg-pink-50/70 border border-pink-200 p-3.5 sm:p-4">
               <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-2 mb-2">
-                <span className="w-fit px-2 py-0.5 bg-pink-100 text-pink-800 text-xs font-bold rounded">
+                <span className="w-fit px-2 py-0.5 bg-pink-100 text-pink-800 text-xs font-bold">
                   💡 아내 한실장 (52세)
                 </span>
                 <span className="text-xs text-gray-400">20년 내조의 현실주의자 언니</span>
@@ -384,9 +384,9 @@ export default function LearningHubClient({ initialUser }: LearningHubClientProp
             </div>
 
             {/* 당신의 피비 홍선생의 원포인트 처방전 */}
-            <div className="bg-emerald-50/80 border border-emerald-200 rounded-xl p-3.5 sm:p-4 shadow-xs">
+            <div className="bg-emerald-50/80 border border-emerald-200 p-3.5 sm:p-4 shadow-xs">
               <div className="flex items-center gap-2 mb-2">
-                <span className="px-2 py-0.5 bg-emerald-100 text-emerald-800 text-xs font-bold rounded">
+                <span className="px-2 py-0.5 bg-emerald-100 text-emerald-800 text-xs font-bold">
                   🌲 당신의 피비 홍선생의 1줄 처방
                 </span>
               </div>
@@ -409,7 +409,7 @@ export default function LearningHubClient({ initialUser }: LearningHubClientProp
             <div className="pt-1 flex flex-col sm:flex-row gap-2.5 sm:gap-3">
               <Link
                 href="/diagnosis"
-                className="flex-1 flex items-center justify-center gap-1.5 bg-[#EA580C] hover:bg-[#c2410c] text-white font-extrabold text-xs sm:text-sm py-2.5 sm:py-3 px-4 rounded-xl transition-all shadow-md hover:shadow-[#EA580C]/20 cursor-pointer"
+                className="flex-1 flex items-center justify-center gap-1.5 bg-[#EA580C] hover:bg-[#c2410c] text-white font-extrabold text-xs sm:text-sm py-2.5 sm:py-3 px-4 transition-all shadow-md hover:shadow-[#EA580C]/20 cursor-pointer"
               >
                 <span>내 포트폴리오 무료 진단하기</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -417,7 +417,7 @@ export default function LearningHubClient({ initialUser }: LearningHubClientProp
 
               <button
                 onClick={handlePdfClick}
-                className="flex-1 flex items-center justify-center gap-1.5 bg-dark-surface hover:bg-dark-surface-hover text-white border border-black/20 hover:border-[#EA580C] shadow-xs font-bold text-xs sm:text-sm py-2.5 sm:py-3 px-4 rounded-xl transition-all cursor-pointer group"
+                className="flex-1 flex items-center justify-center gap-1.5 bg-dark-surface hover:bg-dark-surface-hover text-white border border-black/20 hover:border-[#EA580C] shadow-xs font-bold text-xs sm:text-sm py-2.5 sm:py-3 px-4 transition-all cursor-pointer group"
               >
                 <Lock className="w-3.5 h-3.5 text-[#EA580C] group-hover:scale-110 transition-transform" />
                 <span>멤버십 전용 PDF 소장</span>
@@ -430,7 +430,7 @@ export default function LearningHubClient({ initialUser }: LearningHubClientProp
         {/* 우측 영역 (5 cols): 50강 전체 커리큘럼 아코디언 로드맵 */}
         {/* ========================================================= */}
         <div className="lg:col-span-5 space-y-4">
-          <div className="bg-white border border-black/10 rounded-2xl p-5 sticky top-24 shadow-xs">
+          <div className="ui-card p-5 sticky top-24">
             <div className="flex items-center justify-between border-b border-white/10 pb-4 mb-4">
               <div className="flex items-center gap-2">
                 <BookOpen className="w-5 h-5 text-[#EA580C]" />
@@ -450,7 +450,7 @@ export default function LearningHubClient({ initialUser }: LearningHubClientProp
                 return (
                   <div
                     key={chapter.id}
-                    className="border border-black/10 rounded-xl overflow-hidden bg-[#FAF9F5]"
+                    className="border border-black/15 overflow-hidden bg-[#FAF9F5]"
                   >
                     {/* 챕터 헤더 (클릭 시 펼침/접힘) */}
                     <button
@@ -486,7 +486,7 @@ export default function LearningHubClient({ initialUser }: LearningHubClientProp
                                 key={ep.id}
                                 className={`p-3.5 flex items-center justify-between gap-3 transition-colors ${
                                   isSelected
-                                    ? 'bg-amber-50/70 border-l-4 border-[#EA580C]'
+                                    ? 'bg-amber-50/70'
                                     : 'hover:bg-black/5'
                                 }`}
                               >
@@ -499,7 +499,7 @@ export default function LearningHubClient({ initialUser }: LearningHubClientProp
                                       #{ep.episodeNumber.toString().padStart(2, '0')}
                                     </span>
                                     {ep.hasVideo && (
-                                      <span className="px-1.5 py-0.2 bg-red-100 text-red-800 text-[10px] font-bold rounded">
+                                      <span className="px-1.5 py-0.2 bg-red-100 text-red-800 text-[10px] font-bold">
                                         VIDEO
                                       </span>
                                     )}
@@ -588,7 +588,7 @@ export default function LearningHubClient({ initialUser }: LearningHubClientProp
       {/* ========================================================= */}
       {isPaywallModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-[#161616] border border-white/20 rounded-2xl max-w-md w-full p-6 sm:p-8 text-center shadow-2xl relative">
+          <div className="bg-[#161616] border border-white/20 max-w-md w-full p-6 sm:p-8 text-center shadow-2xl relative">
             <button
               onClick={() => setIsPaywallModalOpen(false)}
               className="absolute top-4 right-4 p-2 text-gray-600 hover:text-gray-900 transition-colors cursor-pointer"
@@ -608,7 +608,7 @@ export default function LearningHubClient({ initialUser }: LearningHubClientProp
               인쇄 및 태블릿 필기에 최적화된 고해상도 자료로 평생 소장해 보세요.
             </p>
 
-            <div className="bg-black/40 border border-white/10 rounded-xl p-4 text-left mb-6 space-y-2">
+            <div className="bg-black/40 border border-white/10 p-4 text-left mb-6 space-y-2">
               <div className="flex items-center gap-2 text-xs text-gray-300">
                 <CheckCircle2 className="w-4 h-4 text-[#EA580C] shrink-0" />
                 <span>50강 자산관리 선행학습 전편 A4 고화질 PDF 무제한 소장</span>
@@ -626,7 +626,7 @@ export default function LearningHubClient({ initialUser }: LearningHubClientProp
             <div className="flex flex-col gap-3">
               <Link
                 href="/subscribe"
-                className="w-full py-3.5 bg-[#EA580C] hover:bg-[#c2410c] text-white font-extrabold text-sm rounded-xl transition-all shadow-lg text-center"
+                className="w-full py-3.5 bg-[#EA580C] hover:bg-[#c2410c] text-white font-extrabold text-sm transition-all shadow-lg text-center"
               >
                 프리미엄 멤버십 시작하기
               </Link>

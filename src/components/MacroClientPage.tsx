@@ -461,7 +461,7 @@ export default function MacroClientPage({ data, brief, isLoggedIn = false }: Cli
 
       {/* 🌲 2. [2026년 11월호 피비 총평] 불릿/좌우배치 제거 & 완전 1열(Full-Width) 수직 스택 아코디언 */}
       {brief && (
-        <div className="ui-card-accent border-l-4 border-l-brand p-5 sm:p-7 text-gray-900 space-y-4">
+        <div className="ui-card-accent p-5 sm:p-7 text-gray-900 space-y-4">
           {/* 1행: 헤더 (좌우 분할 제거, 완전 1열 수직 스택) */}
           <div className="flex flex-col gap-1.5 pb-3 border-b border-black/10">
             <div className="flex flex-wrap items-center gap-2">
@@ -596,8 +596,8 @@ export default function MacroClientPage({ data, brief, isLoggedIn = false }: Cli
               key={cat.id}
               onClick={() => handleMainClick(cat.id)}
               className={`flex flex-col justify-between p-3 sm:p-4 md:p-5 rounded-none text-left transition-all duration-300 relative overflow-hidden group ${isSelected
-                  ? 'bg-orange-50/90 text-gray-900 border-2 border-[#EA580C] shadow-md scale-[1.02]'
-                  : 'bg-white text-gray-800 border border-black/20 shadow-sm hover:border-[#EA580C]'
+                  ? 'bg-orange-50/90 text-gray-900 border-2 border-gray-900 shadow-md scale-[1.02]'
+                  : 'bg-white text-gray-800 border border-black/20 shadow-sm hover:border-gray-900'
                 }`}
             >
               <div className="flex justify-between items-start gap-2 w-full">

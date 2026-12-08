@@ -1199,8 +1199,8 @@ export default async function MacroPage() {
       <Header initialUser={user} />
       <main className="grow pt-34 pb-20">
         <div className="container mx-auto px-4 max-w-7xl">
-          <div className="mb-10 text-center sm:text-left">
-            <h1 className="text-xl font-extrabold tracking-tight sm:text-2xl select-none">
+          <div className="mb-10 text-left">
+            <h1 className="ui-section-heading w-full text-xl font-extrabold tracking-tight sm:text-2xl select-none">
               Global Macro 모니터링
             </h1>
           </div>

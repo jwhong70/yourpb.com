@@ -115,7 +115,7 @@ export default function TickerFaqAccordion({
               </button>
 
               {isOpen && (
-                <div className="mt-2.5 text-xs sm:text-sm text-gray-700 leading-relaxed pl-3 border-l-2 border-[#EA580C] bg-[#F9F8F6] p-3">
+                <div className="mt-2.5 text-xs sm:text-sm text-gray-700 leading-relaxed border border-black/10 bg-[#F9F8F6] p-3">
                   <div className="flex items-center gap-1.5 mb-1 text-[11px] font-bold text-[#9A3412]">
                     <Sparkles className="w-3.5 h-3.5" />
                     <span>당신의 피비</span>

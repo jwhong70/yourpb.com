@@ -21,7 +21,7 @@ export default async function SubscribePage() {
           
           {/* 상단 타이틀 영역 */}
           <div className="text-center space-y-4 max-w-3xl mx-auto">
-            <h1 className="text-xl sm:text-2xl lg:text-3xl font-extrabold tracking-tight text-white select-none">
+            <h1 className="text-xl sm:text-2xl font-extrabold tracking-tight text-white select-none">
               프리미엄으로 업그레이드
             </h1>
             <p className="text-xs sm:text-sm text-gray-400 font-medium leading-relaxed">

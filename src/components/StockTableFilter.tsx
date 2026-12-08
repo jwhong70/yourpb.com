@@ -206,8 +206,8 @@ export default function Filter({
   }, [stocks, interestFilter]);
 
   // 대분류 선택 시 중분류 초기화
-  const handleSectorChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
-    setSelectedSector(e.target.value);
+  const handleSectorClick = (sector: string) => {
+    setSelectedSector(sector);
     setSelectedIndustry('all');
   };
 
@@ -370,106 +370,126 @@ export default function Filter({
 
   return (
     <div className="space-y-8">
-      {/* 유니버스 전체 vs 관심만 토글 (순서 교체) */}
-      <div className="flex justify-start">
-        <div className="inline-flex rounded-none ui-card p-1 select-none">
-          <button
-            type="button"
-            onClick={() => {
-              setInterestFilter('all');
-              setSelectedSector('all');
-              setSelectedIndustry('all');
-            }}
-            className={`w-28 py-2 text-xs font-bold rounded-none transition-all cursor-pointer ${
-              interestFilter === 'all'
-                ? 'bg-dark-surface text-white shadow-xs'
-                : 'text-gray-500 hover:text-gray-950'
-            }`}
-          >
-            유니버스 전체
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              setInterestFilter('y');
-              setSelectedSector('all');
-              setSelectedIndustry('all');
-            }}
-            className={`w-28 py-2 text-xs font-bold rounded-none transition-all cursor-pointer ${
-              interestFilter === 'y'
-                ? 'bg-dark-surface text-white shadow-xs'
-                : 'text-gray-500 hover:text-gray-950'
-            }`}
-          >
-            관심만
-          </button>
+      {/* 1. 필터 컨트롤 영역 (ETF 페이지 Filter 디자인 통일) */}
+      <div className="bg-box-bg p-6 rounded-none border border-t-[#000000] border-b-[#000000] border-l-white border-r-white space-y-6">
+        {/* 0단계: 유니버스 전체 vs 관심만 토글 (최상단 배치) */}
+        <div className="flex justify-start">
+          <div className="inline-flex rounded-none bg-box-bg border border-t-[#000000] border-b-[#000000] border-l-white border-r-white p-1 shadow-xs select-none">
+            <button
+              type="button"
+              onClick={() => {
+                setInterestFilter('all');
+                setSelectedSector('all');
+                setSelectedIndustry('all');
+              }}
+              className={`w-28 py-1.5 text-xs font-bold rounded-none transition-all cursor-pointer ${
+                interestFilter === 'all'
+                  ? 'bg-dark-surface text-white shadow-xs'
+                  : 'text-gray-500 hover:text-gray-950'
+              }`}
+            >
+              유니버스 전체
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setInterestFilter('y');
+                setSelectedSector('all');
+                setSelectedIndustry('all');
+              }}
+              className={`w-28 py-1.5 text-xs font-bold rounded-none transition-all cursor-pointer ${
+                interestFilter === 'y'
+                  ? 'bg-dark-surface text-white shadow-xs'
+                  : 'text-gray-500 hover:text-gray-950'
+              }`}
+            >
+              관심만
+            </button>
+          </div>
         </div>
-      </div>
 
-      {/* 1. 필터 셀렉트 박스 및 종목명 검색창 영역 */}
-      <div className="ui-card p-6 rounded-none">
-        <div className="flex flex-col gap-6">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {/* 대분류 드롭다운 */}
-            <div className="flex flex-col space-y-2">
-              <label htmlFor="sector-select" className="text-xs text-gray-700 font-bold tracking-wider">
-                대분류 (Sector)
-              </label>
-              <div className="relative">
-                <select
-                  id="sector-select"
-                  value={selectedSector}
-                  onChange={handleSectorChange}
-                  className="w-full appearance-none bg-white text-gray-800 border border-dark-surface rounded-none py-3.5 px-4 pr-10 text-sm font-semibold focus:outline-hidden focus:ring-1 focus:ring-black cursor-pointer transition-all shadow-xs"
-                >
-                  <option value="all">전체 대분류</option>
-                  {sectors.map((sector) => (
-                    <option key={sector} value={sector}>
-                      {sector}
-                    </option>
-                  ))}
-                </select>
-                <ChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 pointer-events-none" />
-              </div>
-            </div>
+        {/* 1단계: 대분류 */}
+        <div className="flex flex-col sm:flex-row sm:items-center gap-3 border-t border-dark-surface pt-4">
+          <span className="text-xs text-[#000000] font-bold uppercase tracking-wider w-20">대분류</span>
+          <div className="flex flex-wrap gap-2">
+            <button
+              type="button"
+              onClick={() => handleSectorClick('all')}
+              className={`px-4 py-1.5 rounded-none text-xs font-bold transition-all cursor-pointer border ${
+                selectedSector === 'all'
+                  ? 'bg-dark-surface text-white border-dark-surface shadow-md'
+                  : 'bg-white text-gray-800 border-black/20 hover:bg-black/5 shadow-sm'
+              }`}
+            >
+              전체
+            </button>
+            {sectors.map((sector) => (
+              <button
+                type="button"
+                key={sector}
+                onClick={() => handleSectorClick(sector)}
+                className={`px-4 py-1.5 rounded-none text-xs font-bold transition-all cursor-pointer border ${
+                  selectedSector === sector
+                    ? 'bg-dark-surface text-white border-dark-surface shadow-md'
+                    : 'bg-white text-gray-800 border-black/20 hover:bg-black/5 shadow-sm'
+                }`}
+              >
+                {sector}
+              </button>
+            ))}
+          </div>
+        </div>
 
-            {/* 중분류 드롭다운 */}
-            <div className="flex flex-col space-y-2">
-              <label htmlFor="industry-select" className="text-xs text-gray-700 font-bold tracking-wider">
-                중분류 (Industry)
-              </label>
-              <div className="relative">
-                <select
-                  id="industry-select"
-                  value={selectedIndustry}
-                  onChange={(e) => setSelectedIndustry(e.target.value)}
-                  className="w-full appearance-none bg-white text-gray-800 border border-dark-surface rounded-none py-3.5 px-4 pr-10 text-sm font-semibold focus:outline-hidden focus:ring-1 focus:ring-black cursor-pointer transition-all shadow-xs"
-                >
-                  <option value="all">전체 중분류</option>
-                  {industries.map((industry) => (
-                    <option key={industry} value={industry}>
-                      {industry}
-                    </option>
-                  ))}
-                </select>
-                <ChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 pointer-events-none" />
-              </div>
+        {/* 2단계: 중분류 */}
+        <div className="flex flex-col sm:flex-row sm:items-center gap-3 border-t border-dark-surface pt-4">
+          <label htmlFor="industry-select" className="text-xs text-[#000000] font-bold uppercase tracking-wider w-20">
+            중분류
+          </label>
+          <div className="relative w-full sm:max-w-xs">
+            <select
+              id="industry-select"
+              value={selectedIndustry}
+              onChange={(e) => setSelectedIndustry(e.target.value)}
+              className="w-full px-4 py-2 text-xs font-bold bg-white text-gray-800 border border-black/20 rounded-none cursor-pointer focus:outline-none focus:ring-1 focus:ring-black appearance-none"
+            >
+              <option value="all">전체</option>
+              {industries.map((industry) => (
+                <option key={industry} value={industry}>
+                  {industry}
+                </option>
+              ))}
+            </select>
+            <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-gray-500">
+              <svg className="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
+                <path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z"/>
+              </svg>
             </div>
           </div>
+        </div>
 
-          {/* 종목명 또는 티커 검색창 */}
-          <div className="flex flex-col space-y-2">
-            <label htmlFor="search-input" className="text-xs text-gray-700 font-bold tracking-wider">
-              종목명 또는 티커 검색
-            </label>
+        {/* 3단계: 종목명 또는 티커 검색 */}
+        <div className="flex flex-col sm:flex-row sm:items-center gap-3 border-t border-dark-surface pt-4">
+          <label htmlFor="search-input" className="text-xs text-[#000000] font-bold uppercase tracking-wider shrink-0">
+            종목명 또는 티커 검색
+          </label>
+          <div className="relative w-full sm:max-w-md">
             <input
               id="search-input"
               type="text"
               placeholder="종목명 또는 티커(AAPL, MSFT 등)를 입력하세요..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full bg-white text-gray-800 border border-dark-surface rounded-none py-3.5 px-4 text-sm font-semibold focus:outline-hidden focus:ring-1 focus:ring-black transition-all shadow-xs"
+              className="w-full px-4 py-2 text-xs bg-white border border-black/20 rounded-none focus:outline-none focus:ring-1 focus:ring-black placeholder:text-gray-400 font-bold"
             />
+            {searchTerm && (
+              <button
+                type="button"
+                onClick={() => setSearchTerm('')}
+                className="absolute inset-y-0 right-0 flex items-center px-3 text-gray-400 hover:text-gray-600 text-xs font-bold cursor-pointer"
+              >
+                비우기
+              </button>
+            )}
           </div>
         </div>
       </div>
@@ -517,8 +537,8 @@ export default function Filter({
         {sortedStocks.length > 0 ? (
           <div className="ui-table-wrap">
             <table className="w-full text-left border-collapse text-xs font-sans table-fixed">
-              <thead className="border-b-2 border-b-brand">
-                <tr className="bg-dark-surface text-white font-bold text-xs uppercase tracking-wider select-none divide-x divide-white/15">
+              <thead>
+                <tr className="bg-dark-surface text-white font-bold text-xs uppercase tracking-wider select-none">
                   <th
                     onClick={() => handleSort('name')}
                     className="py-2.5 px-3 sm:px-6 cursor-pointer hover:bg-dark-surface-hover transition-colors"
@@ -550,7 +570,7 @@ export default function Filter({
                         key={stock.ticker}
                         onClick={() => handleRowClick(stock.ticker)}
                         onMouseEnter={() => router.prefetch(`/stock/${stock.ticker}`)}
-                        className="even:bg-[#FAF9F5] hover:bg-brand-surface/50 transition-colors cursor-pointer group divide-x divide-black/15"
+                        className="even:bg-[#FAF9F5] hover:bg-brand-surface/50 transition-colors cursor-pointer group"
                       >
                        <td className="py-2.5 px-3 sm:px-6 align-middle" title={`${stock.name} (${stock.ticker})`}>
                          <div className="flex items-center gap-2.5">

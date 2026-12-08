@@ -95,7 +95,7 @@ export default function MyPageClient({ initialUser }: MyPageClientProps) {
     <div className="space-y-10">
       {/* 1. 상단 타이틀 */}
       <div className="border-b border-black/10 pb-4">
-        <h1 className="text-2xl sm:text-3xl font-black tracking-tight">
+        <h1 className="ui-section-heading w-full text-xl sm:text-2xl font-extrabold tracking-tight select-none">
           회원정보 및 멤버십 관리
         </h1>
         <p className="mt-1 text-sm text-gray-500">
@@ -150,7 +150,7 @@ export default function MyPageClient({ initialUser }: MyPageClientProps) {
         {isPremium ? (
           /* A. 프리미엄 이용 중인 경우 (무료 전환 / 해지 옵션 제공) */
           <div className="space-y-6">
-            <div className="bg-black text-white p-6 sm:p-8 border-l-4 border-[#EA580C] shadow-sm space-y-4">
+            <div className="bg-black text-white p-6 sm:p-8 shadow-sm space-y-4">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
                   <div className="inline-block bg-[#EA580C] text-black text-[10px] font-black px-2 py-0.5 tracking-wider uppercase mb-2">
