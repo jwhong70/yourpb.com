@@ -76,8 +76,8 @@ export default async function Home() {
 
       {/* 1. 당신의 피비 월간 자산배분 전략 섹션 */}
       <section className="space-y-6">
-        <div className="space-y-2.5 border-b border-black/10 pb-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-          <div>
+        <div className="space-y-2.5 border-b border-black/10 pb-4 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+          <div className="min-w-0">
             <h2 className="ui-section-heading text-xl font-extrabold tracking-tight sm:text-2xl select-none">
               당신의 피비 월간 자산배분 전략
             </h2>
@@ -85,7 +85,7 @@ export default async function Home() {
               거시 경제 국면과 HRP 분산 모델에 기반한 이달의 핵심 포트폴리오 가이드
             </p>
           </div>
-          <div className="flex items-center gap-3 text-xs sm:text-sm">
+          <div className="flex items-center flex-wrap gap-3 text-xs sm:text-sm shrink-0">
             <span className="font-bold text-gray-900 bg-gray-100 px-2.5 py-0.5 border border-black/10 font-mono shrink-0">
               {brief.edition}
             </span>
@@ -167,20 +167,20 @@ export default async function Home() {
               return (
                 <div
                   key={row.type}
-                  className={`flex flex-col sm:flex-row sm:items-center justify-between p-4 bg-white border border-black/20 shadow-sm rounded-none ${isZero ? 'opacity-35' : ''}`}
+                  className={`flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-4 p-4 bg-white border border-black/20 shadow-sm rounded-none ${isZero ? 'opacity-35' : ''}`}
                 >
                   {/* 좌측: 컬러칩 + 자산 유형 + 자산 설명 */}
-                  <div className="flex items-center gap-3.5 text-base font-bold text-gray-900">
+                  <div className="flex items-center gap-3 text-base font-bold text-gray-900 min-w-0 flex-1">
                     <span className="w-3.5 h-3.5 rounded-full shrink-0" style={{ backgroundColor: row.color }} />
-                    <span className="min-w-10">{row.type}</span>
-                    <span className="text-gray-300 font-normal hidden sm:inline">|</span>
-                    <span className="text-sm font-semibold text-gray-800 truncate max-w-45 sm:max-w-70">
+                    <span className="min-w-10 shrink-0">{row.type}</span>
+                    <span className="text-gray-300 font-normal hidden sm:inline shrink-0">|</span>
+                    <span className="text-sm font-semibold text-gray-800 truncate min-w-0">
                       {row.name}
                     </span>
                   </div>
 
                   {/* 우측: 티커 링크 + 비중 퍼센트 */}
-                  <div className="flex items-center justify-between sm:justify-end gap-6 mt-2 sm:mt-0 border-t border-black/10 pt-2 sm:pt-0 sm:border-0">
+                  <div className="flex items-center justify-between sm:justify-end gap-4 sm:gap-5 mt-1 sm:mt-0 border-t border-black/10 pt-2 sm:pt-0 sm:border-0 shrink-0 whitespace-nowrap">
                     {row.ticker ? (
                       <Link
                         href={`/etf/${row.ticker}`}

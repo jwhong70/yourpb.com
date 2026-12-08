@@ -131,8 +131,8 @@ function EtfTableContent({
   return (
     <div className="space-y-4">
       {/* 조회 결과 요약 및 기간 선택 */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 px-0 sm:px-2">
-        <div className="flex flex-col space-y-1">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 px-0 sm:px-2">
+        <div className="flex flex-col space-y-1 min-w-0">
           <span className="text-xs text-[#000000]/60 font-semibold select-none">
             검색 결과: <strong className="text-[#000000] text-sm font-extrabold">{sortedList.length}</strong>개 종목
           </span>
@@ -140,8 +140,8 @@ function EtfTableContent({
             종목명 왼쪽 하트<Heart className="inline-block w-3 h-3 fill-[#dc2626] text-[#dc2626] align-text-bottom mx-0.5" />를 클릭해 나만의 관심 ETF를 관리해 보세요. 상단 &apos;관심만&apos; 버튼을 클릭하면 관심 ETF만 나타납니다.
           </p>
         </div>
-        <div className="flex items-center gap-2">
-          <span className="text-xs text-[#000000] font-bold">기간별 성과 선택</span>
+        <div className="flex items-center gap-2 shrink-0">
+          <span className="text-xs text-[#000000] font-bold whitespace-nowrap">기간별 성과 선택</span>
           <div className="relative">
             <select
               value={selectedPeriod}

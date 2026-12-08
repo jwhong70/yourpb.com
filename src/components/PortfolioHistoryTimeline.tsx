@@ -116,12 +116,12 @@ export default function PortfolioHistoryTimeline() {
                         return (
                           <div
                             key={`${trade.ticker}-${tIdx}`}
-                            className={`flex flex-col sm:flex-row sm:items-center justify-between p-3.5 bg-white border ${
+                            className={`flex flex-col md:flex-row md:items-center justify-between p-3.5 bg-white border ${
                               isSell ? 'border-[#D60016]/40 hover:border-[#D60016]' : 'border-[#007C1F]/40 hover:border-[#007C1F]'
-                            } shadow-2xs transition-colors gap-2.5`}
+                            } shadow-2xs transition-colors gap-2.5 md:gap-4`}
                           >
                             {/* 좌측: 액션 뱃지 + 티커 + 종목명 */}
-                            <div className="flex items-center gap-2.5">
+                            <div className="flex items-center gap-2.5 min-w-0 flex-1">
                               <span
                                 className={`px-2 py-0.5 text-xs font-black shrink-0 ${
                                   isSell
@@ -135,25 +135,25 @@ export default function PortfolioHistoryTimeline() {
                               {trade.ticker ? (
                                 <Link
                                   href={`/etf/${trade.ticker}`}
-                                  className="px-2 py-0.5 border border-black/15 text-xs font-mono font-extrabold text-gray-900 hover:bg-dark-surface hover:text-white transition-colors"
+                                  className="px-2 py-0.5 border border-black/15 text-xs font-mono font-extrabold text-gray-900 hover:bg-dark-surface hover:text-white transition-colors shrink-0"
                                 >
                                   {trade.ticker}
                                 </Link>
                               ) : (
-                                <span className="text-xs text-gray-400 font-mono font-bold">CASH</span>
+                                <span className="text-xs text-gray-400 font-mono font-bold shrink-0">CASH</span>
                               )}
 
-                              <span className="text-xs sm:text-sm font-bold text-gray-900 truncate max-w-50 sm:max-w-80">
+                              <span className="text-xs sm:text-sm font-bold text-gray-900 truncate min-w-0">
                                 {trade.name}
                               </span>
                             </div>
 
                             {/* 우측: 국가 구분 + 변경 전후 편입비 */}
-                            <div className="flex items-center justify-between sm:justify-end gap-3 border-t border-gray-100 sm:border-0 pt-2 sm:pt-0">
-                              <span className="text-[11px] font-bold text-gray-500 bg-gray-100 px-1.5 py-0.5">
+                            <div className="flex items-center justify-between md:justify-end gap-3 border-t border-gray-100 md:border-0 pt-2 md:pt-0 shrink-0">
+                              <span className="text-[11px] font-bold text-gray-500 bg-gray-100 px-1.5 py-0.5 whitespace-nowrap shrink-0">
                                 {trade.country}
                               </span>
-                              <div className="flex items-center gap-2 font-mono tabular-nums">
+                              <div className="flex items-center gap-2 font-mono tabular-nums shrink-0 whitespace-nowrap">
                                 <span className="text-xs text-gray-500 font-bold">{trade.prevPct}%</span>
                                 <ArrowRight className="w-3 h-3 text-gray-400" />
                                 <span className="text-sm font-black text-gray-900">{trade.newPct}%</span>
