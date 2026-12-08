@@ -12,7 +12,7 @@
 1. **308개 글로벌 ETF 엑스레이 (Hero)**:
    - 미국 및 국내 상장 주요 308개 ETF의 실시간 가격, 기간별 수익률(1주/5주/20주/60주/120주), 10대 보유종목 분산 투시
    - 블룸버그 터미널 스타일 초경량 2단 미니 스파크라인 (`MiniSparkline`) 탑재
-2. **1,025개 개별 우량주 심층 리서치 (Enabler)**:
+2. **1,230개 개별 우량주 심층 리서치 (Enabler)**:
    - ETF 속 종목을 투시하는 정밀 도구로서의 1,000여 개 개별 우량주 펀더멘털 및 가치평가 리서치
    - `Fuse.js` 초고속 퍼지 검색 엔진(티커/종목명 이중 가중치 및 오타 자동 보정) 및 모바일 2줄 수직 스택 최적화
 3. **TradingView Lightweight Charts (60fps 인터랙티브 차트)**:
@@ -38,7 +38,7 @@
 | **Framework** | **Next.js 16.3 (Turbopack)** | App Router, 서버 컴포넌트(RSC), `unstable_cache` 3600초 캐싱 |
 | **Library** | **React 19** | 자동 배칭(Automatic Batching), 지연 로딩 컴포넌트 청크 분리 |
 | **Language** | **TypeScript 5.x** | 정적 타입 안전성, DTO 인터페이스 모델링 |
-| **Styling** | **Tailwind CSS v4** | 최신 선형 그라데이션(`bg-linear-to-*`) 및 하이엔드 블랙/골드 테마 토큰 |
+| **Styling** | **Tailwind CSS v4** | Zero-JS CSS 네이티브 경량화(`framer-motion` 제거), **웜 화이트(`#F9F8F6`) & 에르메스 앰버 오렌지(`#EA580C`)** 테마 토큰 |
 | **Database** | **Supabase (PostgreSQL)** | 관계형 DB 스키마, 원자적 RPC 저장 프로시저, RLS 보안 |
 | **Charts** | **TradingView lightweight-charts** | Canvas 하드웨어 가속 60fps 차트 |
 | **UX/UI** | **nuqs, Sonner, Fuse.js** | Type-safe URL Query, 글로벌 토스트 알림, 제로-딜레이 퍼지 검색 |
@@ -63,7 +63,7 @@ npm run dev
 ```bash
 npm run build
 ```
-- 전체 23개 정적/동적 라우트 컴파일 및 TypeScript 타입 검사를 수행합니다.
+- 전체 24개 정적/동적 라우트 컴파일 및 TypeScript 타입 검사를 수행합니다.
 - 파비콘 및 앱 아이콘은 Next.js Turbopack 규격인 **표준 32비트 RGBA** 포맷을 준수합니다.
 
 ---
@@ -74,11 +74,18 @@ npm run build
 src/
 ├── app/                  # Next.js App Router (페이지 라우트 & 레이아웃)
 │   ├── (home)/           # 메인 대시보드
+│   ├── about/            # 당신의 피비 홍선생 프로필 및 서비스 헌장
+│   ├── diagnosis/        # 19대 행동재무학 투자 편향 진단
 │   ├── etf/              # ETF 308종 목록 및 [ticker] 상세
-│   ├── stock/            # 글로벌 주식 1,025종 목록 및 [ticker] 상세
-│   ├── macro/            # 76개 거시경제 지표 및 인터랙티브 차트
+│   ├── learning/         # 50부작 자산관리 선행학습 허브
+│   ├── macro/            # 67종 거시경제 지표 및 인터랙티브 차트
+│   ├── monthly/          # 월간 자산배분 브리프 웹 브로셔
+│   ├── stock/            # 글로벌 주식 1,230종 목록 및 [ticker] 상세
+│   ├── subscribe/        # 토스페이먼츠 v2 멤버십 구독 결제
+│   ├── wishlist/         # 관심 ETF·주식 찜 목록
 │   ├── layout.tsx        # 루트 레이아웃 (폰트, 탑로더, 토스터, PWA 배너)
 │   └── favicon.ico       # 32비트 RGBA 표준 규격 파비콘
+├── config/               # SSoT 설정 (portfolio.ts, portfolio-history.ts, theme.ts)
 ├── components/           # 정예 재사용 컴포넌트
 │   ├── InstallPrompt.tsx # PWA 1초 설치 배너 & 카톡 탈출
 │   ├── BackToListButton.tsx # 세션스토리지 무손실 복귀 가드
