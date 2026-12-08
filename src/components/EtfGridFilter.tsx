@@ -223,7 +223,7 @@ export default function Filter({
       case '섹터':
         return 'from-red-accent/40 to-coral/20 border-red-accent/30';
       case '테마':
-        return 'from-yellow-accent/40 to-lime/20 border-yellow-accent/30';
+        return 'from-brand-surface to-orange-100/50 border-brand-light';
       default:
         return 'from-[#EA580C]/40 to-silver/20 border-[#EA580C]/30';
     }

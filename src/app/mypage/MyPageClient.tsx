@@ -199,7 +199,7 @@ export default function MyPageClient({ initialUser }: MyPageClientProps) {
                 </div>
                 <Link
                   href="/subscribe"
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-[#EA580C] hover:bg-[#c29d2f] text-black font-black text-sm transition-all shadow-md shrink-0"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 bg-brand hover:bg-brand-hover text-white font-black text-sm transition-all shadow-md shrink-0"
                 >
                   <span>프리미엄 멤버십 구독하기 (유료 전환)</span>
                   <ArrowRight className="w-4 h-4" />

@@ -51,7 +51,6 @@ const renderCustomizedLabel = (props: CustomLabelProps) => {
 
   const rawName = props.name || props.payload?.name || '';
   const rawValue = typeof props.value === 'number' ? props.value : (Number(props.payload?.value) || 0);
-  const rawFill = props.fill || props.payload?.fill || '#111111';
 
   // 비중이 6% 미만인 미세 슬라이스는 내부 공간 협소로 인한 글자 겹침을 방지하기 위해
   // 내부 라벨을 표시하지 않고 하단 범례 및 툴팁으로 안내합니다.

@@ -1026,7 +1026,7 @@ export default function DiagnosisClientPage({ initialUser }: DiagnosisClientPage
           <div className="border-b-2 border-black pb-2 flex items-end justify-between">
             <div>
               <div className="text-[10px] font-bold tracking-widest text-gray-600 uppercase">
-                YOURPB BEHAVIORAL FINANCE CONSULTING REPORT
+                당신의 피비 행동재무학 컨설팅 리포트
               </div>
               <h1 className="text-xl font-black pt-0.5">
                 투자 행동 편향 정밀 진단 및 행동 교정 처방전
@@ -1135,7 +1135,7 @@ export default function DiagnosisClientPage({ initialUser }: DiagnosisClientPage
 
           {/* 2페이지 하단 푸터 */}
           <div className="border-t border-gray-300 pt-2 mt-3 flex items-center justify-between text-[9px] text-gray-500">
-            <span>YOURPB.COM  |  CONFIDENTIAL & PROPRIETARY</span>
+            <span>당신의 피비 (https://yourpb.vercel.app)  |  CONFIDENTIAL &amp; PROPRIETARY</span>
             <span>Page 2 / 2</span>
           </div>
         </div>

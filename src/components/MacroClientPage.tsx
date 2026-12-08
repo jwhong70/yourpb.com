@@ -615,7 +615,7 @@ export default function MacroClientPage({ data, brief, isLoggedIn = false }: Cli
                   {cat.title}
                 </h3>
                 <ChevronDown
-                  className={`w-3.5 h-3.5 md:w-5 md:h-5 transition-transform duration-300 shrink-0 ${isSelected ? 'transform rotate-180 text-amber-700' : 'text-gray-400 group-hover:text-amber-600'
+                  className={`w-3.5 h-3.5 md:w-5 md:h-5 transition-transform duration-300 shrink-0 ${isSelected ? 'transform rotate-180 text-brand-dark' : 'text-gray-400 group-hover:text-brand'
                     }`}
                 />
               </div>
@@ -641,7 +641,7 @@ export default function MacroClientPage({ data, brief, isLoggedIn = false }: Cli
                       setActiveSub(isSubSelected ? null : sub.id);
                       setOpenCharts(new Set());
                     }}
-                    className={`flex justify-between items-center p-3.5 sm:p-4 text-left transition-colors duration-200 ${isSubSelected ? 'bg-amber-50/60' : 'hover:bg-black/5'
+                    className={`flex justify-between items-center p-3.5 sm:p-4 text-left transition-colors duration-200 ${isSubSelected ? 'bg-brand-surface/60' : 'hover:bg-black/5'
                       }`}
                   >
                     <h4
@@ -653,7 +653,7 @@ export default function MacroClientPage({ data, brief, isLoggedIn = false }: Cli
                       {/* 중분류 신호등 표시 */}
                       <SignalBadge signal={sub.signal} />
                       <ChevronDown
-                        className={`w-3.5 h-3.5 md:w-5 md:h-5 transition-transform duration-200 text-gray-500 ${isSubSelected ? 'transform rotate-180 text-amber-700' : ''
+                        className={`w-3.5 h-3.5 md:w-5 md:h-5 transition-transform duration-200 text-gray-500 ${isSubSelected ? 'transform rotate-180 text-brand-dark' : ''
                           }`}
                       />
                     </div>

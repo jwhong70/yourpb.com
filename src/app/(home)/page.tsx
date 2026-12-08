@@ -254,7 +254,7 @@ export default async function Home() {
             <Link
               key={item.ticker}
               href={`/etf/${item.ticker}`}
-              className="px-2.5 py-1 bg-[#F9F8F6] hover:bg-[#EA580C]/15 border border-black/10 hover:border-[#EA580C] text-gray-800 hover:text-[#9A3412] transition-colors font-mono"
+              className="px-2.5 py-1 bg-[#F9F8F6] hover:bg-[#EA580C]/15 border border-black/10 hover:border-[#EA580C] text-gray-800 hover:text-[#9A3412] transition-colors font-mono whitespace-nowrap"
             >
               <strong>{item.ticker}</strong> <span className="text-[11px] text-gray-500 font-sans">({item.name})</span>
             </Link>

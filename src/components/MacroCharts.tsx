@@ -39,7 +39,7 @@ export interface ChartDataPoint {
 // ----------------------------------------------------
 // 차트 인스턴스 전역 레지스트리 (PNG 추출용)
 // ----------------------------------------------------
-export const chartInstances = new Map<string, IChartApi>();
+const chartInstances = new Map<string, IChartApi>();
 
 // ----------------------------------------------------
 // 고해상도 PNG 다운로드 헬퍼 함수 (takeScreenshot 및 캔버스 합성)
@@ -642,8 +642,8 @@ export function MacroLineChart({
     const series = chart.addSeries(AreaSeries, {
       lineColor: '#111111',
       lineWidth: 2 as LineWidth,
-      topColor: 'rgba(212, 175, 55, 0.35)',
-      bottomColor: 'rgba(212, 175, 55, 0.00)',
+      topColor: 'rgba(234, 88, 12, 0.25)',
+      bottomColor: 'rgba(234, 88, 12, 0.00)',
       crosshairMarkerVisible: true,
       crosshairMarkerRadius: 4,
       crosshairMarkerBorderColor: '#EA580C',

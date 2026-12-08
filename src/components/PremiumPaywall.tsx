@@ -54,7 +54,7 @@ export default function PremiumPaywall({ isLoggedIn = false, returnUrl = '/' }: 
 
       {/* 헤더 메시지 */}
       <h3 className="text-xl sm:text-3xl font-extrabold text-white tracking-tight mb-3 select-none leading-tight">
-        이 정보는 <span className="bg-linear-to-r from-[#EA580C] via-orange-400 to-amber-300 bg-clip-text text-transparent">Premium 회원</span> 전용입니다.
+        이 정보는 <span className="bg-linear-to-r from-[#EA580C] via-orange-400 to-orange-300 bg-clip-text text-transparent">Premium 회원</span> 전용입니다.
       </h3>
       <p className="text-white/60 text-sm sm:text-base max-w-2xl mx-auto mb-8 leading-relaxed text-pretty break-keep">
         전설적인 투자 대가 20인의 AI 매매 시그널과 1,000대 글로벌 주식의 상세 분석, 자체 발행되는 원본 리서치 보고서 PDF를 무제한으로 열람해 보세요.

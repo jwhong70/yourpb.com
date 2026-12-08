@@ -1,5 +1,5 @@
 import React from 'react';
-import { Mail, Instagram, Phone, Compass } from 'lucide-react';
+import { Mail, Instagram, Phone } from 'lucide-react';
 import Image from 'next/image';
 import { getSessionUser } from '@/app/actions/auth';
 import Header from '@/components/Header';
@@ -115,8 +115,7 @@ export default async function AboutPage() {
           {/* 2. 서비스 헌장 & 핵심 고객 페르소나 (신설 블록) */}
           <section className="space-y-6">
             <div className="text-center md:text-left space-y-1.5 pb-1">
-              <div className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-[#EA580C]/10 border border-[#EA580C]/40 text-[#b58b1a] text-xs font-bold uppercase tracking-wider">
-                <Compass className="w-3.5 h-3.5 text-[#EA580C]" />
+              <div className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-brand-surface border border-brand/30 text-brand-dark text-xs font-bold uppercase tracking-wider">
                 <span>Service Philosophy & Charter</span>
               </div>
               <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight select-none">
@@ -147,7 +146,7 @@ export default async function AboutPage() {
               {/* 카드 2: 타깃 고객 페르소나 (Target Persona) */}
               <div className="bg-box-bg border border-t-[#000000] border-b-[#000000] border-l-white border-r-white p-4.5 sm:p-5 space-y-3 hover:border-[#EA580C] transition-all shadow-xs">
                 <div className="space-y-1">
-                  <span className="text-xs font-bold text-[#b58b1a] uppercase tracking-wider">02. Core Persona</span>
+                  <span className="text-xs font-bold text-brand-dark uppercase tracking-wider">02. Core Persona</span>
                   <h3 className="text-base sm:text-lg font-extrabold">30~50대 스마트 투자자</h3>
                 </div>
                 <div className="space-y-2.5 text-sm text-gray-600 leading-relaxed">
@@ -225,31 +224,31 @@ export default async function AboutPage() {
               {/* 이메일 카드 */}
               <a
                 href="mailto:jwhong70@gmail.com"
-                className="flex flex-col items-center justify-center p-6 bg-[#EA580C] hover:bg-[#c29d2f] rounded-none text-center transition-all hover:shadow-lg group cursor-pointer"
+                className="flex flex-col items-center justify-center p-6 bg-brand hover:bg-brand-hover rounded-none text-center transition-all hover:shadow-lg group cursor-pointer text-white"
               >
-                <div className="text-gray-900 mb-4 group-hover:scale-110 transition-transform">
+                <div className="text-white mb-4 group-hover:scale-110 transition-transform">
                   <Mail className="w-8 h-8" />
                 </div>
-                <span className="text-sm text-gray-900 font-extrabold tracking-wider uppercase mb-1">E-mail</span>
-                <strong className="text-base text-gray-900 font-sans group-hover:text-black transition-colors break-all">
+                <span className="text-sm text-white font-extrabold tracking-wider uppercase mb-1">E-mail</span>
+                <strong className="text-base text-white font-sans transition-colors break-all">
                   jwhong70@gmail.com
                 </strong>
-                <span className="text-sm text-gray-900/70 font-semibold mt-2">클릭하여 메일 발송하기 &rarr;</span>
+                <span className="text-sm text-white/85 font-semibold mt-2">클릭하여 메일 발송하기 &rarr;</span>
               </a>
 
               {/* 전화 문의 카드 */}
               <a
                 href="tel:070-4507-4460"
-                className="flex flex-col items-center justify-center p-6 bg-[#EA580C] hover:bg-[#c29d2f] rounded-none text-center transition-all hover:shadow-lg group cursor-pointer"
+                className="flex flex-col items-center justify-center p-6 bg-brand hover:bg-brand-hover rounded-none text-center transition-all hover:shadow-lg group cursor-pointer text-white"
               >
-                <div className="text-gray-900 mb-4 group-hover:scale-110 transition-transform">
+                <div className="text-white mb-4 group-hover:scale-110 transition-transform">
                   <Phone className="w-8 h-8" />
                 </div>
-                <span className="text-sm text-gray-900 font-extrabold tracking-wider uppercase mb-1">Phone</span>
-                <strong className="text-base text-gray-900 font-sans group-hover:text-black transition-colors break-all">
+                <span className="text-sm text-white font-extrabold tracking-wider uppercase mb-1">Phone</span>
+                <strong className="text-base text-white font-sans transition-colors break-all">
                   070-4507-4460
                 </strong>
-                <span className="text-sm text-gray-900/70 font-semibold mt-2">클릭하여 전화 걸기 &rarr;</span>
+                <span className="text-sm text-white/85 font-semibold mt-2">클릭하여 전화 걸기 &rarr;</span>
               </a>
 
               {/* 인스타그램 카드 */}
@@ -257,16 +256,16 @@ export default async function AboutPage() {
                 href="https://www.instagram.com/yourpb_hong/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex flex-col items-center justify-center p-6 bg-[#EA580C] hover:bg-[#c29d2f] rounded-none text-center transition-all hover:shadow-lg group cursor-pointer"
+                className="flex flex-col items-center justify-center p-6 bg-brand hover:bg-brand-hover rounded-none text-center transition-all hover:shadow-lg group cursor-pointer text-white"
               >
-                <div className="text-gray-900 mb-4 group-hover:scale-110 transition-transform">
+                <div className="text-white mb-4 group-hover:scale-110 transition-transform">
                   <Instagram className="w-8 h-8" />
                 </div>
-                <span className="text-sm text-gray-900 font-extrabold tracking-wider uppercase mb-1">Instagram</span>
-                <strong className="text-base text-gray-900 font-sans group-hover:text-black transition-colors break-all">
+                <span className="text-sm text-white font-extrabold tracking-wider uppercase mb-1">Instagram</span>
+                <strong className="text-base text-white font-sans transition-colors break-all">
                   @yourpb_hong
                 </strong>
-                <span className="text-sm text-gray-900/70 font-semibold mt-2">클릭하여 프로필 방문하기 &rarr;</span>
+                <span className="text-sm text-white/85 font-semibold mt-2">클릭하여 프로필 방문하기 &rarr;</span>
               </a>
 
             </div>

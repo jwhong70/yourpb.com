@@ -70,8 +70,8 @@ function LoginContent() {
   const descColor = 'text-gray-400';
   const tabContainerColor = 'bg-neutral-900 border-neutral-800';
   const tabTextColor = 'text-gray-400 hover:text-white';
-  const buttonBgColor = isLogin ? 'bg-[#EA580C] hover:bg-[#c29d2f]' : 'bg-[#9E9E9E] hover:bg-[#8f8f8f]';
-  const buttonTextColor = 'text-black';
+  const buttonBgColor = isLogin ? 'bg-brand hover:bg-brand-hover' : 'bg-[#9E9E9E] hover:bg-[#8f8f8f]';
+  const buttonTextColor = isLogin ? 'text-white' : 'text-black';
 
   return (
     <div className="relative min-h-screen flex items-center justify-center p-4 bg-[#F9F8F6] overflow-hidden font-sans">

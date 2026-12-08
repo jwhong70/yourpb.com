@@ -14,7 +14,7 @@ export default function Footer() {
                 alt="당신의 피비"
                 width={128}
                 height={32}
-                className="h-8 w-auto object-contain select-none drop-shadow-[0_1px_2px_rgba(212,175,55,0.2)]"
+                className="h-8 w-auto object-contain select-none drop-shadow-[0_1px_2px_rgba(234,88,12,0.2)]"
               />
             </Link>
             <p className="text-xs text-gray-600">

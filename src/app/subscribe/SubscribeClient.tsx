@@ -204,7 +204,7 @@ export default function SubscribeClient({ initialUser }: SubscribeClientProps) {
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <Link
                 href="/"
-                className="w-full sm:w-auto px-6 py-3 bg-[#EA580C] text-black font-extrabold hover:bg-[#c29d2f] transition-all text-sm"
+                className="w-full sm:w-auto px-6 py-3 bg-brand text-white font-extrabold hover:bg-brand-hover transition-all text-sm"
               >
                 홈으로 이동하여 리포트 열람
               </Link>
@@ -308,7 +308,7 @@ export default function SubscribeClient({ initialUser }: SubscribeClientProps) {
               <div className="flex items-center justify-between">
                 <h3 className="text-lg font-bold uppercase tracking-wider">6개월 멤버십</h3>
                 <div className="flex items-center gap-2">
-                  <span className="text-xs font-bold text-white bg-red-accent/90 border border-red-500/20 px-2 py-0.5 rounded-none">
+                  <span className="text-xs font-bold text-white bg-brand px-2 py-0.5 rounded-none">
                     17% 할인
                   </span>
                   {selectedPlan === '6months' && (
@@ -381,7 +381,7 @@ export default function SubscribeClient({ initialUser }: SubscribeClientProps) {
           onClick={handlePaymentSubmit}
           disabled={isPending !== null || (!!user && isWidgetLoading)}
           type="button"
-          className="w-full max-w-md py-4 px-6 bg-[#EA580C] hover:bg-[#c29d2f] active:scale-98 text-black font-black rounded-none shadow-xl shadow-[#EA580C]/10 transition-all text-lg tracking-wide disabled:opacity-50 select-none cursor-pointer text-center"
+          className="w-full max-w-md py-4 px-6 bg-brand hover:bg-brand-hover active:scale-98 text-white font-black rounded-none shadow-xl shadow-brand/10 transition-all text-lg tracking-wide disabled:opacity-50 select-none cursor-pointer text-center"
         >
           {isPending ? (
             <div className="flex items-center justify-center gap-2.5">

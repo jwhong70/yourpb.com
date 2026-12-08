@@ -25,7 +25,7 @@ export default async function SupportPage() {
           <div className="flex justify-start">
             <Link
               href="/"
-              className="inline-flex items-center gap-2 px-5 py-2.5 bg-black hover:bg-gray-900 active:scale-95 text-white font-bold text-sm transition-all cursor-pointer"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-black hover:bg-gray-900 active:scale-95 text-white font-bold text-sm transition-all cursor-pointer"
             >
               <ArrowLeft className="w-4 h-4" />
               <span>메인으로 돌아가기</span>
