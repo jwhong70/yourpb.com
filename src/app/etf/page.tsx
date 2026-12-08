@@ -141,7 +141,7 @@ export default async function EtfPage() {
                 </div>
                 <div className="flex items-center gap-1 text-xs font-bold text-gray-600">
                   <span className="group-open:hidden">펼쳐보기 ▼</span>
-                  <span className="hidden group-open:inline">가이드 접기 ▲</span>
+                  <span className="group-[:not([open])]:hidden">가이드 접기 ▲</span>
                 </div>
               </summary>
 
