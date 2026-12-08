@@ -36,25 +36,52 @@ const getCachedEtfsData = unstable_cache(
     const sparkMap: Record<string, number[]> = {};
 
     if (sparklineDates.length > 0) {
-      // 3. 최근 10주간의 etf_prices 조회 (시간 오름차순으로 정렬하여 스파크라인 배열 및 최신 시세 맵 동시 생성)
-      const { data: prices, error: priceError } = await publicSupabase
-        .from('etf_prices')
-        .select('ticker, date, close, yield_1w, yield_5w, yield_20w, yield_60w, yield_120w')
-        .in('date', sparklineDates)
-        .order('date', { ascending: true })
-        .limit(5000);
+      // 3. 최근 10주간의 etf_prices 전건 조회 (Supabase Max Rows 제한 우회를 위해 1,000건 단위 range 페이지네이션 + 안정 정렬)
+      const allPrices: Array<{
+        ticker: string;
+        date: string;
+        close: number | null;
+        yield_1w: number | null;
+        yield_5w: number | null;
+        yield_20w: number | null;
+        yield_60w: number | null;
+        yield_120w: number | null;
+      }> = [];
+      const pageSize = 1000;
+      let offset = 0;
 
-      if (!priceError && prices) {
-        prices.forEach((p) => {
-          if (!sparkMap[p.ticker]) {
-            sparkMap[p.ticker] = [];
-          }
-          if (p.close !== null && p.close !== undefined) {
-            sparkMap[p.ticker].push(Number(p.close));
-          }
-          pricesMap[p.ticker] = p;
-        });
+      while (true) {
+        const { data: pageRows, error: priceError } = await publicSupabase
+          .from('etf_prices')
+          .select('ticker, date, close, yield_1w, yield_5w, yield_20w, yield_60w, yield_120w')
+          .in('date', sparklineDates)
+          .order('date', { ascending: true })
+          .order('ticker', { ascending: true })
+          .range(offset, offset + pageSize - 1);
+
+        if (priceError) {
+          console.error('Error fetching etf_prices:', priceError);
+          break;
+        }
+        if (!pageRows || pageRows.length === 0) {
+          break;
+        }
+        allPrices.push(...pageRows);
+        if (pageRows.length < pageSize) {
+          break;
+        }
+        offset += pageSize;
       }
+
+      allPrices.forEach((p) => {
+        if (!sparkMap[p.ticker]) {
+          sparkMap[p.ticker] = [];
+        }
+        if (p.close !== null && p.close !== undefined) {
+          sparkMap[p.ticker].push(Number(p.close));
+        }
+        pricesMap[p.ticker] = p;
+      });
     }
 
     // 4. 데이터 병합
@@ -76,7 +103,7 @@ const getCachedEtfsData = unstable_cache(
       };
     });
   },
-  ['etf-page-data-cache-v3'],
+  ['etf-page-data-cache-v4'],
   { revalidate: 3600, tags: ['etf-page'] }
 );
 
