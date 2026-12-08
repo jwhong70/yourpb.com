@@ -118,7 +118,7 @@ export default async function AboutPage() {
               <div className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-brand-surface border border-brand/30 text-brand-dark text-xs font-bold uppercase tracking-wider">
                 <span>Service Philosophy & Charter</span>
               </div>
-              <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight select-none">
+              <h2 className="ui-section-heading text-xl sm:text-2xl font-extrabold tracking-tight select-none">
                 우리가 지향하는 금융과 서비스 헌장
               </h2>
               <p className="text-sm text-gray-600 max-w-3xl leading-relaxed">
@@ -180,7 +180,7 @@ export default async function AboutPage() {
           {/* 3. 경력 사항 (불릿/수직선 제거 및 모바일 가로폭 최대 확보 모던 리스트) */}
           <section className="space-y-4">
             <div className="flex items-center pb-1">
-              <h2 className="text-xl font-extrabold tracking-tight sm:text-2xl select-none">
+              <h2 className="ui-section-heading w-full text-xl font-extrabold tracking-tight sm:text-2xl select-none">
                 전문 경력 (Career History)
               </h2>
             </div>

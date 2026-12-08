@@ -517,7 +517,7 @@ export default async function StockDetailPage({ params }: PageProps) {
               {/* 대가별 AI 투자 시그널 섹션 (B안: 무료 회원에게 종합 게이지 + 상위 3명 맛보기 공개, 나머지 유료 잠금) */}
               {isLoggedIn && totalSignalCount > 0 && (
                 <section className="space-y-6 pt-4">
-                  <div className="border-b border-black/15 pb-2">
+                  <div className="ui-section-heading">
                     <h2 className="text-xl sm:text-2xl font-black flex items-center gap-2">
                       <Brain className="w-6 h-6 text-brand animate-pulse" />
                       <span>21대 투자 대가 및 AI 종합 분석</span>

@@ -225,7 +225,7 @@ export default async function MonthlyBriefPage() {
 
               {/* 2. 섹션 1: 월간 금융시장 시황 총평 (4단 프레임워크 - 한줄 테마 박스와 충분한 여백 확보) */}
               <section className="space-y-6 print:space-y-3 mt-8 sm:mt-10 print:mt-4">
-                <div className="flex items-center gap-2.5 border-b border-[#000000] pb-3 print:pb-1.5">
+                <div className="ui-section-heading flex items-center gap-2.5">
                   <span className="w-6 h-6 print:w-5 print:h-5 rounded-full bg-black text-white text-xs print:text-[10px] font-bold flex items-center justify-center">
                     1
                   </span>
@@ -306,7 +306,7 @@ export default async function MonthlyBriefPage() {
               </div>
 
               {/* 섹션 2 타이틀 */}
-              <div className="flex items-center gap-2.5 border-b border-[#000000] pb-3 print:pb-1.5">
+              <div className="ui-section-heading flex items-center gap-2.5">
                 <span className="w-6 h-6 print:w-5 print:h-5 rounded-full bg-black text-white text-xs print:text-[10px] font-bold flex items-center justify-center">
                   2
                 </span>
@@ -449,7 +449,7 @@ export default async function MonthlyBriefPage() {
           {/* ============================================================ */}
           <section className="print:hidden space-y-6">
             <div className="flex items-center justify-between border-b border-[#000000] pb-3">
-              <div className="flex items-center gap-2.5">
+              <div className="ui-section-heading flex items-center gap-2.5">
                 <span className="w-6 h-6 rounded-full bg-black text-white text-xs font-bold flex items-center justify-center">
                   3
                 </span>

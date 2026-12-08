@@ -139,6 +139,9 @@ header, header a, header span, header button,
   .ui-card {
     @apply border border-black/10 bg-white shadow-xs;
   }
+  .ui-section-heading {
+    @apply border border-black/10 border-l-4 border-l-brand bg-white px-4 py-2.5 shadow-xs print:border-0 print:border-b print:border-black print:bg-transparent print:px-0 print:py-1 print:shadow-none;
+  }
   .ui-card-soft {
     @apply border border-black/10 bg-[#FAF9F5];
   }
