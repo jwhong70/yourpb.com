@@ -426,7 +426,7 @@ export default function DiagnosisClientPage({ initialUser }: DiagnosisClientPage
         {(!isCompleted || !isStarted) && (
           <div ref={cardRef} className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
             {isStarted && (
-              <div className="bg-white border border-black/10 p-6 sm:p-8 space-y-6 shadow-md relative">
+              <div className="ui-card-accent p-6 sm:p-8 space-y-6 relative">
                 {/* 상단 프로그레스 바 */}
                 <div className="space-y-2 tabular-nums">
                   <div className="flex items-center justify-between text-xs">
@@ -669,7 +669,7 @@ export default function DiagnosisClientPage({ initialUser }: DiagnosisClientPage
         {isCompleted && (
           <div ref={resultRef} className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
             {/* 결과 종합 헤더 카드 */}
-            <div className="bg-white border border-black/10 p-6 sm:p-8 space-y-6 shadow-md relative overflow-hidden">
+            <div className="ui-card-accent p-6 sm:p-8 space-y-6 relative overflow-hidden">
               <div className="space-y-2 text-center sm:text-left">
                 <span className="text-xs font-bold text-[#EA580C] uppercase tracking-widest flex items-center justify-center sm:justify-start gap-1.5">
                   <Sparkles className="w-3.5 h-3.5" />
@@ -806,7 +806,7 @@ export default function DiagnosisClientPage({ initialUser }: DiagnosisClientPage
             </div>
 
             {/* 전체 19개 편향 점검 매트릭스 표 */}
-            <div className="bg-white border border-black/10 p-5 sm:p-6 space-y-4 shadow-xs">
+            <div className="ui-card p-5 sm:p-6 space-y-4">
               <h3 className="text-base font-bold flex items-center gap-2">
                 <Brain className="w-4 h-4 text-[#EA580C]" />
                 <span>19개 행동 편향 종합 진단 현황표</span>
@@ -837,7 +837,7 @@ export default function DiagnosisClientPage({ initialUser }: DiagnosisClientPage
             </div>
 
             {/* 진단 완료 고객 전용: 4단계 심리 극복 & 자산관리 연계 로드맵 (CX 향상) */}
-            <div className="bg-white border border-black/10 p-6 sm:p-8 space-y-6 shadow-md">
+            <div className="ui-card-accent p-6 sm:p-8 space-y-6">
               <div className="space-y-1.5 border-b border-gray-200 pb-4">
                 <span className="text-xs font-bold text-[#EA580C] uppercase tracking-widest flex items-center gap-1.5">
                   <Compass className="w-4 h-4 text-[#EA580C]" />

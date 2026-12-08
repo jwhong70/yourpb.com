@@ -171,10 +171,10 @@ function EtfTableContent({
 
       {/* 검색 결과 표 */}
       {sortedList.length > 0 ? (
-        <div className="overflow-x-auto rounded-none border border-t-[#000000] border-b-[#000000] border-l-white border-r-white bg-box-bg shadow-xl">
+        <div className="ui-table-wrap">
           <table className="w-full text-left border-collapse text-xs font-sans table-fixed">
             <thead>
-              <tr className="bg-dark-surface text-white font-bold text-xs uppercase tracking-wider select-none divide-x divide-white">
+              <tr className="bg-dark-surface text-white font-bold text-xs uppercase tracking-wider select-none divide-x divide-white/15 border-b-2 border-brand">
                 <th
                   onClick={() => handleSort('name')}
                   className="py-2.5 px-3 sm:px-6 cursor-pointer hover:bg-dark-surface-hover transition-colors"
@@ -195,7 +195,7 @@ function EtfTableContent({
                 </th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#000000] text-xs text-[#000000] font-sans">
+            <tbody className="divide-y divide-black/15 text-xs text-gray-900 font-sans">
               {displayedList.map((etf) => {
                 const yieldVal = etf[`yield_${selectedPeriod}` as keyof EtfWithPrice] as number | null;
                 const isWished = etf.interest === 'y';
@@ -204,9 +204,9 @@ function EtfTableContent({
                     key={etf.ticker}
                     onClick={() => router.push(`/etf/${etf.ticker}`)}
                     onMouseEnter={() => router.prefetch(`/etf/${etf.ticker}`)}
-                    className="hover:bg-black/5 transition-colors cursor-pointer group"
+                    className="even:bg-[#FAF9F5] hover:bg-brand-surface/50 transition-colors cursor-pointer group divide-x divide-black/15"
                   >
-                    <td className="py-2.5 px-3 sm:px-6 align-middle border-r border-r-white" title={`${etf.name} (${etf.ticker})`}>
+                    <td className="py-2.5 px-3 sm:px-6 align-middle" title={`${etf.name} (${etf.ticker})`}>
                       <div className="flex items-center gap-2.5">
                         <button
                           type="button"
@@ -235,7 +235,7 @@ function EtfTableContent({
                         </div>
                       </div>
                     </td>
-                    <td className={`py-2.5 px-1 sm:px-6 text-right align-middle border-r border-r-white truncate ${getYieldColor(yieldVal)}`}>
+                    <td className={`py-2.5 px-1 sm:px-6 text-right align-middle truncate ${getYieldColor(yieldVal)}`}>
                       {formatYield(yieldVal)}
                     </td>
                   </tr>

@@ -395,7 +395,7 @@ export default function MacroClientPage({ data, brief, isLoggedIn = false }: Cli
     <div className="flex flex-col gap-6">
 
       {/* 💡 1. 피비의 매크로 나침반 1줄 접이식 가이드 (아이콘/불릿 없이 100% 텍스트 여백 확보) */}
-      <div className="bg-white border border-black/10 rounded-none shadow-xs overflow-hidden transition-all duration-200">
+      <div className="ui-card rounded-none overflow-hidden transition-all duration-200">
         <button
           type="button"
           onClick={() => setIsGuideOpen((prev) => !prev)}
@@ -461,7 +461,7 @@ export default function MacroClientPage({ data, brief, isLoggedIn = false }: Cli
 
       {/* 🌲 2. [2026년 11월호 피비 총평] 불릿/좌우배치 제거 & 완전 1열(Full-Width) 수직 스택 아코디언 */}
       {brief && (
-        <div className="bg-white border border-black/10 border-l-4 border-l-[#EA580C] p-5 sm:p-7 text-gray-900 space-y-4 shadow-xs">
+        <div className="ui-card-accent border-l-4 border-l-brand p-5 sm:p-7 text-gray-900 space-y-4">
           {/* 1행: 헤더 (좌우 분할 제거, 완전 1열 수직 스택) */}
           <div className="flex flex-col gap-1.5 pb-3 border-b border-black/10">
             <div className="flex flex-wrap items-center gap-2">
@@ -597,7 +597,7 @@ export default function MacroClientPage({ data, brief, isLoggedIn = false }: Cli
               onClick={() => handleMainClick(cat.id)}
               className={`flex flex-col justify-between p-3 sm:p-4 md:p-5 rounded-none text-left transition-all duration-300 relative overflow-hidden group ${isSelected
                   ? 'bg-orange-50/90 text-gray-900 border-2 border-[#EA580C] shadow-md scale-[1.02]'
-                  : 'bg-white text-gray-800 border border-black/10 hover:border-[#EA580C] hover:shadow-xs hover:scale-[1.01]'
+                  : 'bg-white text-gray-800 border border-black/20 shadow-sm hover:border-[#EA580C]'
                 }`}
             >
               <div className="flex justify-between items-start gap-2 w-full">
@@ -628,7 +628,7 @@ export default function MacroClientPage({ data, brief, isLoggedIn = false }: Cli
       {activeMain !== null && (
         <div
           key={activeMain}
-          className="overflow-hidden bg-white border border-black/10 rounded-none p-2 sm:p-6 shadow-sm animate-accordion-in"
+          className="overflow-hidden ui-card rounded-none p-2 sm:p-6 animate-accordion-in"
         >
           <div className="flex flex-col gap-4">
             {/* 중분류 목록 출력 */}

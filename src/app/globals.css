@@ -137,13 +137,19 @@ header, header a, header span, header button,
 /* 공통 UI 컴포넌트 클래스 (Tailwind CSS v4 @layer components) */
 @layer components {
   .ui-card {
-    @apply border border-black/10 bg-white shadow-xs;
+    @apply border border-black/20 bg-white shadow-sm;
   }
-  .ui-section-heading {
-    @apply border border-black/10 border-l-4 border-l-brand bg-white px-4 py-2.5 shadow-xs print:border-0 print:border-b print:border-black print:bg-transparent print:px-0 print:py-1 print:shadow-none;
+  .ui-card-accent {
+    @apply border border-black/20 border-t-2 border-t-brand bg-linear-to-br from-white via-white to-brand-surface shadow-sm;
   }
   .ui-card-soft {
-    @apply border border-black/10 bg-[#FAF9F5];
+    @apply border border-black/20 bg-[#FAF9F5] shadow-xs;
+  }
+  .ui-table-wrap {
+    @apply overflow-x-auto rounded-none border border-black/20 bg-white shadow-sm;
+  }
+  .ui-section-heading {
+    @apply border border-black/20 border-l-4 border-l-brand bg-linear-to-r from-brand-surface/70 via-white to-white px-4 py-2.5 shadow-xs print:border-0 print:border-b print:border-black print:bg-transparent print:px-0 print:py-1 print:shadow-none;
   }
   .ui-btn-primary {
     @apply inline-flex items-center justify-center gap-1.5 bg-brand px-4 py-2.5 text-xs sm:text-sm font-bold text-white transition-colors cursor-pointer;

@@ -372,7 +372,7 @@ export default function Filter({
     <div className="space-y-8">
       {/* 유니버스 전체 vs 관심만 토글 (순서 교체) */}
       <div className="flex justify-start">
-        <div className="inline-flex rounded-none bg-box-bg border border-t-[#000000] border-b-[#000000] border-l-white border-r-white p-1 shadow-xs select-none">
+        <div className="inline-flex rounded-none ui-card p-1 select-none">
           <button
             type="button"
             onClick={() => {
@@ -407,7 +407,7 @@ export default function Filter({
       </div>
 
       {/* 1. 필터 셀렉트 박스 및 종목명 검색창 영역 */}
-      <div className="bg-box-bg p-6 rounded-none border border-t-[#000000] border-b-[#000000] border-l-white border-r-white backdrop-blur-md shadow-sm">
+      <div className="ui-card p-6 rounded-none">
         <div className="flex flex-col gap-6">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {/* 대분류 드롭다운 */}
@@ -515,10 +515,10 @@ export default function Filter({
         </div>
 
         {sortedStocks.length > 0 ? (
-          <div className="overflow-x-auto rounded-none border border-black/10 bg-white shadow-sm">
+          <div className="ui-table-wrap">
             <table className="w-full text-left border-collapse text-xs font-sans table-fixed">
               <thead>
-                <tr className="bg-dark-surface text-white font-bold text-xs uppercase tracking-wider select-none divide-x divide-white/15">
+                <tr className="bg-dark-surface text-white font-bold text-xs uppercase tracking-wider select-none divide-x divide-white/15 border-b-2 border-brand">
                   <th
                     onClick={() => handleSort('name')}
                     className="py-2.5 px-3 sm:px-6 cursor-pointer hover:bg-dark-surface-hover transition-colors"
@@ -539,7 +539,7 @@ export default function Filter({
                   </th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-black/10 text-xs text-gray-900 font-sans">
+              <tbody className="divide-y divide-black/15 text-xs text-gray-900 font-sans">
                 {displayedStocks.map((stock) => {
                   const periodYield = stock[`yield_${selectedPeriod}` as keyof StockWithPrice] as number | null;
                   const yieldStyle = getYieldStyle(periodYield);
@@ -550,7 +550,7 @@ export default function Filter({
                         key={stock.ticker}
                         onClick={() => handleRowClick(stock.ticker)}
                         onMouseEnter={() => router.prefetch(`/stock/${stock.ticker}`)}
-                        className="hover:bg-black/5 transition-colors cursor-pointer group divide-x divide-black/5"
+                        className="even:bg-[#FAF9F5] hover:bg-brand-surface/50 transition-colors cursor-pointer group divide-x divide-black/15"
                       >
                        <td className="py-2.5 px-3 sm:px-6 align-middle" title={`${stock.name} (${stock.ticker})`}>
                          <div className="flex items-center gap-2.5">

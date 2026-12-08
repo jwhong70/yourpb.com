@@ -181,10 +181,10 @@ export default function LearningHubClient({ initialUser }: LearningHubClientProp
           </div>
 
           {/* 완강 진행률 뱃지 */}
-          <div className="bg-white border border-black/10 rounded-2xl p-3.5 sm:p-4 min-w-45 sm:min-w-50 shadow-xs">
+          <div className="ui-card-accent rounded-2xl p-3.5 sm:p-4 min-w-45 sm:min-w-50">
             <div className="flex items-center justify-between text-xs text-gray-600 mb-1.5 font-bold">
               <span>50강 완강 달성률</span>
-              <span className="text-amber-800 font-black">{completedEps.length} / 50강 ({progressPercent}%)</span>
+              <span className="text-brand-dark font-black">{completedEps.length} / 50강 ({progressPercent}%)</span>
             </div>
             <div className="w-full bg-black/5 h-2 rounded-full overflow-hidden">
               <div
@@ -203,11 +203,11 @@ export default function LearningHubClient({ initialUser }: LearningHubClientProp
         {/* ========================================================= */}
         <div className="lg:col-span-7 space-y-5 sm:space-y-6">
           {/* A. 뷰어 카드 헤더 (강의 타이틀 + 탭 토글 + 공유) */}
-          <div className="bg-white border border-black/10 rounded-2xl p-4 sm:p-5 shadow-xs">
+          <div className="ui-card rounded-2xl p-4 sm:p-5">
             {/* 모바일 2단 개행 (챕터 ➔ 버튼) */}
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 sm:gap-4 mb-3.5">
               <div className="flex items-center gap-2">
-                <span className="px-2 py-0.5 bg-amber-50 border border-[#EA580C]/30 text-amber-900 text-xs font-black rounded-md">
+                <span className="px-2 py-0.5 bg-brand-surface border border-brand/30 text-brand-dark text-xs font-black rounded-md">
                   #{selectedEp.episodeNumber.toString().padStart(2, '0')}
                 </span>
                 <span className="text-xs font-bold text-gray-400 break-keep">{selectedEp.chapter}</span>

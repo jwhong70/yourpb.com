@@ -72,7 +72,7 @@ export default async function AboutPage() {
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-14 mt-6">
 
           {/* 1. 프로필 요약 (첫번째 블록) */}
-          <section className="bg-box-bg rounded-none p-6 sm:p-8 shadow-2xl relative overflow-hidden">
+          <section className="ui-card-accent rounded-none p-6 sm:p-8 relative overflow-hidden">
             {/* 미세한 팝 컬러 그라데이션 장식 배경 */}
             <div className="absolute top-0 right-0 w-32 h-32 bg-sky-primary/10 rounded-full blur-3xl pointer-events-none" />
             <div className="absolute bottom-0 left-0 w-32 h-32 bg-red-accent/5 rounded-full blur-3xl pointer-events-none" />
@@ -81,7 +81,7 @@ export default async function AboutPage() {
             <div className="flex flex-col md:flex-row items-center md:items-start gap-6 md:gap-10">
 
               {/* 프로필 이미지 */}
-              <div className="w-40 h-40 sm:w-48 sm:h-48 shrink-0 rounded-none overflow-hidden border border-t-[#000000] border-b-[#000000] border-l-white border-r-white shadow-md bg-inner-bg relative group">
+              <div className="w-40 h-40 sm:w-48 sm:h-48 shrink-0 rounded-none overflow-hidden border border-black/20 shadow-md bg-inner-bg relative group">
                 <Image
                   src="/profile_animation.png"
                   alt="홍선생 프로필"
@@ -128,7 +128,7 @@ export default async function AboutPage() {
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
               {/* 카드 1: 서비스 본질 (Product Hierarchy) */}
-              <div className="bg-box-bg border border-t-[#000000] border-b-[#000000] border-l-white border-r-white p-4.5 sm:p-5 space-y-3 hover:border-[#EA580C] transition-all shadow-xs">
+              <div className="ui-card-accent p-4.5 sm:p-5 space-y-3">
                 <div className="space-y-1">
                   <span className="text-xs font-bold text-emerald-600 uppercase tracking-wider">01. Service Essence</span>
                   <h3 className="text-base sm:text-lg font-extrabold">ETF 중심의 포트폴리오</h3>
@@ -144,7 +144,7 @@ export default async function AboutPage() {
               </div>
 
               {/* 카드 2: 타깃 고객 페르소나 (Target Persona) */}
-              <div className="bg-box-bg border border-t-[#000000] border-b-[#000000] border-l-white border-r-white p-4.5 sm:p-5 space-y-3 hover:border-[#EA580C] transition-all shadow-xs">
+              <div className="ui-card-accent p-4.5 sm:p-5 space-y-3">
                 <div className="space-y-1">
                   <span className="text-xs font-bold text-brand-dark uppercase tracking-wider">02. Core Persona</span>
                   <h3 className="text-base sm:text-lg font-extrabold">30~50대 스마트 투자자</h3>
@@ -160,7 +160,7 @@ export default async function AboutPage() {
               </div>
 
               {/* 카드 3: 원칙과 청렴성 (Integrity & Principles) */}
-              <div className="bg-box-bg border border-t-[#000000] border-b-[#000000] border-l-white border-r-white p-4.5 sm:p-5 space-y-3 hover:border-[#EA580C] transition-all shadow-xs">
+              <div className="ui-card-accent p-4.5 sm:p-5 space-y-3">
                 <div className="space-y-1">
                   <span className="text-xs font-bold text-blue-600 uppercase tracking-wider">03. Principle & Integrity</span>
                   <h3 className="text-base sm:text-lg font-extrabold">원칙 중심의 정석 투자</h3>
@@ -189,7 +189,7 @@ export default async function AboutPage() {
               {careerHistory.map((item, idx) => (
                 <div
                   key={idx}
-                  className="bg-box-bg border border-t-[#000000] border-b-[#000000] border-l-white border-r-white p-4 sm:p-5 hover:border-[#EA580C] transition-all space-y-2 shadow-2xs"
+                  className="ui-card p-4 sm:p-5 space-y-2"
                 >
                   <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
                     <h3 className="text-base sm:text-lg font-bold">
@@ -208,7 +208,7 @@ export default async function AboutPage() {
           </section>
 
           {/* 4. CONTACT US (세번째 블록 - 이메일, 인스타 링크 연동) */}
-          <section className="bg-box-bg rounded-none p-6 sm:p-8 space-y-6">
+          <section className="ui-card rounded-none p-6 sm:p-8 space-y-6">
             <div className="text-center space-y-1.5">
               <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight select-none">
                 CONTACT US

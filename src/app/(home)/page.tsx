@@ -101,14 +101,14 @@ export default async function Home() {
         </div>
 
         {/* 한줄 시장 테마 헤드라인 (에르메스 앰버 오렌지 포인트) */}
-        <div className="p-4 sm:p-5 bg-white border border-black/10 border-l-4 border-l-[#EA580C] shadow-xs">
+        <div className="p-4 sm:p-5 bg-linear-to-r from-brand-surface/80 via-white to-white border border-black/20 border-l-4 border-l-brand shadow-sm">
           <p className="text-base sm:text-lg font-bold leading-relaxed tracking-tight text-[#9A3412] break-keep">
             &ldquo;{brief.headline}&rdquo;
           </p>
         </div>
 
         {/* 자산배분 핵심 처방: 불릿/좌우배치 제거 및 1줄 접이식 아코디언 전환 */}
-        <details className="group bg-white border border-black/10 shadow-xs transition-all">
+        <details className="group ui-card transition-all">
           <summary className="p-4 sm:p-5 flex items-center justify-between cursor-pointer select-none list-none hover:bg-black/5 transition-colors">
             <div className="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-3">
               <h3 className="text-base sm:text-lg font-extrabold tracking-tight break-keep">
@@ -145,7 +145,7 @@ export default async function Home() {
       {/* 2. 당신의 피비 포트폴리오 섹션 */}
       <section className="space-y-6">
         <div className="flex items-center">
-          <h2 className="text-xl font-extrabold tracking-tight sm:text-2xl select-none">
+          <h2 className="ui-section-heading w-full text-xl font-extrabold tracking-tight sm:text-2xl select-none">
             당신의 피비 모델 포트폴리오
           </h2>
         </div>
@@ -167,7 +167,7 @@ export default async function Home() {
               return (
                 <div
                   key={row.type}
-                  className={`flex flex-col sm:flex-row sm:items-center justify-between p-4 bg-white border border-black/10 shadow-2xs rounded-none transition-all duration-200 ${isZero ? 'opacity-30' : 'hover:border-brand/40 hover:bg-gray-50/70'}`}
+                  className={`flex flex-col sm:flex-row sm:items-center justify-between p-4 bg-white border border-black/20 shadow-sm rounded-none ${isZero ? 'opacity-35' : 'border-l-4 border-l-brand'}`}
                 >
                   {/* 좌측: 컬러칩 + 자산 유형 + 자산 설명 */}
                   <div className="flex items-center gap-3.5 text-base font-bold text-gray-900">
@@ -217,7 +217,7 @@ export default async function Home() {
       </section>
 
       {/* 3. 다음 단계 안내: 글로벌 ETF 탐색 및 속 종목 엑스레이 연결 배너 */}
-      <section className="bg-white border border-black/10 p-6 sm:p-8 text-gray-900 space-y-5 shadow-xs">
+      <section className="ui-card-accent p-6 sm:p-8 text-gray-900 space-y-5">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div className="flex items-center gap-3">
             <div className="w-9 h-9 rounded-none bg-[#EA580C]/15 border border-[#EA580C]/40 flex items-center justify-center shrink-0">
