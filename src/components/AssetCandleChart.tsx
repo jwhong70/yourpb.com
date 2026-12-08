@@ -467,7 +467,7 @@ export default function AssetCandleChart({ prices, source }: AssetCandleChartPro
             </span>
             <span
               className={`font-bold ${
-                activeData.changeRate >= 0 ? 'text-[#AA820A]' : 'text-[#111111]'
+                activeData.changeRate >= 0 ? 'text-brand-dark' : 'text-[#111111]'
               }`}
             >
               {activeData.changeRate >= 0 ? '+' : ''}

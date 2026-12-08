@@ -1199,7 +1199,7 @@ export const LEARNING_EPISODES: LearningEpisode[] = [
     "keyPoints": [
       "감가상각되는 사치품과 증식하는 자산의 대조",
       "시간의 주권을 되찾는 경제적 자유의 본질",
-      "수석 피비가 목격한 100억 자산가들의 습관"
+      "당신의 피비가 목격한 100억 자산가들의 습관"
     ],
     "pdfAvailable": true,
     "videoUrl": "https://vypehsjeufupmrpgcsbd.supabase.co/storage/v1/object/public/upload/learning/ep_49/video.mp4"
