@@ -19,6 +19,32 @@ export interface RebalancingHistoryItem {
 
 export const PB_PORTFOLIO_HISTORY: RebalancingHistoryItem[] = [
   {
+    id: 'rebalance-20261216',
+    date: '2026.12.16',
+    title: 'XLE 전량 차익실현 및 신규 주도주 편입 대비 현금 60% 확보 리밸런싱',
+    summary: '추가 하락 시 한국 및 반도체, AI 전력 인프라 신규 편입을 위한 최대한의 현금 확보를 위해 에너지 섹터(XLE) 30%를 전량 매도하고 현금성 자산 비중을 기존 30%에서 60%로 대폭 확대했습니다.',
+    trades: [
+      {
+        action: '전량매도',
+        ticker: 'XLE',
+        name: 'Energy Select Sector SPDR Fund',
+        prevPct: 30,
+        newPct: 0,
+        country: '미국 상장 ETF',
+      },
+      {
+        action: '비중확대',
+        ticker: '',
+        name: '현금 자산 (KRW/USD)',
+        prevPct: 30,
+        newPct: 60,
+        country: '현금',
+      },
+    ],
+    previousPortfolio: '[ 섹터(XLE):30, 대체(UVXY):40, 현금:30 ]',
+    newPortfolio: '[ 대체(UVXY):40, 현금:60 ]',
+  },
+  {
     id: 'rebalance-20261203',
     date: '2026.12.03',
     title: '변동성 확대에 대비한 UVXY 비중 추가 확대 리밸런싱',
