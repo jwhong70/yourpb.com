@@ -184,12 +184,14 @@ export default async function EtfDetailPage({ params, searchParams }: PageProps)
   const user = await getSessionUser();
   const isLoggedIn = !!user;
   const isPremium = user?.membership_status === 'premium';
+  const isSamplePublic = ticker.toUpperCase() === 'SPY';
+  const canViewBasicContent = isLoggedIn || isSamplePublic;
 
-  // 비회원에게는 상세 데이터를 서버에서 비워 HTML 소스/네트워크 우회 차단
-  const etfInfo = isLoggedIn ? rawEtfInfo : null;
-  const allocations = isLoggedIn ? rawAllocations : [];
-  const holdings = isLoggedIn ? rawHoldings : [];
-  const prices = isLoggedIn ? rawPrices : [];
+  // 비회원에게는 상세 데이터를 서버에서 비워 HTML 소스/네트워크 우회 차단 (대표 샘플 SPY 제외)
+  const etfInfo = canViewBasicContent ? rawEtfInfo : null;
+  const allocations = canViewBasicContent ? rawAllocations : [];
+  const holdings = canViewBasicContent ? rawHoldings : [];
+  const prices = canViewBasicContent ? rawPrices : [];
 
   // 4. 성과 최근 지표 가공 (etf_prices의 최신 행)
   const latestPrice = prices.length > 0 ? prices[0] : null;
@@ -282,9 +284,9 @@ export default async function EtfDetailPage({ params, searchParams }: PageProps)
             </div>
           </div>
 
-          {/* 3. ETF 대시보드 메인 영역 (회원 전용 조회, PDF 다운로드는 유료 전용) */}
+          {/* 3. ETF 대시보드 메인 영역 (회원 전용 조회, 대표 샘플 SPY는 비로그인 체험 공개) */}
           <div className="relative">
-            {!isLoggedIn && (
+            {!canViewBasicContent && (
               <div className="absolute inset-0 z-20 flex items-start justify-center p-4 pt-6 sm:pt-10 bg-background/20 backdrop-blur-md overflow-hidden">
                 <div className="w-full max-w-4xl mx-auto shadow-2xl">
                   <MemberPaywall
@@ -296,7 +298,7 @@ export default async function EtfDetailPage({ params, searchParams }: PageProps)
               </div>
             )}
 
-            <div className={`space-y-8 transition-all duration-500 ${!isLoggedIn ? 'blur-md pointer-events-none opacity-40 select-none' : ''}`}>
+            <div className={`space-y-8 transition-all duration-500 ${!canViewBasicContent ? 'blur-md pointer-events-none opacity-40 select-none' : ''}`}>
 
             {/* 분류체계 박스, 개요, 가치평가지표를 반응형 그리드로 배치 (지표 생략 시 개요 박스가 2단으로 와이드 확장) */}
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8">
@@ -312,25 +314,25 @@ export default async function EtfDetailPage({ params, searchParams }: PageProps)
                     <div className="p-2 rounded-none bg-[#F9F8F6]">
                       <span className="text-xs font-medium text-gray-500 block mb-0.5">대분류</span>
                       <span className="text-sm font-bold text-gray-900 truncate block">
-                        {isLoggedIn ? (etfList.category || '-') : '••••'}
+                        {canViewBasicContent ? (etfList.category || '-') : '••••'}
                       </span>
                     </div>
                     <div className="p-2 rounded-none bg-[#F9F8F6]">
                       <span className="text-xs font-medium text-gray-500 block mb-0.5">중분류</span>
                       <span className="text-sm font-bold text-gray-900 truncate block">
-                        {isLoggedIn ? (etfList.report || '-') : '••••'}
+                        {canViewBasicContent ? (etfList.report || '-') : '••••'}
                       </span>
                     </div>
                     <div className="p-2 rounded-none bg-[#F9F8F6]">
                       <span className="text-xs font-medium text-gray-500 block mb-0.5">세분류</span>
                       <span className="text-sm font-bold text-gray-900 truncate block">
-                        {isLoggedIn ? (etfList.focus2 || '-') : '••••'}
+                        {canViewBasicContent ? (etfList.focus2 || '-') : '••••'}
                       </span>
                     </div>
                     <div className="p-2 rounded-none bg-[#F9F8F6]">
                       <span className="text-xs font-medium text-gray-500 block mb-0.5">세세분류</span>
                       <span className="text-sm font-bold text-gray-900 truncate block">
-                        {isLoggedIn ? (etfList.focus3 || '-') : '••••'}
+                        {canViewBasicContent ? (etfList.focus3 || '-') : '••••'}
                       </span>
                     </div>
                   </div>
@@ -339,7 +341,7 @@ export default async function EtfDetailPage({ params, searchParams }: PageProps)
                 <div className="mt-2.5 p-2 rounded-none bg-[#F9F8F6] flex flex-col justify-between gap-0.5">
                   <span className="text-xs font-medium text-gray-500">벤치마크 지수 (Index Tracked)</span>
                   <span className="text-sm font-bold text-gray-900 truncate">
-                    {isLoggedIn ? (etfList.index_tracked || '해당사항 없음') : '••••'}
+                    {canViewBasicContent ? (etfList.index_tracked || '해당사항 없음') : '••••'}
                   </span>
                 </div>
               </section>
@@ -352,7 +354,7 @@ export default async function EtfDetailPage({ params, searchParams }: PageProps)
                   </div>
                   <h3 className="text-base sm:text-lg font-bold mb-2 select-none">펀드 분석 요약</h3>
                   <p className="text-gray-800 text-sm font-normal leading-relaxed whitespace-pre-line font-sans text-pretty break-keep">
-                    {isLoggedIn
+                    {canViewBasicContent
                       ? (etfList.description || '이 펀드에 대한 상세 리서치 요약 정보가 아직 등록되지 않았습니다.')
                       : '무료 회원가입 및 로그인 후 이 ETF의 투자 전략, 편입 기준 및 핵심 투자 포인트를 확인하실 수 있습니다.'}
                   </p>

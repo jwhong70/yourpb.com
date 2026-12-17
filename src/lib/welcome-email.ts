@@ -160,7 +160,7 @@ export function buildWelcomeEmailHtml(memberName?: string | null): string {
                       미국 및 국내 상장 글로벌 대표 ETF 308종목 중에서 시장지수, 섹터, 채권, 배당 등 내 목적에 맞는 기둥을 탐색합니다.
                     </p>
                     <div style="background-color: #FFFFFF; border: 1px solid #E5E7EB; padding: 10px 12px; font-size: 12.5px; color: #1F1F1F; line-height: 1.55; margin-bottom: 14px;">
-                      <strong style="color: #9A3412;">실전 팁:</strong> ETF를 두 개 이상 담을 때는 <strong>듀오 엑스레이(중복도 진단)</strong>로 속 종목이 겹치지 않는지 꼭 점검해 보세요.
+                      <strong style="color: #9A3412;">실전 팁:</strong> ETF를 두 개 이상 담을 때는 <strong>듀오 엑스레이(중복도 진단)</strong>로 속 종목이 겹치지 않는지 꼭 점검해 보세요. (듀오 엑스레이는 인스타그램에 연재되고 있습니다.)
                     </div>
                     <a href="https://yourpb.vercel.app/etf" target="_blank" class="mobile-btn" style="display: inline-block; background-color: #1F1F1F; color: #FFFFFF; font-size: 12.5px; font-weight: 700; text-decoration: none; padding: 10px 16px;">
                       2단계 · 글로벌 ETF 목록 둘러보기 →
@@ -170,52 +170,103 @@ export function buildWelcomeEmailHtml(memberName?: string | null): string {
               </table>
 
               <!-- STEP 3 -->
-              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color: #F9F8F6; border: 1px solid #E5E7EB; margin-bottom: 14px;">
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color: #F9F8F6; border: 1px solid #E5E7EB; margin-bottom: 20px;">
                 <tr>
                   <td style="padding: 18px 16px;">
                     <div style="margin-bottom: 8px;">
                       <span style="display: inline-block; background-color: #1F1F1F; color: #FFFFFF; font-size: 11px; font-weight: 800; padding: 3px 8px; margin-right: 6px;">STEP 3</span>
-                      <span style="display: inline-block; background-color: #FFFFFF; color: #1F1F1F; border: 1px solid #D1D5DB; font-size: 11px; font-weight: 700; padding: 2px 8px;">종목 엑스레이 · 심리 점검</span>
+                      <span style="display: inline-block; background-color: #FFFFFF; color: #1F1F1F; border: 1px solid #D1D5DB; font-size: 11px; font-weight: 700; padding: 2px 8px;">ETF 엑스레이 · 속살 투시</span>
                     </div>
                     <h3 style="font-size: 15px; font-weight: 800; color: #1F1F1F; margin: 0 0 8px 0; line-height: 1.4;">
-                      ETF 속 우량주와 내 투자 심리를 마지막으로 점검하세요
+                      ETF 속 구성종목을 정밀하게 점검하세요
                     </h3>
-                    <p style="font-size: 13.5px; color: #4B5563; line-height: 1.65; margin: 0 0 10px 0;">
-                      선택한 ETF 속에 어떤 우량주가 몇 % 담겨 있는지 정밀 투시하고, 매수 전 행동재무학 진단실로 뇌동매매를 예방합니다.
+                    <p style="font-size: 13.5px; color: #4B5563; line-height: 1.65; margin: 0 0 14px 0;">
+                      선택한 ETF 속에 어떤 종목이 몇 % 담겨 있는지, 국가·섹터 비중과 120주 주가 흐름을 한눈에 투시합니다.
                     </p>
-                    <div style="background-color: #FFFFFF; border: 1px solid #E5E7EB; padding: 10px 12px; font-size: 12.5px; color: #1F1F1F; line-height: 1.55; margin-bottom: 14px;">
-                      <strong style="color: #9A3412;">실전 팁:</strong> 이미 개별 우량주를 보유하고 계신다면 검색창에 종목명이나 티커를 입력해 재무와 주봉 흐름을 바로 확인하실 수 있습니다.
-                    </div>
                     <a href="https://yourpb.vercel.app/etf/SPY" target="_blank" class="mobile-btn" style="display: inline-block; background-color: #1F1F1F; color: #FFFFFF; font-size: 12.5px; font-weight: 700; text-decoration: none; padding: 10px 16px;">
-                      3단계 · 대표 ETF 엑스레이 투시하기 →
+                      3단계 · 대표 ETF(SPY) 엑스레이 투시하기 →
                     </a>
                   </td>
                 </tr>
               </table>
-            </td>
-          </tr>
 
-          <!-- 4. 초보자 보강 채널 안내 -->
-          <tr>
-            <td class="mobile-pad" style="padding: 8px 22px 16px 22px;">
-              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color: #FFFFFF; border: 1px solid #E5E7EB; border-left: 4px solid #1F1F1F;">
+              <!-- 4. 플러스 활용 가이드 (PLUS 1~3) -->
+              <h2 style="font-size: 16px; font-weight: 800; color: #1F1F1F; margin: 0 0 14px 0; padding-bottom: 8px; border-bottom: 2px solid #1F1F1F;">
+                함께 활용하면 더 강력한 플러스 도구 3가지
+              </h2>
+
+              <!-- PLUS 1: 개별종목 엑스레이 -->
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color: #FFFFFF; border: 1px solid #E5E7EB; margin-bottom: 14px;">
                 <tr>
-                  <td style="padding: 16px;">
-                    <div style="font-size: 11px; font-weight: 800; color: #EA580C; margin-bottom: 4px;">
-                      글과 표가 아직 낯설다면?
+                  <td style="padding: 18px 16px;">
+                    <div style="margin-bottom: 8px;">
+                      <span style="display: inline-block; background-color: #EA580C; color: #FFFFFF; font-size: 11px; font-weight: 800; padding: 3px 8px; margin-right: 6px;">PLUS 1</span>
+                      <span style="display: inline-block; background-color: #FFF7ED; color: #9A3412; border: 1px solid #FDBA74; font-size: 11px; font-weight: 700; padding: 2px 8px;">개별종목 엑스레이</span>
                     </div>
-                    <div style="font-size: 14px; font-weight: 800; color: #1F1F1F; margin-bottom: 6px; line-height: 1.4;">
-                      매일 저녁 7시 60초 릴스 &amp; 50일 선행학습으로 가볍게 시작하세요
-                    </div>
-                    <p style="font-size: 13px; color: #4B5563; line-height: 1.6; margin: 0 0 12px 0;">
-                      퇴근길 인스타그램 60초 릴스와 사이트 내 <strong>선행학습(/learning)</strong> 코너를 함께 보시면, 시장 흐름과 ETF 원리를 부담 없이 익히실 수 있습니다.
+                    <h3 style="font-size: 15px; font-weight: 800; color: #1F1F1F; margin: 0 0 8px 0; line-height: 1.4;">
+                      이미 보유 중인 개별 우량주도 정밀 진단하세요
+                    </h3>
+                    <p style="font-size: 13.5px; color: #4B5563; line-height: 1.65; margin: 0 0 14px 0;">
+                      검색창에 종목명이나 티커를 입력하시면 1,000여 개 글로벌 우량주의 재무 건전성과 120주 주봉 흐름을 바로 확인하실 수 있습니다.
                     </p>
-                    <a href="https://yourpb.vercel.app/learning" target="_blank" style="font-size: 12.5px; font-weight: 800; color: #EA580C; text-decoration: underline; margin-right: 16px;">
-                      선행학습 바로가기 →
+                    <a href="https://yourpb.vercel.app/stock/NVDA" target="_blank" class="mobile-btn" style="display: inline-block; background-color: #1F1F1F; color: #FFFFFF; font-size: 12.5px; font-weight: 700; text-decoration: none; padding: 10px 16px;">
+                      PLUS 1 · 대표 개별종목(NVDA) 엑스레이 투시하기 →
                     </a>
-                    <a href="https://www.instagram.com/yourpb_hong/" target="_blank" style="font-size: 12.5px; font-weight: 800; color: #1F1F1F; text-decoration: underline;">
-                      인스타그램 릴스 보기 →
+                  </td>
+                </tr>
+              </table>
+
+              <!-- PLUS 2: 심리 점검 -->
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color: #FFFFFF; border: 1px solid #E5E7EB; margin-bottom: 14px;">
+                <tr>
+                  <td style="padding: 18px 16px;">
+                    <div style="margin-bottom: 8px;">
+                      <span style="display: inline-block; background-color: #1F1F1F; color: #FFFFFF; font-size: 11px; font-weight: 800; padding: 3px 8px; margin-right: 6px;">PLUS 2</span>
+                      <span style="display: inline-block; background-color: #F9F8F6; color: #1F1F1F; border: 1px solid #D1D5DB; font-size: 11px; font-weight: 700; padding: 2px 8px;">심리 점검 · 행동재무학</span>
+                    </div>
+                    <h3 style="font-size: 15px; font-weight: 800; color: #1F1F1F; margin: 0 0 8px 0; line-height: 1.4;">
+                      내 투자 심리를 마지막으로 점검하세요
+                    </h3>
+                    <p style="font-size: 13.5px; color: #4B5563; line-height: 1.65; margin: 0 0 14px 0;">
+                      매수 전 CFA 기반 행동재무학 진단실(19대 투자 편향)로 흔들리는 심리와 뇌동매매를 미리 예방합니다.
+                    </p>
+                    <a href="https://yourpb.vercel.app/diagnosis" target="_blank" class="mobile-btn" style="display: inline-block; background-color: #1F1F1F; color: #FFFFFF; font-size: 12.5px; font-weight: 700; text-decoration: none; padding: 10px 16px;">
+                      PLUS 2 · 행동재무학 진단실 둘러보기 →
                     </a>
+                  </td>
+                </tr>
+              </table>
+
+              <!-- PLUS 3: 선행학습 & 60초 릴스 -->
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color: #FFFFFF; border: 1px solid #E5E7EB; border-left: 4px solid #EA580C; margin-bottom: 10px;">
+                <tr>
+                  <td style="padding: 18px 16px;">
+                    <div style="margin-bottom: 8px;">
+                      <span style="display: inline-block; background-color: #EA580C; color: #FFFFFF; font-size: 11px; font-weight: 800; padding: 3px 8px; margin-right: 6px;">PLUS 3</span>
+                      <span style="display: inline-block; background-color: #FFF7ED; color: #9A3412; border: 1px solid #FDBA74; font-size: 11px; font-weight: 700; padding: 2px 8px;">선행학습 · 60초 릴스</span>
+                    </div>
+                    <h3 style="font-size: 15px; font-weight: 800; color: #1F1F1F; margin: 0 0 8px 0; line-height: 1.4;">
+                      매일 저녁 7시 60초 릴스 &amp; 50일 선행학습으로 가볍게 시작하세요
+                    </h3>
+                    <p style="font-size: 13.5px; color: #4B5563; line-height: 1.65; margin: 0 0 14px 0;">
+                      글과 표가 아직 낯설다면 퇴근길 인스타그램 60초 릴스와 사이트 내 <strong>선행학습(/learning)</strong> 코너를 함께 보세요. 시장 흐름과 ETF 원리를 부담 없이 익히실 수 있습니다.
+                    </p>
+                    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
+                      <tr>
+                        <td style="padding-bottom: 8px;">
+                          <a href="https://yourpb.vercel.app/learning" target="_blank" class="mobile-btn" style="display: inline-block; background-color: #1F1F1F; color: #FFFFFF; font-size: 12.5px; font-weight: 700; text-decoration: none; padding: 10px 16px;">
+                            PLUS 3 · 선행학습 바로가기 →
+                          </a>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>
+                          <a href="https://www.instagram.com/yourpb_hong/" target="_blank" class="mobile-btn" style="display: inline-block; background-color: #FFFFFF; color: #1F1F1F; border: 1.5px solid #1F1F1F; font-size: 12.5px; font-weight: 700; text-decoration: none; padding: 9px 16px;">
+                            인스타그램 60초 릴스 보기 →
+                          </a>
+                        </td>
+                      </tr>
+                    </table>
                   </td>
                 </tr>
               </table>

@@ -266,8 +266,10 @@ export default async function StockDetailPage({ params }: PageProps) {
   const user = await getSessionUser();
   const isLoggedIn = !!user;
   const isPremium = user?.membership_status === 'premium';
+  const isSamplePublic = ticker.toUpperCase() === 'NVDA';
+  const canViewBasicContent = isLoggedIn || isSamplePublic;
 
-  let prices = isLoggedIn ? rawPrices : [];
+  let prices = canViewBasicContent ? rawPrices : [];
   let signals: typeof rawSignals = [];
   let bullishCount = 0;
   let neutralCount = 0;
@@ -403,11 +405,11 @@ export default async function StockDetailPage({ params }: PageProps) {
             </div>
           </div>
 
-          {/* 3. MEMBER CONTENT AREA */}
+          {/* 3. MEMBER CONTENT AREA (대표 샘플 NVDA는 기본 차트·개요 비로그인 체험 공개) */}
           <div className="relative">
 
             {/* 비회원의 경우 블러 효과 및 상단 즉각 노출 회원 전용 게이트 적용 */}
-            {!isLoggedIn && (
+            {!canViewBasicContent && (
               <div className="absolute inset-0 z-20 flex items-start justify-center p-4 pt-6 sm:pt-10 bg-background/20 backdrop-blur-md overflow-hidden">
                 <div className="w-full max-w-4xl mx-auto shadow-2xl">
                   <MemberPaywall
@@ -419,8 +421,8 @@ export default async function StockDetailPage({ params }: PageProps) {
               </div>
             )}
 
-            {/* 회원 전용 대시보드 뷰포트 (비회원에게는 백그라운드 블러 및 고정 Mock 수치 노출) */}
-            <div className={`space-y-8 transition-all duration-500 ${!isLoggedIn ? 'blur-md pointer-events-none opacity-40 select-none' : ''}`}>
+            {/* 회원 전용 대시보드 뷰포트 */}
+            <div className={`space-y-8 transition-all duration-500 ${!canViewBasicContent ? 'blur-md pointer-events-none opacity-40 select-none' : ''}`}>
 
               {/* 분류체계 박스, 개요를 반응형 2단 그리드로 가로/세로 배치 (480px 분기) */}
               <div className="grid grid-cols-1 min-[480px]:grid-cols-2 gap-6 sm:gap-8">
@@ -442,19 +444,19 @@ export default async function StockDetailPage({ params }: PageProps) {
                       <div className="p-2 rounded-none bg-[#F9F8F6]">
                         <span className="text-xs font-medium text-gray-500 block mb-0.5">대분류 (Sector)</span>
                         <span className="text-sm font-bold text-gray-900 truncate block">
-                          {isLoggedIn ? (stock.sector2 || '-') : '••••'}
+                          {canViewBasicContent ? (stock.sector2 || '-') : '••••'}
                         </span>
                       </div>
                       <div className="p-2 rounded-none bg-[#F9F8F6]">
                         <span className="text-xs font-medium text-gray-500 block mb-0.5">중분류 (Industry)</span>
                         <span className="text-sm font-bold text-gray-900 truncate block">
-                          {isLoggedIn ? (stock.industry2 || '-') : '••••'}
+                          {canViewBasicContent ? (stock.industry2 || '-') : '••••'}
                         </span>
                       </div>
                       <div className="p-2 rounded-none bg-[#F9F8F6]">
                         <span className="text-xs font-medium text-gray-500 block mb-0.5">부문 (Divisions)</span>
                         <span className="text-sm font-bold text-gray-900 truncate block whitespace-pre-line">
-                          {isLoggedIn ? (stock.divisions || '정보 없음') : '••••'}
+                          {canViewBasicContent ? (stock.divisions || '정보 없음') : '••••'}
                         </span>
                       </div>
                     </div>
@@ -469,7 +471,7 @@ export default async function StockDetailPage({ params }: PageProps) {
                     </div>
                     <h3 className="text-base sm:text-lg font-bold mb-2 select-none">기업 소개 및 투자 가이드</h3>
                     <p className="text-gray-800 text-sm font-normal leading-relaxed whitespace-pre-line font-sans text-pretty break-keep">
-                      {isLoggedIn
+                      {canViewBasicContent
                         ? (stock.description || '이 종목에 대한 상세 리서치 요약 정보가 아직 등록되지 않았습니다.')
                         : '회원에게만 공개되는 기업 개요 정보입니다. 무료 회원가입 및 로그인을 통해 전체 기업 정보와 리서치 분석 자료를 확인해 보세요.'}
                     </p>
