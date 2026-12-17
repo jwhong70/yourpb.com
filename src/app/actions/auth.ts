@@ -32,11 +32,20 @@ export async function signUp(params: SignUpParams) {
     return { error: '이름, 이메일, 비밀번호를 모두 입력해 주세요.' };
   }
 
+  const { headers } = await import('next/headers');
+  const headersList = await headers();
+  const host = headersList.get('host') || '';
+  const forwardedProto = headersList.get('x-forwarded-proto');
+  const isLocal = host.includes('localhost') || host.includes('127.0.0.1');
+  const protocol = isLocal ? 'http' : (forwardedProto || 'https');
+  const origin = process.env.NEXT_PUBLIC_SITE_URL || `${protocol}://${host}`;
+
   const { data, error } = await supabase.auth.signUp({
     email,
     password,
     options: {
       data: { name },
+      emailRedirectTo: `${origin}/auth/callback`,
     },
   });
 
