@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { createServerClient } from '@supabase/ssr';
 import { cookies } from 'next/headers';
+import { sendWelcomeEmail } from '@/lib/welcome-email';
 
 export async function GET(request: Request) {
   const { searchParams, origin } = new URL(request.url);
@@ -52,9 +53,33 @@ export async function GET(request: Request) {
     );
 
     // 3. 인증 코드를 세션으로 교환 (성공 시 setAll을 통해 response에 쿠키가 세팅됨)
-    const { error } = await supabase.auth.exchangeCodeForSession(code);
-    
+    const { data, error } = await supabase.auth.exchangeCodeForSession(code);
+
     if (!error) {
+      // 신규 가입자(이메일 인증 완료 또는 최초 소셜 가입)에게 Welcome Letter 1회 자동 발송
+      const user = data?.user;
+      if (user?.email && user.user_metadata?.welcome_email_sent !== true) {
+        const createdAtMs = user.created_at ? new Date(user.created_at).getTime() : 0;
+        const isNewSignup = createdAtMs > 0 && Date.now() - createdAtMs < 30 * 60 * 1000;
+
+        if (isNewSignup) {
+          try {
+            const memberName =
+              user.user_metadata?.name ||
+              user.user_metadata?.full_name ||
+              user.user_metadata?.nickname ||
+              user.user_metadata?.user_name ||
+              '회원';
+            const sent = await sendWelcomeEmail({ to: user.email, name: memberName });
+            if (sent) {
+              await supabase.auth.updateUser({ data: { welcome_email_sent: true } });
+            }
+          } catch (mailError) {
+            console.warn('[Auth Callback] Welcome 이메일 발송 오류:', mailError);
+          }
+        }
+      }
+
       return response;
     }
   }

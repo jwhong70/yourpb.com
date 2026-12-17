@@ -4,6 +4,7 @@ import { createClient } from '@/lib/supabase-server';
 import { redirect } from 'next/navigation';
 import { cookies } from 'next/headers';
 import { cache } from 'react';
+import { sendWelcomeEmail } from '@/lib/welcome-email';
 
 export interface SignUpParams {
   name: string;
@@ -31,7 +32,7 @@ export async function signUp(params: SignUpParams) {
     return { error: '이름, 이메일, 비밀번호를 모두 입력해 주세요.' };
   }
 
-  const { error } = await supabase.auth.signUp({
+  const { data, error } = await supabase.auth.signUp({
     email,
     password,
     options: {
@@ -41,6 +42,18 @@ export async function signUp(params: SignUpParams) {
 
   if (error) {
     return { error: error.message };
+  }
+
+  // 이메일 인증 없이 즉시 세션이 발급된 경우 바로 Welcome Letter 발송
+  if (data.session && data.user?.email && data.user.user_metadata?.welcome_email_sent !== true) {
+    try {
+      const sent = await sendWelcomeEmail({ to: data.user.email, name });
+      if (sent) {
+        await supabase.auth.updateUser({ data: { welcome_email_sent: true } });
+      }
+    } catch (mailError) {
+      console.warn('[SignUp] Welcome 이메일 발송 오류:', mailError);
+    }
   }
 
   return {
