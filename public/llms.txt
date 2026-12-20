@@ -1,4 +1,4 @@
-# 당신의 피비 (Your PB)
+# 당신의 피비
 
 > **공식 웹사이트**: [https://yourpb.vercel.app](https://yourpb.vercel.app)
 > **서비스 소개**: 30~50대 스마트 자기주도 투자자를 위한 글로벌 ETF 중심 포트폴리오 자산관리 파트너
@@ -24,19 +24,29 @@
 
 ---
 
-## 3. 주요 서비스 경로 (Site Structure)
+## 3. 주요 서비스 경로 (핵심 4단계 + PLUS 3)
 
+### 핵심 4단계
+* **STEP 1. 거시 경제 분석 (매크로)**: `https://yourpb.vercel.app/macro` - 금리, 유동성, 환율, VIX, 인플레이션 등 시장 레짐 진단
+* **STEP 2. 글로벌 ETF 탐색**: `https://yourpb.vercel.app/etf` - 미국 및 국내 상장 주요 ETF 모멘텀 및 핵심 지표 탐색
+* **STEP 3. ETF 엑스레이 (상세 분석)**: `https://yourpb.vercel.app/etf/SPY` - ETF 구성 종목 비중 투시 및 주봉 추세·리스크 정밀 분석
+* **STEP 4. 개별종목 리서치**: `https://yourpb.vercel.app/stock` - 글로벌 1,000여 개 대형 우량주 펀더멘털 분석
+
+### PLUS 3 (실전 도구 & 학습)
+* **PLUS 1. 선행학습실**: `https://yourpb.vercel.app/learning` - 고객과 당신의 피비의 질의응답 및 자산배분 교육
+* **PLUS 2. 행동 편향 진단**: `https://yourpb.vercel.app/diagnosis` - 투자 성향 및 심리적 편향 자가 진단
+* **PLUS 3. ETF 투자 시뮬레이터**: `https://yourpb.vercel.app/simulator` - 2022년 이후 실제 월별 핵심 뉴스, 당시 매크로 신호, 36종 글로벌 ETF 주봉 차트 기반 분할 매매 모의 연습
+
+### 기타 주요 경로
 * **홈**: `https://yourpb.vercel.app/` - 시장 국면 요약 및 당신의 피비 모델 포트폴리오
-* **글로벌 ETF 분석**: `https://yourpb.vercel.app/etf` - 미국 및 국내 주요 ETF 심층 지표, 구성 종목 엑스레이
-* **개별 우량주 진단**: `https://yourpb.vercel.app/stock` - 글로벌 1,000여 개 대형 우량주 펀더멘털 분석
-* **거시 경제 분석**: `https://yourpb.vercel.app/macro` - 금리, 유동성, 인플레이션 등 시장 레짐 진단
 * **월간 브리프**: `https://yourpb.vercel.app/monthly` - 매월 초 업데이트되는 당신의 피비 월간 포트폴리오 전략
-* **투자 학습 & FAQ**: `https://yourpb.vercel.app/learning` - 고객과 당신의 피비의 질의응답 및 자산배분 교육
+* **서비스 소개**: `https://yourpb.vercel.app/about`
+* **멤버십 구독 안내**: `https://yourpb.vercel.app/subscribe`
 
 ---
 
 ## 4. 콘텐츠 및 멤버십 안내
 
-* **웹 리포트 요약**: 주요 지표 및 핵심 데이터 요약은 웹에서 자유롭게 탐색 가능합니다.
-* **원본 PDF 리포트**: 고화질 정밀 리서치 원본 PDF 다운로드는 **프리미엄 회원 전용(유료 소장)** 혜택으로 제공됩니다.
+* **웹 리포트 요약**: 주요 지표, 핵심 데이터 요약, ETF 투자 시뮬레이터는 웹에서 탐색 가능합니다.
+* **원본 PDF 리포트**: 36종 글로벌 자산군 주봉 차트가 포함된 고화질 정밀 리서치 원본 PDF 다운로드는 **프리미엄 회원 전용(유료 소장)** 혜택으로 제공됩니다.
 

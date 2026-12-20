@@ -25,7 +25,7 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL("https://yourpb.vercel.app"),
   title: "당신의 피비 - ETF 포트폴리오 자산관리 파트너",
-  description: "각종 지표, ETF, 주식 분석을 한 곳에서 확인하세요",
+  description: "매크로 진단, 글로벌 ETF 엑스레이, 개별 우량주 리서치, ETF 투자 시뮬레이터를 한 곳에서 경험하세요",
   manifest: "/manifest.json?v=4",
   icons: {
     icon: "/favicon.ico",
@@ -42,7 +42,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "당신의 피비",
-    description: "각종 지표, ETF, 주식 분석을 한 곳에서 확인하세요",
+    description: "매크로 진단, 글로벌 ETF 엑스레이, 개별 우량주 리서치, ETF 투자 시뮬레이터를 한 곳에서 경험하세요",
     url: "https://yourpb.vercel.app",
     siteName: "당신의 피비",
     images: [
@@ -74,6 +74,7 @@ const jsonLd = {
       "@id": "https://yourpb.vercel.app/#website",
       "url": "https://yourpb.vercel.app",
       "name": "당신의 피비",
+      "description": "매크로 분석, 글로벌 ETF 엑스레이, 개별 우량주 리서치, 행동 편향 진단 및 ETF 투자 시뮬레이터를 제공하는 자산관리 플랫폼",
       "publisher": {
         "@id": "https://yourpb.vercel.app/#organization",
       },

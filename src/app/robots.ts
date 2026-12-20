@@ -35,6 +35,7 @@ export default function robots(): MetadataRoute.Robots {
           "/learning",
           "/about",
           "/diagnosis",
+          "/simulator",
         ],
         disallow: [
           "/api/",
