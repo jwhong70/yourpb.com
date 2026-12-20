@@ -173,10 +173,10 @@ export default function HomeQuickGuide() {
               {plusTools.map((tool) => (
                 <div
                   key={tool.label}
-                  className={`bg-white border border-black/10 border-l-4 hover:shadow-md transition-all duration-200 p-4 flex flex-col justify-between group shadow-xs ${
+                  className={`bg-white border border-black/10 hover:shadow-md transition-all duration-200 p-4 flex flex-col justify-between group shadow-xs ${
                     tool.isExternal
-                      ? 'border-l-[#833AB4] hover:border-[#833AB4]'
-                      : 'border-l-brand hover:border-brand'
+                      ? 'hover:border-[#833AB4]'
+                      : 'hover:border-brand'
                   }`}
                 >
                   <div>
