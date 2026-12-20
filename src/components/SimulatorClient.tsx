@@ -26,6 +26,9 @@ import {
   TrendingUp,
   TrendingDown,
   Newspaper,
+  ChevronDown,
+  ChevronUp,
+  X,
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { THEME_COLORS } from '@/config/theme';
@@ -118,6 +121,123 @@ function getTrendBadge(spreadPct: number | null): {
   };
 }
 
+type MacroKey = 'tnx' | 'spread' | 'vix' | 'dxy' | 'oil' | 'usdkrw';
+
+const MACRO_META: {
+  key: MacroKey;
+  shortLabel: string;
+  fullLabel: string;
+  unit: string;
+  desc: string;
+  warnCheck: (v: number) => boolean;
+  fmt: (v: number) => string;
+}[] = [
+  {
+    key: 'tnx',
+    shortLabel: '10Y금리',
+    fullLabel: '미국 10년물 국채금리',
+    unit: '%',
+    desc: '장기 할인율 지표. 4.5% 이상이면 성장주·주식 밸류에이션 부담이 커집니다.',
+    warnCheck: (v) => v >= 4.5,
+    fmt: (v) => `${v.toFixed(2)}%`,
+  },
+  {
+    key: 'spread',
+    shortLabel: '금리차',
+    fullLabel: '장단기 금리차 (10Y - 3M)',
+    unit: '%p',
+    desc: '0%p 미만(역전)이 장기화되면 경기 둔화·침체 경계 신호로 해석합니다.',
+    warnCheck: (v) => v < 0,
+    fmt: (v) => `${v >= 0 ? '+' : ''}${v.toFixed(2)}`,
+  },
+  {
+    key: 'vix',
+    shortLabel: 'VIX',
+    fullLabel: '공포지수 (VIX)',
+    unit: '',
+    desc: '시장 변동성 공포 지표. 25 이상이면 급락 경계, 30 이상이면 공포 극단 구간입니다.',
+    warnCheck: (v) => v >= 25,
+    fmt: (v) => `${v.toFixed(1)}`,
+  },
+  {
+    key: 'dxy',
+    shortLabel: 'DXY',
+    fullLabel: '달러 인덱스 (DXY)',
+    unit: '',
+    desc: '106 이상 강달러 국면에서는 신흥국·원자재 자산이 상대적으로 약세를 보이기 쉽습니다.',
+    warnCheck: (v) => v >= 106,
+    fmt: (v) => `${v.toFixed(1)}`,
+  },
+  {
+    key: 'oil',
+    shortLabel: 'WTI',
+    fullLabel: 'WTI 국제유가',
+    unit: '$',
+    desc: '$90 이상 고유가는 인플레이션 재자극 및 연준 긴축 우려로 이어질 수 있습니다.',
+    warnCheck: (v) => v >= 90,
+    fmt: (v) => `$${v.toFixed(0)}`,
+  },
+  {
+    key: 'usdkrw',
+    shortLabel: '원/달러',
+    fullLabel: '원/달러 환율',
+    unit: '원',
+    desc: '1,380원 이상 고환율은 외국인 수급 이탈 및 한국 증시(EWY) 부담 요인입니다.',
+    warnCheck: (v) => v >= 1380,
+    fmt: (v) => `${Math.round(v).toLocaleString()}`,
+  },
+];
+
+function MacroMiniChartSvg({ values, unit }: { values: { date: string; value: number }[]; unit: string }) {
+  if (values.length < 2) {
+    return (
+      <div className="h-36 flex items-center justify-center text-xs text-gray-500">
+        추세 데이터를 모으는 중입니다...
+      </div>
+    );
+  }
+  const w = 320;
+  const h = 136;
+  const padX = 10;
+  const padY = 14;
+  const nums = values.map((v) => v.value);
+  const minV = Math.min(...nums);
+  const maxV = Math.max(...nums);
+  const range = maxV - minV || 1;
+  const pts = values.map((v, i) => {
+    const x = padX + (i / (values.length - 1)) * (w - padX * 2);
+    const y = padY + (1 - (v.value - minV) / range) * (h - padY * 2);
+    return { x, y };
+  });
+  const lineD = pts.map((p, i) => `${i === 0 ? 'M' : 'L'}${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+  const areaD = `${lineD} L${pts[pts.length - 1].x.toFixed(1)},${h - padY} L${pts[0].x.toFixed(1)},${h - padY} Z`;
+  const last = pts[pts.length - 1];
+  const lastVal = nums[nums.length - 1];
+
+  return (
+    <div className="space-y-1.5">
+      <svg viewBox={`0 0 ${w} ${h}`} className="w-full h-36 overflow-visible">
+        <defs>
+          <linearGradient id="macroGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#EA580C" stopOpacity="0.28" />
+            <stop offset="100%" stopColor="#EA580C" stopOpacity="0.02" />
+          </linearGradient>
+        </defs>
+        <line x1={padX} y1={padY} x2={w - padX} y2={padY} stroke="rgba(0,0,0,0.08)" strokeDasharray="3 3" />
+        <line x1={padX} y1={h - padY} x2={w - padX} y2={h - padY} stroke="rgba(0,0,0,0.08)" strokeDasharray="3 3" />
+        <path d={areaD} fill="url(#macroGrad)" />
+        <path d={lineD} fill="none" stroke="#EA580C" strokeWidth="2.2" strokeLinejoin="round" strokeLinecap="round" />
+        <circle cx={last.x} cy={last.y} r="4" fill="#EA580C" stroke="#FFFFFF" strokeWidth="1.5" />
+      </svg>
+      <div className="flex items-center justify-between text-[11px] text-gray-600 tabular-nums px-1">
+        <span>최저 {minV.toFixed(minV >= 100 ? 0 : 2)}{unit}</span>
+        <span className="font-black text-brand-dark">현재 {lastVal.toFixed(lastVal >= 100 ? 0 : 2)}{unit}</span>
+        <span>최고 {maxV.toFixed(maxV >= 100 ? 0 : 2)}{unit}</span>
+      </div>
+    </div>
+  );
+}
+
 export default function SimulatorClient() {
   const [selectedCat, setSelectedCat] = useState<string>('market');
   const [selectedTicker, setSelectedTicker] = useState<string>('SPY');
@@ -149,6 +269,8 @@ export default function SimulatorClient() {
     (MacroNewsEvent & { barDate: string })[]
   >([]);
   const [showAllNews, setShowAllNews] = useState<boolean>(false);
+  const [showGuide, setShowGuide] = useState<boolean>(false);
+  const [activeMacroKey, setActiveMacroKey] = useState<MacroKey | null>(null);
   const seenEventDatesRef = useRef<Set<string>>(new Set());
 
   // 차트 refs
@@ -570,8 +692,46 @@ export default function SimulatorClient() {
   const isBuyDisabled = isLoading || !currentBar || cashKrw < 100 || isFinished;
   const isSellDisabled = isLoading || !currentBar || shares <= 0;
 
+  const activeMacroMeta = activeMacroKey
+    ? MACRO_META.find((m) => m.key === activeMacroKey) ?? null
+    : null;
+  const activeMacroSeries = useMemo(() => {
+    if (!activeMacroKey || bars.length === 0) return [];
+    const sliceStart = Math.max(0, currentIdx - 51);
+    return bars
+      .slice(sliceStart, currentIdx + 1)
+      .map((b) => ({ date: b.date, value: b.macro[activeMacroKey] }))
+      .filter((p): p is { date: string; value: number } => p.value !== null && Number.isFinite(p.value));
+  }, [activeMacroKey, bars, currentIdx]);
+
   return (
     <div className="mx-auto max-w-6xl w-full overflow-x-hidden px-3 sm:px-6 lg:px-8 pt-22 sm:pt-24 pb-28 space-y-3">
+      {/* 0. 시뮬레이터 사용법 (홈페이지와 동일한 1줄 접이식 아코디언) */}
+      <section className="ui-card overflow-hidden">
+        <button
+          type="button"
+          onClick={() => setShowGuide((v) => !v)}
+          className="w-full min-h-[44px] px-3.5 py-2.5 flex items-center justify-between gap-2 text-left bg-[#FAF9F5] hover:bg-brand-surface/50 transition-colors cursor-pointer"
+        >
+          <span className="text-xs sm:text-sm font-bold text-gray-900">
+            시뮬레이터 사용법 안내
+          </span>
+          <span className="inline-flex items-center gap-1 text-xs font-bold text-brand-dark whitespace-nowrap shrink-0">
+            <span>{showGuide ? '접기' : '펼쳐보기'}</span>
+            {showGuide ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
+          </span>
+        </button>
+        {showGuide && (
+          <div className="px-3.5 py-3 border-t border-black/10 bg-white space-y-1.5 text-xs text-gray-700 leading-relaxed break-keep">
+            <p><strong className="text-gray-900">종목 선택 (3단 콤보):</strong> 대분류(주식시장/섹터/테마/채권/대체) → 종목 → 시작 연도(2022년~)를 고른 뒤 하단 <strong>[시작]</strong>을 누르세요.</p>
+            <p><strong className="text-gray-900">블라인드 도전:</strong> 종목명과 날짜를 가린 채 <strong>매크로·뉴스·차트만으로</strong> 실전 판단력을 시험하는 랜덤 도전 모드입니다. 종료 시 정답 종목이 공개됩니다.</p>
+            <p><strong className="text-gray-900">매크로 미니차트:</strong> 10Y금리·VIX·환율 등 매크로 카드를 누르면 최근 52주 추세 <strong>글라스 미니차트</strong>가 열립니다.</p>
+            <p><strong className="text-gray-900">뉴스 자동정지:</strong> 체크해 두면 중요한 월별 핵심 뉴스가 나오는 주차에 <strong>자동으로 일시정지</strong>되어 내용을 읽고 판단할 수 있습니다.</p>
+            <p><strong className="text-gray-900">다음주 / 분할 매매:</strong> <strong>[다음주]</strong>는 차트를 정확히 한 주씩 넘기며, <strong>25% · 50% · 100%</strong> 주문 비중은 하단 매수·매도 버튼에 즉시 연동됩니다.</p>
+          </div>
+        )}
+      </section>
+
       {/* 페이지 헤더 (슬림) */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-black/10 pb-2.5 min-w-0">
         <div className="min-w-0">
@@ -582,155 +742,140 @@ export default function SimulatorClient() {
             36종 ETF · 매크로 · 월별 핵심 뉴스 · 5/20주 시그널 실전 훈련
           </p>
         </div>
-        <div className="grid grid-cols-2 sm:flex gap-2 w-full sm:w-auto shrink-0">
-          <button
-            type="button"
-            onClick={handleRandomBlind}
-            className="w-full sm:w-auto min-h-[40px] px-3 ui-btn-dark text-xs whitespace-nowrap"
-          >
-            블라인드 도전
-          </button>
-          <button
-            type="button"
-            onClick={() => setIsBlindMode((v) => !v)}
-            className="w-full sm:w-auto min-h-[40px] px-3 ui-btn-outline text-xs whitespace-nowrap"
-          >
-            {isBlindMode ? <Eye className="h-3.5 w-3.5" /> : <EyeOff className="h-3.5 w-3.5" />}
-            <span>{isBlindMode ? '종목 공개' : '블라인드'}</span>
-          </button>
+        <div className="w-full sm:w-auto shrink-0 space-y-1">
+          <div className="grid grid-cols-2 sm:flex gap-2">
+            <button
+              type="button"
+              onClick={handleRandomBlind}
+              className="w-full sm:w-auto min-h-[40px] px-3 ui-btn-dark text-xs whitespace-nowrap"
+            >
+              블라인드 도전
+            </button>
+            <button
+              type="button"
+              onClick={() => setIsBlindMode((v) => !v)}
+              className="w-full sm:w-auto min-h-[40px] px-3 ui-btn-outline text-xs whitespace-nowrap"
+            >
+              {isBlindMode ? <Eye className="h-3.5 w-3.5" /> : <EyeOff className="h-3.5 w-3.5" />}
+              <span>{isBlindMode ? '종목 공개' : '이름 가리기'}</span>
+            </button>
+          </div>
+          <p className="text-[10px] text-gray-500 sm:text-right break-keep">
+            블라인드 도전: 종목명·날짜를 가린 랜덤 실전 연습
+          </p>
         </div>
       </div>
 
-      {/* 1. ETF 종목 & 시작 연도 선택기 (최상단) */}
-      <section className="ui-card p-3 space-y-2 min-w-0 overflow-hidden">
-        <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2 min-w-0">
-          <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5 max-w-full">
-            {SIMULATOR_CATEGORIES.map((cat) => (
-              <button
-                key={cat.key}
-                type="button"
-                onClick={() => setSelectedCat(cat.key)}
-                className={`min-h-[34px] px-2.5 py-1 text-xs font-bold border whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
-                  selectedCat === cat.key
-                    ? 'bg-dark-surface text-white border-dark-surface'
-                    : 'bg-white text-gray-700 border-black/15 hover:border-brand'
-                }`}
-              >
-                {cat.label} ({cat.items.length})
-              </button>
-            ))}
-          </div>
-          <div className="flex items-center gap-1 overflow-x-auto max-w-full">
-            <span className="text-[11px] font-bold text-gray-500 whitespace-nowrap shrink-0 mr-1">
-              시작:
-            </span>
-            {availableStartYears.map((yr) => (
-              <button
-                key={yr}
-                type="button"
-                onClick={() => setStartYear(yr)}
-                className={`min-h-[32px] px-2 py-1 text-xs font-bold border tabular-nums whitespace-nowrap shrink-0 cursor-pointer ${
-                  startYear === yr
-                    ? 'bg-brand text-white border-brand'
-                    : 'bg-white text-gray-700 border-black/15 hover:border-brand'
-                }`}
-              >
-                {yr}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        <div className="flex items-center gap-1.5 overflow-x-auto max-w-full pb-0.5">
-          {activeCategoryItems.map((item) => {
-            const isSel = selectedTicker === item.ticker;
-            return (
-              <button
-                key={item.ticker}
-                type="button"
-                onClick={() => {
+      {/* 1. 종목 선택 콤보박스 3개 1줄 (대분류 | 중분류 | 소분류, 스크롤바 0%) */}
+      <section className="ui-card p-2.5 sm:p-3 min-w-0">
+        <div className="grid grid-cols-3 gap-2">
+          <div className="min-w-0">
+            <label htmlFor="sim-cat" className="block text-[10px] font-bold text-gray-500 mb-1">
+              대분류 (자산군)
+            </label>
+            <select
+              id="sim-cat"
+              value={selectedCat}
+              onChange={(e) => {
+                const nextCat = e.target.value;
+                setSelectedCat(nextCat);
+                const firstItem = SIMULATOR_CATEGORIES.find((c) => c.key === nextCat)?.items[0];
+                if (firstItem) {
                   setIsBlindMode(false);
-                  setSelectedTicker(item.ticker);
-                }}
-                className={`min-h-[34px] px-2.5 py-1 text-xs font-bold border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                  isSel
-                    ? 'bg-brand-surface border-brand text-brand-dark'
-                    : 'bg-white border-black/10 text-gray-700 hover:border-brand/50'
-                }`}
-              >
-                {item.ticker}{' '}
-                <span className="font-medium text-[11px] opacity-80">
-                  {item.name.split('(')[0].trim()}
-                </span>
-              </button>
-            );
-          })}
+                  setSelectedTicker(firstItem.ticker);
+                }
+              }}
+              className="w-full min-h-[40px] px-2 border border-black/15 bg-white text-xs font-bold text-gray-900 focus:border-brand focus:outline-none truncate"
+            >
+              {SIMULATOR_CATEGORIES.map((cat) => (
+                <option key={cat.key} value={cat.key}>
+                  {cat.label} ({cat.items.length})
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div className="min-w-0">
+            <label htmlFor="sim-ticker" className="block text-[10px] font-bold text-gray-500 mb-1">
+              중분류 (ETF)
+            </label>
+            <select
+              id="sim-ticker"
+              value={selectedTicker}
+              onChange={(e) => {
+                setIsBlindMode(false);
+                setSelectedTicker(e.target.value);
+              }}
+              className="w-full min-h-[40px] px-2 border border-black/15 bg-white text-xs font-bold text-gray-900 focus:border-brand focus:outline-none truncate"
+            >
+              {activeCategoryItems.map((item) => (
+                <option key={item.ticker} value={item.ticker}>
+                  {hideIdentity && item.ticker === selectedTicker
+                    ? '블라인드 종목'
+                    : `${item.ticker} · ${item.name.split('(')[0].trim()}`}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div className="min-w-0">
+            <label htmlFor="sim-year" className="block text-[10px] font-bold text-gray-500 mb-1">
+              소분류 (시작)
+            </label>
+            <select
+              id="sim-year"
+              value={startYear}
+              onChange={(e) => setStartYear(Number(e.target.value))}
+              className="w-full min-h-[40px] px-2 border border-black/15 bg-white text-xs font-bold text-gray-900 tabular-nums focus:border-brand focus:outline-none"
+            >
+              {availableStartYears.map((yr) => (
+                <option key={yr} value={yr}>
+                  {yr}년~
+                </option>
+              ))}
+            </select>
+          </div>
         </div>
       </section>
 
-      {/* 2. 당시 매크로 신호 (초슬림 3열×2줄 / 데스크톱 6열 1줄 스트립) */}
+      {/* 2. 당시 매크로 신호 (클릭 시 글라스 미니차트 표시) */}
       <section className="ui-card px-3 py-2 min-w-0">
         <div className="flex items-center justify-between gap-2 mb-1.5">
           <span className="text-[11px] font-bold text-gray-700">
-            당시 매크로 신호
+            당시 매크로 신호 <span className="font-normal text-gray-400">(터치 시 추세 차트)</span>
           </span>
           <span className="text-[11px] font-bold text-brand-dark bg-brand-surface border border-brand/30 px-2 py-0.5 rounded-full tabular-nums whitespace-nowrap">
             {hideIdentity ? `WEEK ${currentIdx - startIdx + 1}` : currentBar?.date || '-'}
           </span>
         </div>
         <div className="grid grid-cols-3 lg:grid-cols-6 gap-1.5 text-center">
-          {[
-            {
-              label: '10Y금리',
-              value: currentBar?.macro.tnx !== null && currentBar?.macro.tnx !== undefined ? `${currentBar.macro.tnx.toFixed(2)}%` : '-',
-              warn: (currentBar?.macro.tnx ?? 0) >= 4.5,
-            },
-            {
-              label: '금리차',
-              value: currentBar?.macro.spread !== null && currentBar?.macro.spread !== undefined ? `${currentBar.macro.spread >= 0 ? '+' : ''}${currentBar.macro.spread.toFixed(2)}` : '-',
-              warn: (currentBar?.macro.spread ?? 0) < 0,
-            },
-            {
-              label: 'VIX',
-              value: currentBar?.macro.vix !== null && currentBar?.macro.vix !== undefined ? `${currentBar.macro.vix.toFixed(1)}` : '-',
-              warn: (currentBar?.macro.vix ?? 0) >= 25,
-            },
-            {
-              label: 'DXY',
-              value: currentBar?.macro.dxy !== null && currentBar?.macro.dxy !== undefined ? `${currentBar.macro.dxy.toFixed(1)}` : '-',
-              warn: (currentBar?.macro.dxy ?? 0) >= 106,
-            },
-            {
-              label: 'WTI',
-              value: currentBar?.macro.oil !== null && currentBar?.macro.oil !== undefined ? `$${currentBar.macro.oil.toFixed(0)}` : '-',
-              warn: (currentBar?.macro.oil ?? 0) >= 90,
-            },
-            {
-              label: '원/달러',
-              value: currentBar?.macro.usdkrw ? `${currentBar.macro.usdkrw.toLocaleString()}` : '-',
-              warn: (currentBar?.macro.usdkrw ?? 0) >= 1380,
-            },
-          ].map((m) => (
-            <div
-              key={m.label}
-              className={`px-1.5 py-1 border min-w-0 flex items-center justify-between gap-1 ${
-                m.warn
-                  ? 'bg-brand-surface border-brand/40'
-                  : 'bg-[#FAF9F5] border-black/10'
-              }`}
-            >
-              <span className="text-[10px] font-medium text-gray-500 whitespace-nowrap truncate">
-                {m.label}
-              </span>
-              <span
-                className={`text-[11px] font-black tabular-nums whitespace-nowrap ${
-                  m.warn ? 'text-brand-dark' : 'text-gray-900'
+          {MACRO_META.map((meta) => {
+            const rawVal = currentBar?.macro[meta.key] ?? null;
+            const isWarn = rawVal !== null && meta.warnCheck(rawVal);
+            return (
+              <button
+                key={meta.key}
+                type="button"
+                onClick={() => setActiveMacroKey(meta.key)}
+                className={`px-1.5 py-1.5 border min-w-0 flex items-center justify-between gap-1 cursor-pointer transition-colors ${
+                  isWarn
+                    ? 'bg-brand-surface border-brand/40 hover:border-brand'
+                    : 'bg-[#FAF9F5] border-black/10 hover:border-brand/60'
                 }`}
               >
-                {m.value}
-              </span>
-            </div>
-          ))}
+                <span className="text-[10px] font-medium text-gray-500 whitespace-nowrap truncate">
+                  {meta.shortLabel}
+                </span>
+                <span
+                  className={`text-[11px] font-black tabular-nums whitespace-nowrap ${
+                    isWarn ? 'text-brand-dark' : 'text-gray-900'
+                  }`}
+                >
+                  {rawVal !== null ? meta.fmt(rawVal) : '-'}
+                </span>
+              </button>
+            );
+          })}
         </div>
       </section>
 
@@ -883,14 +1028,17 @@ export default function SimulatorClient() {
                   {sp.label}
                 </button>
               ))}
-              <label className="inline-flex items-center gap-1 text-[11px] font-semibold text-gray-700 ml-1 cursor-pointer whitespace-nowrap">
+              <label
+                title="체크 시 월별 핵심 뉴스가 나오는 주에 자동으로 일시정지됩니다."
+                className="inline-flex items-center gap-1 text-[11px] font-semibold text-gray-700 ml-1 cursor-pointer whitespace-nowrap"
+              >
                 <input
                   type="checkbox"
                   checked={pauseOnNews}
                   onChange={(e) => setPauseOnNews(e.target.checked)}
                   className="accent-brand"
                 />
-                뉴스 자동정지
+                뉴스 시 자동정지
               </label>
               <button
                 type="button"
@@ -961,18 +1109,18 @@ export default function SimulatorClient() {
           </div>
         </div>
 
-        {/* 주문 비중 선택 */}
-        <div className="flex items-center justify-between gap-2">
-          <span className="text-xs font-bold text-gray-600 whitespace-nowrap">
-            주문 비중 (하단 버튼 연동)
+        {/* 주문 비중 선택 (모바일 1열 수직 스택으로 카드 이탈 원천 방지) */}
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5">
+          <span className="text-xs font-bold text-gray-600 break-keep">
+            주문 비중 (하단 매수·매도 버튼 연동)
           </span>
-          <div className="grid grid-cols-3 gap-1.5 w-44 sm:w-56 shrink-0">
+          <div className="grid grid-cols-3 gap-1.5 w-full sm:w-52">
             {ORDER_RATIOS.map((r) => (
               <button
                 key={r}
                 type="button"
                 onClick={() => setOrderRatio(r)}
-                className={`min-h-[34px] text-xs font-bold border transition-colors cursor-pointer whitespace-nowrap ${
+                className={`min-h-[38px] text-xs font-bold border transition-colors cursor-pointer whitespace-nowrap ${
                   orderRatio === r
                     ? 'bg-dark-surface text-white border-dark-surface'
                     : 'bg-white text-gray-700 border-black/15 hover:border-brand'
@@ -1113,7 +1261,7 @@ export default function SimulatorClient() {
             }`}
           >
             <StepForward className="h-4 w-4 shrink-0" />
-            <span>+1주</span>
+            <span>다음주</span>
           </button>
 
           <button
@@ -1145,6 +1293,50 @@ export default function SimulatorClient() {
           </button>
         </div>
       </div>
+
+      {/* 매크로 신호 글라스 미니차트 모달 */}
+      {activeMacroMeta && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4"
+          role="dialog"
+          aria-modal="true"
+          aria-label={activeMacroMeta.fullLabel}
+        >
+          <div
+            onClick={() => setActiveMacroKey(null)}
+            className="fixed inset-0 bg-black/25 backdrop-blur-xs"
+            aria-hidden="true"
+          />
+          <div className="relative w-full max-w-sm bg-white/70 backdrop-blur-xl backdrop-saturate-150 border border-white/80 ring-1 ring-inset ring-white/50 shadow-2xl p-4 space-y-3">
+            <div className="flex items-start justify-between gap-2">
+              <div>
+                <h3 className="text-sm sm:text-base font-bold text-gray-900">
+                  {activeMacroMeta.fullLabel}
+                </h3>
+                <p className="text-[11px] text-gray-600 mt-0.5 break-keep">
+                  최근 {activeMacroSeries.length}주 추세 (스포일러 없이 현재 시점까지만 표시)
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setActiveMacroKey(null)}
+                aria-label="미니차트 닫기"
+                className="min-h-[34px] min-w-[34px] inline-flex items-center justify-center bg-white/60 border border-white/80 text-gray-800 hover:border-brand cursor-pointer"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+
+            <div className="bg-white/65 border border-white/80 p-2.5">
+              <MacroMiniChartSvg values={activeMacroSeries} unit={activeMacroMeta.unit} />
+            </div>
+
+            <p className="text-xs text-gray-700 leading-relaxed break-keep">
+              {activeMacroMeta.desc}
+            </p>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
