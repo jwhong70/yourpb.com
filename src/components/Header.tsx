@@ -156,9 +156,9 @@ export default function Header({ initialUser }: HeaderProps) {
           />
 
           {/* 우측 슬라이드 패널 */}
-          <aside className="relative ml-auto h-full w-full max-w-[320px] bg-[#F9F8F6]/88 backdrop-blur-lg backdrop-saturate-150 border-l border-white/70 ring-1 ring-inset ring-black/5 shadow-2xl flex flex-col animate-drawer-in overflow-y-auto">
+          <aside className="relative ml-auto h-full w-full max-w-[320px] bg-[#F9F8F6]/68 backdrop-blur-xl backdrop-saturate-150 border-l border-white/75 ring-1 ring-inset ring-white/40 shadow-2xl flex flex-col animate-drawer-in overflow-y-auto">
             {/* 상단 패널 헤더 */}
-            <div className="flex items-center justify-between px-5 py-4 border-b border-black/10 bg-white/65">
+            <div className="flex items-center justify-between px-5 py-4 border-b border-black/10 bg-white/50">
               <Image
                 src="/logo-luxury-gold.png"
                 alt="당신의 피비"
@@ -182,7 +182,7 @@ export default function Header({ initialUser }: HeaderProps) {
                 <Link
                   href="/mypage"
                   onClick={() => setIsMobileMenuOpen(false)}
-                  className="flex items-center justify-between p-3.5 bg-white/75 border border-black/10 hover:border-[#EA580C] shadow-2xs transition-colors"
+                  className="flex items-center justify-between p-3.5 bg-white/82 border border-black/10 hover:border-[#EA580C] shadow-2xs transition-colors"
                 >
                   <div className="flex items-center gap-2.5 min-w-0">
                     <span className="text-base font-black text-gray-900 truncate">
@@ -236,14 +236,14 @@ export default function Header({ initialUser }: HeaderProps) {
                         onClick={() => setIsMobileMenuOpen(false)}
                         className={`p-3 border transition-all flex flex-col justify-between min-h-[68px] ${
                           isActive
-                            ? 'bg-[#FFF7ED]/85 border-[#EA580C] shadow-2xs'
-                            : 'bg-white/75 border-black/10 hover:border-[#EA580C]/50'
+                            ? 'bg-[#FFF7ED]/88 border-[#EA580C] shadow-2xs'
+                            : 'bg-white/82 border-black/10 hover:border-[#EA580C]/50'
                         }`}
                       >
                         <span className={`text-sm font-black tracking-tight ${isActive ? 'text-[#9A3412]' : 'text-gray-900'}`}>
                           {item.name}
                         </span>
-                        <span className="text-[11px] font-medium text-gray-500 mt-1 break-keep">
+                        <span className="text-[11px] font-medium text-gray-600 mt-1 break-keep">
                           {item.desc}
                         </span>
                       </Link>
@@ -257,7 +257,7 @@ export default function Header({ initialUser }: HeaderProps) {
                 <div className="text-[11px] font-bold text-gray-400 uppercase tracking-wider px-0.5">
                   Guide &amp; Insights
                 </div>
-                <div className="bg-white/75 border border-black/10">
+                <div className="bg-white/82 border border-black/10">
                   {[
                     { name: '선행학습실', href: '/learning' },
                     { name: '행동 편향 진단', href: '/diagnosis' },
@@ -288,7 +288,7 @@ export default function Header({ initialUser }: HeaderProps) {
             </div>
 
             {/* 하단 로그아웃 / 푸터 */}
-            <div className="p-4 border-t border-black/10 bg-white/55 space-y-2.5">
+            <div className="p-4 border-t border-black/10 bg-white/45 space-y-2.5">
               {user && (
                 <button
                   type="button"
