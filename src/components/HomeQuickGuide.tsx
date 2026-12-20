@@ -50,6 +50,7 @@ export default function HomeQuickGuide() {
       desc: '자산관리 기초부터 절세·리밸런싱까지 50일 코스로 차근차근 익히세요.',
       linkText: '선행학습 시작하기',
       href: '/learning',
+      isExternal: false,
     },
     {
       label: 'PLUS 2',
@@ -58,6 +59,7 @@ export default function HomeQuickGuide() {
       desc: '매수 전 내 투자 심리와 무의식 편향을 1분 진단으로 미리 점검하세요.',
       linkText: '1분 편향 진단하기',
       href: '/diagnosis',
+      isExternal: false,
     },
     {
       label: 'PLUS 3',
@@ -66,6 +68,16 @@ export default function HomeQuickGuide() {
       desc: '36종 ETF·실제 매크로·월별 핵심 뉴스·5/20주 시그널로 매매 타이밍을 훈련하세요.',
       linkText: '시뮬레이터 실행하기',
       href: '/simulator',
+      isExternal: false,
+    },
+    {
+      label: 'PLUS 4',
+      badge: '릴스 연재',
+      title: '인스타그램 릴스',
+      desc: '월~금·일 저녁 7시(토요일 휴식) 1주·5주 1등 ETF와 시황 팩트 브리핑을 만나보세요.',
+      linkText: '릴스 보러가기',
+      href: 'https://www.instagram.com/yourpb_hong/',
+      isExternal: true,
     },
   ];
 
@@ -84,11 +96,11 @@ export default function HomeQuickGuide() {
               이 사이트 대체 어떻게 쓰는 건가요?
             </h2>
             <span className="text-[11px] font-bold text-brand-dark bg-brand/15 px-2 py-0.5 border border-brand/30 whitespace-nowrap">
-              핵심 4단계 + PLUS 3
+              핵심 4단계 + PLUS 4
             </span>
           </div>
           <p className="text-xs text-gray-500 hidden sm:block truncate">
-            매크로 → ETF → 엑스레이 → 개별종목 4단계와 학습·심리·시뮬레이터 3종
+            매크로 → ETF → 엑스레이 → 개별종목 4단계와 학습·심리·시뮬레이터·릴스 4종
           </p>
         </div>
 
@@ -146,74 +158,78 @@ export default function HomeQuickGuide() {
             </div>
           </div>
 
-          {/* PLUS 3종 성장 도구 (모바일 1열 / 데스크톱 3열 대칭) */}
+          {/* PLUS 4종 성장 도구 & 채널 (모바일 1열 / 태블릿 2×2 / 데스크톱 4열 대칭) */}
           <div className="space-y-3">
             <div className="flex items-center gap-2">
               <span className="text-xs font-black text-white bg-dark-surface px-2 py-0.5 whitespace-nowrap">
-                PLUS 3
+                PLUS 4
               </span>
               <span className="text-xs sm:text-sm font-bold text-gray-900 break-keep">
-                자기주도 투자 역량 강화 도구 (이론 → 심리 → 연습)
+                자기주도 투자 역량 강화 도구 (이론 → 심리 → 연습 → 릴스)
               </span>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
               {plusTools.map((tool) => (
                 <div
                   key={tool.label}
-                  className="bg-white border border-black/10 border-l-4 border-l-brand hover:border-brand hover:shadow-md transition-all duration-200 p-4 flex flex-col justify-between group shadow-xs"
+                  className={`bg-white border border-black/10 border-l-4 hover:shadow-md transition-all duration-200 p-4 flex flex-col justify-between group shadow-xs ${
+                    tool.isExternal
+                      ? 'border-l-[#833AB4] hover:border-[#833AB4]'
+                      : 'border-l-brand hover:border-brand'
+                  }`}
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2 mb-2">
-                      <span className="text-[11px] font-black text-brand font-mono whitespace-nowrap">
+                      <span
+                        className={`text-[11px] font-black font-mono whitespace-nowrap ${
+                          tool.isExternal ? 'text-[#833AB4]' : 'text-brand'
+                        }`}
+                      >
                         {tool.label}
                       </span>
-                      <span className="text-[11px] font-bold text-brand-dark bg-brand-surface border border-brand/30 px-2 py-0.5 whitespace-nowrap">
+                      <span
+                        className={`text-[11px] font-bold px-2 py-0.5 whitespace-nowrap border ${
+                          tool.isExternal
+                            ? 'text-[#833AB4] bg-purple-50 border-purple-200'
+                            : 'text-brand-dark bg-brand-surface border-brand/30'
+                        }`}
+                      >
                         {tool.badge}
                       </span>
                     </div>
-                    <h3 className="text-sm sm:text-base font-bold text-gray-900 mb-1.5 group-hover:text-brand transition-colors break-keep">
+                    <h3
+                      className={`text-sm font-bold text-gray-900 mb-1.5 transition-colors break-keep ${
+                        tool.isExternal ? 'group-hover:text-[#833AB4]' : 'group-hover:text-brand'
+                      }`}
+                    >
                       {tool.title}
                     </h3>
                     <p className="text-xs text-gray-600 leading-relaxed mb-4 break-keep">
                       {tool.desc}
                     </p>
                   </div>
-                  <Link
-                    href={tool.href}
-                    className="inline-flex items-center justify-between w-full pt-2.5 border-t border-black/10 text-xs font-bold text-gray-800 group-hover:text-brand transition-colors min-h-[36px]"
-                  >
-                    <span>{tool.linkText}</span>
-                    <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1 shrink-0" />
-                  </Link>
+                  {tool.isExternal ? (
+                    <a
+                      href={tool.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center justify-between w-full pt-2.5 border-t border-black/10 text-xs font-bold text-gray-800 group-hover:text-[#833AB4] transition-colors min-h-[36px]"
+                    >
+                      <span>{tool.linkText}</span>
+                      <ExternalLink className="w-3.5 h-3.5 text-[#833AB4] shrink-0" />
+                    </a>
+                  ) : (
+                    <Link
+                      href={tool.href}
+                      className="inline-flex items-center justify-between w-full pt-2.5 border-t border-black/10 text-xs font-bold text-gray-800 group-hover:text-brand transition-colors min-h-[36px]"
+                    >
+                      <span>{tool.linkText}</span>
+                      <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1 shrink-0" />
+                    </Link>
+                  )}
                 </div>
               ))}
-            </div>
-          </div>
-
-          {/* 하단 인스타그램 옴니채널 연계 배너 */}
-          <div className="flex flex-col gap-3 bg-white p-4 sm:p-5 border border-black/10 border-l-4 border-l-[#833AB4] shadow-xs">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="text-[11px] font-bold text-[#833AB4] bg-purple-50 px-2.5 py-0.5 border border-purple-200 whitespace-nowrap">
-                인스타그램 월~금·일 저녁 7시 연재
-              </span>
-              <strong className="text-sm sm:text-base font-bold text-gray-900 break-keep">
-                글과 데이터 표가 다소 낯설거나 어려우신가요?
-              </strong>
-            </div>
-            <p className="text-xs sm:text-sm text-gray-700 leading-relaxed break-keep">
-              웹 리포트와 함께 인스타그램 <span className="text-gray-950 font-bold">퇴근길 60초 릴스 처방전</span>(토요일 휴식)을 함께 보시면 투자 흐름을 훨씬 쉽고 깊이 있게 파악하실 수 있습니다.
-            </p>
-            <div className="pt-1">
-              <a
-                href="https://www.instagram.com/yourpb_hong/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-dark-surface hover:bg-dark-surface-hover text-white border border-black/20 font-bold text-xs sm:text-sm transition-all shadow-xs whitespace-nowrap cursor-pointer"
-              >
-                <span>인스타그램 60초 릴스 보러가기</span>
-                <ExternalLink className="w-3.5 h-3.5 text-brand" />
-              </a>
             </div>
           </div>
         </div>

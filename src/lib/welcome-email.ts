@@ -211,12 +211,12 @@ export function buildWelcomeEmailHtml(memberName?: string | null): string {
                 </tr>
               </table>
 
-              <!-- 4. 플러스 활용 가이드 (PLUS 1~3) -->
+              <!-- 4. 플러스 활용 가이드 (PLUS 1~4) -->
               <h2 style="font-size: 16px; font-weight: 800; color: #1F1F1F; margin: 0 0 14px 0; padding-bottom: 8px; border-bottom: 2px solid #1F1F1F;">
-                자기주도 투자 역량을 키우는 PLUS 도구 3가지
+                자기주도 투자 역량을 키우는 PLUS 도구 4가지
               </h2>
 
-              <!-- PLUS 1: 선행학습 & 60초 릴스 -->
+              <!-- PLUS 1: 선행학습실 -->
               <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color: #FFFFFF; border: 1px solid #E5E7EB; margin-bottom: 14px;">
                 <tr>
                   <td style="padding: 18px 16px;">
@@ -225,27 +225,14 @@ export function buildWelcomeEmailHtml(memberName?: string | null): string {
                       <span style="display: inline-block; background-color: #FFF7ED; color: #9A3412; border: 1px solid #FDBA74; font-size: 11px; font-weight: 700; padding: 2px 8px;">이론 학습 · 50강</span>
                     </div>
                     <h3 style="font-size: 15px; font-weight: 800; color: #1F1F1F; margin: 0 0 8px 0; line-height: 1.4;">
-                      선행학습실 50강 &amp; 저녁 7시 60초 릴스로 가볍게 시작하세요
+                      선행학습실 50강으로 가볍게 시작하세요
                     </h3>
                     <p style="font-size: 13.5px; color: #4B5563; line-height: 1.65; margin: 0 0 14px 0;">
-                      자산관리 기초부터 절세·리밸런싱까지 50일 코스로 부담 없이 익히시고, 퇴근길 인스타그램 60초 릴스(월~금·일, 토요일 휴식)도 함께 보세요.
+                      자산관리 기초부터 절세·리밸런싱까지 50일 코스로 부담 없이 익히실 수 있습니다.
                     </p>
-                    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
-                      <tr>
-                        <td style="padding-bottom: 8px;">
-                          <a href="https://yourpb.vercel.app/learning" target="_blank" class="mobile-btn" style="display: inline-block; background-color: #1F1F1F; color: #FFFFFF; font-size: 12.5px; font-weight: 700; text-decoration: none; padding: 10px 16px;">
-                            PLUS 1 · 선행학습실 바로가기 →
-                          </a>
-                        </td>
-                      </tr>
-                      <tr>
-                        <td>
-                          <a href="https://www.instagram.com/yourpb_hong/" target="_blank" class="mobile-btn" style="display: inline-block; background-color: #FFFFFF; color: #1F1F1F; border: 1.5px solid #1F1F1F; font-size: 12.5px; font-weight: 700; text-decoration: none; padding: 9px 16px;">
-                            인스타그램 60초 릴스 보기 →
-                          </a>
-                        </td>
-                      </tr>
-                    </table>
+                    <a href="https://yourpb.vercel.app/learning" target="_blank" class="mobile-btn" style="display: inline-block; background-color: #1F1F1F; color: #FFFFFF; font-size: 12.5px; font-weight: 700; text-decoration: none; padding: 10px 16px;">
+                      PLUS 1 · 선행학습실 바로가기 →
+                    </a>
                   </td>
                 </tr>
               </table>
@@ -272,7 +259,7 @@ export function buildWelcomeEmailHtml(memberName?: string | null): string {
               </table>
 
               <!-- PLUS 3: ETF 투자 시뮬레이터 -->
-              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color: #FFFFFF; border: 1px solid #E5E7EB; border-left: 4px solid #EA580C; margin-bottom: 10px;">
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color: #FFFFFF; border: 1px solid #E5E7EB; border-left: 4px solid #EA580C; margin-bottom: 14px;">
                 <tr>
                   <td style="padding: 18px 16px;">
                     <div style="margin-bottom: 8px;">
@@ -287,6 +274,27 @@ export function buildWelcomeEmailHtml(memberName?: string | null): string {
                     </p>
                     <a href="https://yourpb.vercel.app/simulator" target="_blank" class="mobile-btn" style="display: inline-block; background-color: #EA580C; color: #FFFFFF; font-size: 12.5px; font-weight: 700; text-decoration: none; padding: 10px 16px;">
                       PLUS 3 · ETF 투자 시뮬레이터 실행하기 →
+                    </a>
+                  </td>
+                </tr>
+              </table>
+
+              <!-- PLUS 4: 인스타그램 릴스 연재 -->
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color: #FFFFFF; border: 1px solid #E5E7EB; border-left: 4px solid #833AB4; margin-bottom: 10px;">
+                <tr>
+                  <td style="padding: 18px 16px;">
+                    <div style="margin-bottom: 8px;">
+                      <span style="display: inline-block; background-color: #833AB4; color: #FFFFFF; font-size: 11px; font-weight: 800; padding: 3px 8px; margin-right: 6px;">PLUS 4</span>
+                      <span style="display: inline-block; background-color: #FAF5FF; color: #833AB4; border: 1px solid #E9D5FF; font-size: 11px; font-weight: 700; padding: 2px 8px;">릴스 연재 · 월~금·일 저녁 7시</span>
+                    </div>
+                    <h3 style="font-size: 15px; font-weight: 800; color: #1F1F1F; margin: 0 0 8px 0; line-height: 1.4;">
+                      인스타그램 릴스로 1주·5주 1등 ETF와 시황 브리핑을 받아보세요
+                    </h3>
+                    <p style="font-size: 13.5px; color: #4B5563; line-height: 1.65; margin: 0 0 14px 0;">
+                      퇴근길 저녁 7시(토요일 휴식), 1주·5주 최우수 ETF 팩트 브리핑과 듀오 엑스레이, 주간 거실 피비룸 릴스를 연재합니다.
+                    </p>
+                    <a href="https://www.instagram.com/yourpb_hong/" target="_blank" class="mobile-btn" style="display: inline-block; background-color: #833AB4; color: #FFFFFF; font-size: 12.5px; font-weight: 700; text-decoration: none; padding: 10px 16px;">
+                      PLUS 4 · 인스타그램 릴스 보러가기 →
                     </a>
                   </td>
                 </tr>
