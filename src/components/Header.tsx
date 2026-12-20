@@ -281,9 +281,9 @@ export default function Header({ initialUser }: HeaderProps) {
                 </div>
                 <div className="bg-white/55 backdrop-blur-md border border-white/75">
                   {[
-                    { name: 'ETF 투자 시뮬레이터', href: '/simulator' },
                     { name: '선행학습실', href: '/learning' },
                     { name: '행동 편향 진단', href: '/diagnosis' },
+                    { name: 'ETF 투자 시뮬레이터', href: '/simulator' },
                     { name: '당신의 피비는?', href: '/about' },
                   ].map((item, idx) => {
                     const isActive = pathname === item.href;
