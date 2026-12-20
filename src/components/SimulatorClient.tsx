@@ -746,22 +746,27 @@ export default function SimulatorClient() {
           <div className="grid grid-cols-2 sm:flex gap-2">
             <button
               type="button"
-              onClick={handleRandomBlind}
-              className="w-full sm:w-auto min-h-[40px] px-3 ui-btn-dark text-xs whitespace-nowrap"
+              onClick={() => setIsBlindMode(false)}
+              className={`w-full sm:w-auto min-h-[40px] px-3 text-xs font-bold border inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap ${
+                !isBlindMode
+                  ? 'bg-brand-surface border-brand text-brand-dark'
+                  : 'bg-white border-black/15 text-gray-700 hover:border-brand'
+              }`}
             >
-              블라인드 도전
+              <Eye className="h-3.5 w-3.5" />
+              <span>종목 공개</span>
             </button>
             <button
               type="button"
-              onClick={() => setIsBlindMode((v) => !v)}
-              className="w-full sm:w-auto min-h-[40px] px-3 ui-btn-outline text-xs whitespace-nowrap"
+              onClick={handleRandomBlind}
+              className="w-full sm:w-auto min-h-[40px] px-3 ui-btn-dark text-xs whitespace-nowrap"
             >
-              {isBlindMode ? <Eye className="h-3.5 w-3.5" /> : <EyeOff className="h-3.5 w-3.5" />}
-              <span>{isBlindMode ? '종목 공개' : '이름 가리기'}</span>
+              <EyeOff className="h-3.5 w-3.5" />
+              <span>블라인드 도전</span>
             </button>
           </div>
           <p className="text-[10px] text-gray-500 sm:text-right break-keep">
-            블라인드 도전: 종목명·날짜를 가린 랜덤 실전 연습
+            기본: 종목 공개 · 블라인드 도전: 종목명·날짜를 가린 랜덤 연습
           </p>
         </div>
       </div>
@@ -842,7 +847,7 @@ export default function SimulatorClient() {
       <section className="ui-card px-3 py-2 min-w-0">
         <div className="flex items-center justify-between gap-2 mb-1.5">
           <span className="text-[11px] font-bold text-gray-700">
-            당시 매크로 신호 <span className="font-normal text-gray-400">(터치 시 추세 차트)</span>
+            당시 매크로 신호 <span className="font-normal text-gray-400">(터치: 추세 차트 · 주황: 경계 구간)</span>
           </span>
           <span className="text-[11px] font-bold text-brand-dark bg-brand-surface border border-brand/30 px-2 py-0.5 rounded-full tabular-nums whitespace-nowrap">
             {hideIdentity ? `WEEK ${currentIdx - startIdx + 1}` : currentBar?.date || '-'}
@@ -1247,7 +1252,7 @@ export default function SimulatorClient() {
             }`}
           >
             {isPlaying ? <Pause className="h-4 w-4 shrink-0" /> : <Play className="h-4 w-4 shrink-0" />}
-            <span>{isPlaying ? '정지' : isFinished ? '종료' : '시작'}</span>
+            <span>{isFinished ? '종료' : isPlaying ? '정지' : currentIdx > startIdx ? '계속' : '시작'}</span>
           </button>
 
           <button
