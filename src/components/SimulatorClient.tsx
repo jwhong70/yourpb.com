@@ -163,10 +163,10 @@ export default function SimulatorClient() {
       new Set(
         bars
           .map((b) => Number(b.date.slice(0, 4)))
-          .filter((y) => Number.isFinite(y) && y >= 2000)
+          .filter((y) => Number.isFinite(y) && y >= 2022)
       )
     ).sort((a, b) => a - b);
-    return years.length > 0 ? years : [2021, 2022, 2023, 2024, 2025, 2026];
+    return years.length > 0 ? years : [2022, 2023, 2024, 2025, 2026];
   }, [bars]);
 
   // 데이터 로드
