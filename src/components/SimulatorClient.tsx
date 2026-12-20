@@ -371,6 +371,8 @@ export default function SimulatorClient() {
         horzLines: { color: '#E5E7EB' },
       },
       crosshair: { mode: CrosshairMode.Normal },
+      handleScroll: false,
+      handleScale: false,
       rightPriceScale: { borderColor: '#E5E7EB' },
       timeScale: {
         borderColor: '#E5E7EB',
@@ -466,7 +468,7 @@ export default function SimulatorClient() {
     }));
     markersPluginRef.current?.setMarkers(markers);
 
-    chartRef.current?.timeScale().scrollToRealTime();
+    chartRef.current?.timeScale().fitContent();
   }, [bars, currentIdx, trades, isLoading]);
 
   // 1주 진행 로직 + 뉴스 자동 감지
@@ -849,11 +851,16 @@ export default function SimulatorClient() {
 
       {/* 2. 당시 매크로 신호 (클릭 시 글라스 미니차트 표시) */}
       <section className="ui-card px-3 py-2 min-w-0">
-        <div className="flex items-center justify-between gap-2 mb-1.5">
-          <span className="text-[11px] font-bold text-gray-700">
-            당시 매크로 신호 <span className="font-normal text-gray-400">(터치: 추세 차트 · 주황: 경계 구간)</span>
-          </span>
-          <span className="text-[11px] font-bold text-brand-dark bg-brand-surface border border-brand/30 px-2 py-0.5 rounded-full tabular-nums whitespace-nowrap">
+        <div className="flex items-start justify-between gap-2 mb-1.5">
+          <div className="min-w-0">
+            <span className="block text-[11px] font-bold text-gray-700 leading-tight">
+              당시 매크로 신호
+            </span>
+            <span className="block text-[10px] font-normal text-gray-400 leading-tight mt-0.5 break-keep">
+              (터치: 추세 차트 · 주황: 경계 구간)
+            </span>
+          </div>
+          <span className="text-[11px] font-bold text-brand-dark bg-brand-surface border border-brand/30 px-2 py-0.5 rounded-full tabular-nums whitespace-nowrap shrink-0">
             {hideIdentity ? `WEEK ${currentIdx - startIdx + 1}` : currentBar?.date || '-'}
           </span>
         </div>
@@ -1028,10 +1035,10 @@ export default function SimulatorClient() {
                   key={sp.ms}
                   type="button"
                   onClick={() => setSpeedMs(sp.ms)}
-                  className={`min-h-[28px] px-2 py-0.5 text-[11px] font-bold border whitespace-nowrap cursor-pointer ${
+                  className={`min-h-[28px] px-2 py-0.5 text-[11px] font-bold border whitespace-nowrap cursor-pointer transition-colors ${
                     speedMs === sp.ms
-                      ? 'bg-dark-surface text-white border-dark-surface'
-                      : 'bg-white text-gray-700 border-black/15 hover:border-brand'
+                      ? 'bg-brand-surface border-brand text-brand-dark'
+                      : 'bg-[#FAF9F5] border-black/10 text-gray-700 hover:border-brand/60'
                   }`}
                 >
                   {sp.label}
@@ -1131,8 +1138,8 @@ export default function SimulatorClient() {
                 onClick={() => setOrderRatio(r)}
                 className={`min-h-[38px] text-xs font-bold border transition-colors cursor-pointer whitespace-nowrap ${
                   orderRatio === r
-                    ? 'bg-dark-surface text-white border-dark-surface'
-                    : 'bg-white text-gray-700 border-black/15 hover:border-brand'
+                    ? 'bg-brand-surface border-brand text-brand-dark'
+                    : 'bg-[#FAF9F5] border-black/10 text-gray-700 hover:border-brand/60'
                 }`}
               >
                 {r}%
