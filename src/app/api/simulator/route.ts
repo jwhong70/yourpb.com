@@ -22,11 +22,33 @@ interface MacroSnapshot {
   usdkrw: number | null;   // 원/달러 환율
 }
 
+const LEVERAGE_KEYWORDS = [
+  '레버리지',
+  '인버스',
+  'LEVERAGED',
+  'INVERSE',
+  '2X',
+  '3X',
+  'BEAR',
+  'BULL 2X',
+  'BULL 3X',
+  'ULTRASHORT',
+  'ULTRA SHORT',
+  'ULTRA PRO',
+  'ULTRA QQQ',
+  'ULTRA S&P',
+  'SHORT ',
+];
+
+function isLeveragedOrInverse(row: { leverage?: string | null; name?: string | null }): boolean {
+  const lev = String(row.leverage ?? '').trim().toUpperCase();
+  if (!['', 'NONE', 'NULL', '1', '1X', '1.0'].includes(lev)) return true;
+  const nameU = String(row.name ?? '').toUpperCase();
+  return LEVERAGE_KEYWORDS.some((kw) => nameU.includes(kw));
+}
+
 export async function GET(req: NextRequest) {
   const ticker = (req.nextUrl.searchParams.get('ticker') || 'SPY').trim().toUpperCase();
-  if (!VALID_SIMULATOR_TICKERS.has(ticker)) {
-    return NextResponse.json({ error: '지원하지 않는 ETF 티커입니다.' }, { status: 400 });
-  }
 
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const supabaseKey =
@@ -41,6 +63,19 @@ export async function GET(req: NextRequest) {
   const supabase = createClient(supabaseUrl, supabaseKey, {
     auth: { persistSession: false },
   });
+
+  // 36종 대표 유니버스 밖 티커는 순수 1배수 ETF인지 DB 검증 후 허용
+  if (!VALID_SIMULATOR_TICKERS.has(ticker)) {
+    const { data: meta } = await supabase
+      .from('etf_list')
+      .select('ticker, name, leverage')
+      .eq('ticker', ticker)
+      .maybeSingle();
+
+    if (!meta || isLeveragedOrInverse(meta)) {
+      return NextResponse.json({ error: '순수 1배수 정방향 ETF만 지원합니다.' }, { status: 400 });
+    }
+  }
 
   // 1) 대상 ETF 주봉 전체 조회
   const { data: priceData, error: priceErr } = await supabase
@@ -57,18 +92,44 @@ export async function GET(req: NextRequest) {
     );
   }
 
-  // 2) 핵심 매크로 지표 6종 병렬 조회 (index_prices)
+  // 2) 핵심 매크로 지표 6종 + 벤치마크 2종(ACWI, KODEX 200) 병렬 조회
   const macroTickers = ['^TNX', '^IRX', '^VIX', 'DX-Y.NYB', 'CL=F', 'KRW=X'];
-  const macroRes = await Promise.all(
-    macroTickers.map((mt) =>
-      supabase
-        .from('index_prices')
-        .select('date, close')
-        .eq('ticker', mt)
-        .order('date', { ascending: true })
-        .limit(600)
-    )
-  );
+  const [macroRes, acwiRes, kodexRes] = await Promise.all([
+    Promise.all(
+      macroTickers.map((mt) =>
+        supabase
+          .from('index_prices')
+          .select('date, close')
+          .eq('ticker', mt)
+          .order('date', { ascending: true })
+          .limit(600)
+      )
+    ),
+    supabase
+      .from('etf_prices')
+      .select('date, close')
+      .eq('ticker', 'ACWI')
+      .order('date', { ascending: true })
+      .limit(600),
+    supabase
+      .from('etf_prices')
+      .select('date, close')
+      .eq('ticker', '069500.KS')
+      .order('date', { ascending: true })
+      .limit(600),
+  ]);
+
+  const toCloseMap = (rows: { date: string; close: number }[] | null) => {
+    const m: Record<string, number> = {};
+    for (const r of rows || []) {
+      if (r.date && typeof r.close === 'number' && Number.isFinite(r.close)) {
+        m[String(r.date)] = Number(r.close.toFixed(2));
+      }
+    }
+    return m;
+  };
+  const acwiMap = toCloseMap(acwiRes.data as { date: string; close: number }[] | null);
+  const kodexMap = toCloseMap(kodexRes.data as { date: string; close: number }[] | null);
 
   const macroMaps: Record<string, Map<string, number>> = {};
   macroTickers.forEach((mt, idx) => {
@@ -157,5 +218,12 @@ export async function GET(req: NextRequest) {
     };
   });
 
-  return NextResponse.json({ ticker, bars });
+  return NextResponse.json({
+    ticker,
+    bars,
+    benchmarks: {
+      acwi: acwiMap,
+      kodex200: kodexMap,
+    },
+  });
 }

@@ -21,8 +21,8 @@ import {
   Pause,
   RotateCcw,
   StepForward,
-  Eye,
-  EyeOff,
+  Layers,
+  Globe,
   TrendingUp,
   TrendingDown,
   Newspaper,
@@ -35,6 +35,7 @@ import { THEME_COLORS } from '@/config/theme';
 import {
   SIMULATOR_CATEGORIES,
   ALL_SIMULATOR_ETFS,
+  type SimulatorCategoryGroup,
 } from '@/data/simulator-universe';
 import {
   SIMULATOR_EVENTS,
@@ -238,11 +239,42 @@ function MacroMiniChartSvg({ values, unit }: { values: { date: string; value: nu
   );
 }
 
-export default function SimulatorClient() {
+interface BenchmarkMaps {
+  acwi: Record<string, number>;
+  kodex200: Record<string, number>;
+}
+
+function calcBenchmarkReturn(
+  map: Record<string, number>,
+  startDate: string | undefined,
+  endDate: string | undefined
+): number | null {
+  if (!startDate || !endDate) return null;
+  const dates = Object.keys(map).sort();
+  if (dates.length === 0) return null;
+  const findClose = (target: string): number | null => {
+    if (map[target] !== undefined) return map[target];
+    let best: string | null = null;
+    for (const d of dates) {
+      if (d <= target) best = d;
+      else break;
+    }
+    return best !== null ? map[best] : null;
+  };
+  const s = findClose(startDate);
+  const e = findClose(endDate);
+  if (s === null || e === null || s <= 0) return null;
+  return ((e / s) - 1) * 100;
+}
+
+export default function SimulatorClient({ initialTicker = '' }: { initialTicker?: string }) {
+  const [universeMode, setUniverseMode] = useState<'core36' | 'all'>('core36');
+  const [allCategories, setAllCategories] = useState<SimulatorCategoryGroup[] | null>(null);
+  const [isLoadingUniverse, setIsLoadingUniverse] = useState<boolean>(false);
   const [selectedCat, setSelectedCat] = useState<string>('market');
   const [selectedTicker, setSelectedTicker] = useState<string>('SPY');
   const [startYear, setStartYear] = useState<number>(2022);
-  const [isBlindMode, setIsBlindMode] = useState<boolean>(false);
+  const [benchmarks, setBenchmarks] = useState<BenchmarkMaps>({ acwi: {}, kodex200: {} });
   const [speedMs, setSpeedMs] = useState<number>(2500);
   const [pauseOnNews, setPauseOnNews] = useState<boolean>(true);
 
@@ -321,10 +353,69 @@ export default function SimulatorClient() {
   const ma20SeriesRef = useRef<ISeriesApi<'Line'> | null>(null);
   const markersPluginRef = useRef<ISeriesMarkersPluginApi<Time> | null>(null);
 
-  const selectedEtfInfo = useMemo(
-    () => ALL_SIMULATOR_ETFS.find((i) => i.ticker === selectedTicker) ?? ALL_SIMULATOR_ETFS[0],
-    [selectedTicker]
+  const activeCategories =
+    universeMode === 'all' && allCategories ? allCategories : SIMULATOR_CATEGORIES;
+  const activeAllEtfs = useMemo(
+    () => activeCategories.flatMap((c) => c.items),
+    [activeCategories]
   );
+
+  const selectedEtfInfo = useMemo(
+    () =>
+      activeAllEtfs.find((i) => i.ticker === selectedTicker) ??
+      ALL_SIMULATOR_ETFS.find((i) => i.ticker === selectedTicker) ?? {
+        ticker: selectedTicker,
+        name: selectedTicker,
+        category: selectedCat,
+      },
+    [activeAllEtfs, selectedTicker, selectedCat]
+  );
+
+  // 전체 종목(순수 1배수) 목록 지연 로드
+  const ensureAllUniverse = useCallback(async () => {
+    if (allCategories) return allCategories;
+    setIsLoadingUniverse(true);
+    try {
+      const res = await fetch('/api/simulator/universe');
+      const data = await res.json();
+      if (res.ok && Array.isArray(data.categories) && data.categories.length > 0) {
+        setAllCategories(data.categories);
+        return data.categories as SimulatorCategoryGroup[];
+      }
+    } catch {
+      toast.error('전체 ETF 목록을 불러오지 못했습니다.');
+    } finally {
+      setIsLoadingUniverse(false);
+    }
+    return null;
+  }, [allCategories]);
+
+  // URL ?ticker= 파라미터 연동 (36종 밖 종목은 자동으로 전체 종목 모드 전환)
+  const appliedInitialTickerRef = useRef<boolean>(false);
+  useEffect(() => {
+    if (appliedInitialTickerRef.current || !initialTicker) return;
+    appliedInitialTickerRef.current = true;
+    const t = initialTicker.trim().toUpperCase();
+    const coreMatch = ALL_SIMULATOR_ETFS.find((i) => i.ticker === t);
+    if (coreMatch) {
+      setUniverseMode('core36');
+      setSelectedCat(coreMatch.category);
+      setSelectedTicker(coreMatch.ticker);
+      return;
+    }
+    ensureAllUniverse().then((cats) => {
+      if (!cats) return;
+      const flat = cats.flatMap((c) => c.items);
+      const found = flat.find((i) => i.ticker === t);
+      if (found) {
+        setUniverseMode('all');
+        setSelectedCat(found.category);
+        setSelectedTicker(found.ticker);
+      } else {
+        toast.info(`${t}는 순수 1배수 시뮬레이션 대상이 아닙니다. (SPY 기본 선택)`);
+      }
+    });
+  }, [initialTicker, ensureAllUniverse]);
 
   // 데이터에 실제 존재하는 연도 목록에서 시작 연도 버튼을 동적 생성 (2020 백필 및 2027+ 자동 확장)
   const availableStartYears = useMemo(() => {
@@ -350,6 +441,12 @@ export default function SimulatorClient() {
         throw new Error(data.error || '데이터를 불러오지 못했습니다.');
       }
       setBars(data.bars);
+      if (data.benchmarks) {
+        setBenchmarks({
+          acwi: data.benchmarks.acwi || {},
+          kodex200: data.benchmarks.kodex200 || {},
+        });
+      }
     } catch (e) {
       setErrorMsg(e instanceof Error ? e.message : '알 수 없는 오류');
       setBars([]);
@@ -706,28 +803,46 @@ export default function SimulatorClient() {
     return insights;
   }, [isFinished, trades]);
 
-  const handleRandomBlind = () => {
-    const randEtf = ALL_SIMULATOR_ETFS[Math.floor(Math.random() * ALL_SIMULATOR_ETFS.length)];
-    const candidateYears =
-      availableStartYears.length > 1
-        ? availableStartYears.slice(0, -1)
-        : availableStartYears;
-    const randYear = candidateYears[Math.floor(Math.random() * candidateYears.length)];
-    setIsBlindMode(true);
-    setSelectedCat(randEtf.category);
-    setStartYear(randYear);
-    setSelectedTicker(randEtf.ticker);
-    toast.info('블라인드 랜덤 도전 시작! 종목명과 연도를 가렸습니다.');
+  const handleSelectUniverseMode = async (mode: 'core36' | 'all') => {
+    if (mode === 'core36') {
+      setUniverseMode('core36');
+      const inCore = ALL_SIMULATOR_ETFS.find((i) => i.ticker === selectedTicker);
+      if (!inCore) {
+        setSelectedCat('market');
+        setSelectedTicker('SPY');
+      } else {
+        setSelectedCat(inCore.category);
+      }
+      return;
+    }
+    const cats = await ensureAllUniverse();
+    if (!cats) return;
+    setUniverseMode('all');
+    const flat = cats.flatMap((c) => c.items);
+    const inAll = flat.find((i) => i.ticker === selectedTicker);
+    if (inAll) {
+      setSelectedCat(inAll.category);
+    } else if (cats[0]?.items[0]) {
+      setSelectedCat(cats[0].key);
+      setSelectedTicker(cats[0].items[0].ticker);
+    }
   };
 
   const activeCategoryItems =
-    SIMULATOR_CATEGORIES.find((c) => c.key === selectedCat)?.items ?? [];
+    activeCategories.find((c) => c.key === selectedCat)?.items ?? [];
   const trendBadge = getTrendBadge(currentBar?.spreadPct ?? null);
   const progressPct =
     bars.length > startIdx + 1
       ? Math.round(((currentIdx - startIdx) / (bars.length - 1 - startIdx)) * 100)
       : 0;
-  const hideIdentity = isBlindMode && !isFinished;
+  const acwiReturnPct = useMemo(
+    () => calcBenchmarkReturn(benchmarks.acwi, bars[startIdx]?.date, currentBar?.date),
+    [benchmarks.acwi, bars, startIdx, currentBar?.date]
+  );
+  const kodexReturnPct = useMemo(
+    () => calcBenchmarkReturn(benchmarks.kodex200, bars[startIdx]?.date, currentBar?.date),
+    [benchmarks.kodex200, bars, startIdx, currentBar?.date]
+  );
 
   const latestEvent = triggeredEvents[0] ?? null;
   const pastEvents = triggeredEvents.slice(1);
@@ -766,7 +881,7 @@ export default function SimulatorClient() {
         {showGuide && (
           <div className="px-3.5 py-3 border-t border-black/10 bg-white space-y-1.5 text-xs text-gray-700 leading-relaxed break-keep">
             <p><strong className="text-gray-900">종목 선택 (3단 콤보):</strong> 대분류(주식시장/섹터/테마/채권/대체) → 종목 → 시작 연도(2022년~)를 고른 뒤 하단 <strong>[시작]</strong>을 누르세요.</p>
-            <p><strong className="text-gray-900">블라인드 도전:</strong> 종목명과 날짜를 가린 채 <strong>매크로·뉴스·차트만으로</strong> 실전 판단력을 시험하는 랜덤 도전 모드입니다. 종료 시 정답 종목이 공개됩니다.</p>
+            <p><strong className="text-gray-900">대표 36종 / 전체 종목:</strong> 주간 리포트 핵심 36종 또는 레버리지·인버스를 제외한 <strong>순수 1배수 전 종목(230종)</strong> 중 원하는 범위로 전환해 연습할 수 있습니다.</p>
             <p><strong className="text-gray-900">매크로 미니차트:</strong> 10Y금리·VIX·환율 등 매크로 카드를 누르면 최근 52주 추세 <strong>글라스 미니차트</strong>가 열립니다.</p>
             <p><strong className="text-gray-900">뉴스 자동정지:</strong> 체크해 두면 중요한 월별 핵심 뉴스가 나오는 주차에 <strong>자동으로 일시정지</strong>되어 내용을 읽고 판단할 수 있습니다.</p>
             <p><strong className="text-gray-900">다음주 / 분할 매매:</strong> <strong>[다음주]</strong>는 차트를 정확히 한 주씩 넘기며, <strong>25% · 50% · 100%</strong> 주문 비중은 하단 매수·매도 버튼에 즉시 연동됩니다.</p>
@@ -788,31 +903,32 @@ export default function SimulatorClient() {
           <div className="grid grid-cols-2 sm:flex gap-2">
             <button
               type="button"
-              onClick={() => setIsBlindMode(false)}
+              onClick={() => handleSelectUniverseMode('core36')}
               className={`w-full sm:w-auto min-h-[40px] px-3 text-xs font-bold border inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap ${
-                !isBlindMode
+                universeMode === 'core36'
                   ? 'bg-brand-surface border-brand text-brand-dark'
                   : 'bg-[#FAF9F5] border-black/10 text-gray-700 hover:border-brand/60'
               }`}
             >
-              <Eye className="h-3.5 w-3.5" />
-              <span>종목 공개</span>
+              <Layers className="h-3.5 w-3.5" />
+              <span>대표 36종</span>
             </button>
             <button
               type="button"
-              onClick={handleRandomBlind}
+              disabled={isLoadingUniverse}
+              onClick={() => handleSelectUniverseMode('all')}
               className={`w-full sm:w-auto min-h-[40px] px-3 text-xs font-bold border inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap ${
-                isBlindMode
+                universeMode === 'all'
                   ? 'bg-brand-surface border-brand text-brand-dark'
                   : 'bg-[#FAF9F5] border-black/10 text-gray-700 hover:border-brand/60'
               }`}
             >
-              <EyeOff className="h-3.5 w-3.5" />
-              <span>블라인드 도전</span>
+              <Globe className="h-3.5 w-3.5" />
+              <span>{isLoadingUniverse ? '불러오는 중...' : `전체 종목 (${allCategories ? activeAllEtfs.length : '230'})`}</span>
             </button>
           </div>
           <p className="text-[10px] text-gray-500 sm:text-right break-keep">
-            기본: 종목 공개 · 블라인드 도전: 종목명·날짜를 가린 랜덤 연습
+            대표 36종: 주간 리포트 핵심 · 전체 종목: 순수 1배수 전 종목
           </p>
         </div>
       </div>
@@ -830,15 +946,14 @@ export default function SimulatorClient() {
               onChange={(e) => {
                 const nextCat = e.target.value;
                 setSelectedCat(nextCat);
-                const firstItem = SIMULATOR_CATEGORIES.find((c) => c.key === nextCat)?.items[0];
+                const firstItem = activeCategories.find((c) => c.key === nextCat)?.items[0];
                 if (firstItem) {
-                  setIsBlindMode(false);
                   setSelectedTicker(firstItem.ticker);
                 }
               }}
               className="ui-input min-h-[40px] px-2 py-1.5 text-xs font-bold truncate"
             >
-              {SIMULATOR_CATEGORIES.map((cat) => (
+              {activeCategories.map((cat) => (
                 <option key={cat.key} value={cat.key}>
                   {cat.label} ({cat.items.length})
                 </option>
@@ -853,17 +968,12 @@ export default function SimulatorClient() {
             <select
               id="sim-ticker"
               value={selectedTicker}
-              onChange={(e) => {
-                setIsBlindMode(false);
-                setSelectedTicker(e.target.value);
-              }}
+              onChange={(e) => setSelectedTicker(e.target.value)}
               className="ui-input min-h-[40px] px-2 py-1.5 text-xs font-bold truncate"
             >
               {activeCategoryItems.map((item) => (
                 <option key={item.ticker} value={item.ticker}>
-                  {hideIdentity && item.ticker === selectedTicker
-                    ? '블라인드 종목'
-                    : `${item.ticker} · ${item.name.split('(')[0].trim()}`}
+                  {`${item.ticker} · ${item.name.split('(')[0].trim()}`}
                 </option>
               ))}
             </select>
@@ -915,7 +1025,7 @@ export default function SimulatorClient() {
             </span>
           </div>
           <span className="text-[11px] font-bold text-brand-dark bg-brand-surface border border-brand/30 px-2 py-0.5 rounded-full tabular-nums whitespace-nowrap shrink-0">
-            {hideIdentity ? `WEEK ${currentIdx - startIdx + 1}` : currentBar?.date || '-'}
+            {currentBar?.date || '-'}
           </span>
         </div>
         <div className="grid grid-cols-3 lg:grid-cols-6 gap-1.5 text-center">
@@ -988,11 +1098,9 @@ export default function SimulatorClient() {
                 <span className="text-brand-dark mr-1">[{latestEvent.tag}]</span>
                 {latestEvent.title}
               </div>
-              {!hideIdentity && (
-                <span className="text-[10px] text-gray-500 tabular-nums whitespace-nowrap shrink-0 mt-0.5">
-                  {latestEvent.barDate}
-                </span>
-              )}
+              <span className="text-[10px] text-gray-500 tabular-nums whitespace-nowrap shrink-0 mt-0.5">
+                {latestEvent.barDate}
+              </span>
             </div>
             <p className="mt-0.5 text-[11px] text-gray-600 leading-snug break-keep">
               {latestEvent.summary}
@@ -1008,11 +1116,9 @@ export default function SimulatorClient() {
                   <strong className="text-brand-dark mr-1">[{ev.tag}]</strong>
                   {ev.title}
                 </span>
-                {!hideIdentity && (
-                  <span className="text-[10px] text-gray-400 tabular-nums whitespace-nowrap shrink-0">
-                    {ev.barDate}
-                  </span>
-                )}
+                <span className="text-[10px] text-gray-400 tabular-nums whitespace-nowrap shrink-0">
+                  {ev.barDate}
+                </span>
               </div>
             ))}
           </div>
@@ -1024,9 +1130,7 @@ export default function SimulatorClient() {
         <div className="flex flex-wrap items-center justify-between gap-2 min-w-0">
           <div className="min-w-0">
             <h2 className="text-sm sm:text-base font-bold text-gray-900 truncate">
-              {hideIdentity
-                ? '블라인드 글로벌 ETF'
-                : `${selectedEtfInfo.ticker} · ${selectedEtfInfo.name}`}
+              {`${selectedEtfInfo.ticker} · ${selectedEtfInfo.name}`}
             </h2>
             <div className="mt-1 flex flex-wrap items-center gap-1 text-[11px]">
               <span
@@ -1221,7 +1325,7 @@ export default function SimulatorClient() {
                     {tr.ratioPct}% {tr.type === 'BUY' ? '매수' : '매도'}
                   </span>
                   <span className="text-gray-500 truncate">
-                    {hideIdentity ? '-' : tr.date}
+                    {tr.date}
                   </span>
                 </span>
                 <span className="font-semibold text-gray-800 shrink-0">
@@ -1277,6 +1381,42 @@ export default function SimulatorClient() {
               >
                 다시 도전
               </button>
+            </div>
+          </div>
+
+          {/* 벤치마크 4칸 비교: 내 수익률 | 종목 단순 보유 | ACWI (글로벌) | KODEX 200 (국내) */}
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-2 pt-2">
+            <div className="p-3 bg-brand-surface border border-brand/40 text-center">
+              <div className="text-[11px] font-bold text-brand-dark">내 매매 수익률</div>
+              <div className="mt-1 text-lg sm:text-xl font-black tabular-nums text-gray-900">
+                {totalReturnPct >= 0 ? '+' : ''}
+                {totalReturnPct.toFixed(1)}%
+              </div>
+            </div>
+            <div className="p-3 bg-[#FAF9F5] border border-black/10 text-center">
+              <div className="text-[11px] font-bold text-gray-600 truncate">
+                {selectedEtfInfo.ticker} 단순 보유
+              </div>
+              <div className="mt-1 text-lg sm:text-xl font-black tabular-nums text-gray-900">
+                {buyAndHoldReturnPct >= 0 ? '+' : ''}
+                {buyAndHoldReturnPct.toFixed(1)}%
+              </div>
+            </div>
+            <div className="p-3 bg-[#FAF9F5] border border-black/10 text-center">
+              <div className="text-[11px] font-bold text-gray-600">ACWI (글로벌)</div>
+              <div className="mt-1 text-lg sm:text-xl font-black tabular-nums text-gray-900">
+                {acwiReturnPct === null
+                  ? '-'
+                  : `${acwiReturnPct >= 0 ? '+' : ''}${acwiReturnPct.toFixed(1)}%`}
+              </div>
+            </div>
+            <div className="p-3 bg-[#FAF9F5] border border-black/10 text-center">
+              <div className="text-[11px] font-bold text-gray-600">KODEX 200 (국내)</div>
+              <div className="mt-1 text-lg sm:text-xl font-black tabular-nums text-gray-900">
+                {kodexReturnPct === null
+                  ? '-'
+                  : `${kodexReturnPct >= 0 ? '+' : ''}${kodexReturnPct.toFixed(1)}%`}
+              </div>
             </div>
           </div>
 

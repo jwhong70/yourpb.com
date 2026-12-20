@@ -1,7 +1,9 @@
 import React from 'react';
+import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import {
   Award,
+  Play,
 } from 'lucide-react';
 
 import dynamic from 'next/dynamic';
@@ -274,6 +276,15 @@ export default async function EtfDetailPage({ params, searchParams }: PageProps)
                 <span className="px-2.5 py-1 text-xs font-bold bg-white text-gray-700 border border-black/15 rounded-none tabular-nums">
                   레버리지: {etfList.leverage || '1X'}
                 </span>
+                {!isLeverage && (
+                  <Link
+                    href={`/simulator?ticker=${encodeURIComponent(ticker)}`}
+                    className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-bold bg-brand-surface text-brand-dark border border-brand/40 hover:border-brand transition-colors whitespace-nowrap"
+                  >
+                    <Play className="w-3 h-3 fill-current" />
+                    <span>시뮬레이터로 연습하기</span>
+                  </Link>
+                )}
               </div>
               <h1 className="text-lg sm:text-2xl font-black tracking-tight break-keep">
                 {etfList.name}{' '}
