@@ -750,7 +750,7 @@ export default function SimulatorClient() {
               className={`w-full sm:w-auto min-h-[40px] px-3 text-xs font-bold border inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap ${
                 !isBlindMode
                   ? 'bg-brand-surface border-brand text-brand-dark'
-                  : 'bg-white border-black/15 text-gray-700 hover:border-brand'
+                  : 'bg-[#FAF9F5] border-black/10 text-gray-700 hover:border-brand/60'
               }`}
             >
               <Eye className="h-3.5 w-3.5" />
@@ -759,7 +759,11 @@ export default function SimulatorClient() {
             <button
               type="button"
               onClick={handleRandomBlind}
-              className="w-full sm:w-auto min-h-[40px] px-3 ui-btn-dark text-xs whitespace-nowrap"
+              className={`w-full sm:w-auto min-h-[40px] px-3 text-xs font-bold border inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap ${
+                isBlindMode
+                  ? 'bg-brand-surface border-brand text-brand-dark'
+                  : 'bg-[#FAF9F5] border-black/10 text-gray-700 hover:border-brand/60'
+              }`}
             >
               <EyeOff className="h-3.5 w-3.5" />
               <span>블라인드 도전</span>
