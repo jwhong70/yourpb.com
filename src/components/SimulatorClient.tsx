@@ -575,7 +575,8 @@ export default function SimulatorClient({ initialTicker = '' }: { initialTicker?
   // 현재 주차까지 차트 데이터 & 마커 업데이트 (스포일러 0%)
   useEffect(() => {
     if (!candleSeriesRef.current || bars.length === 0) return;
-    const visibleBars = bars.slice(0, currentIdx + 1);
+    const windowStart = Math.max(0, startIdx - 51);
+    const visibleBars = bars.slice(windowStart, currentIdx + 1);
     candleSeriesRef.current.setData(
       visibleBars.map((b) => ({
         time: b.date as Time,
@@ -606,7 +607,7 @@ export default function SimulatorClient({ initialTicker = '' }: { initialTicker?
     markersPluginRef.current?.setMarkers(markers);
 
     chartRef.current?.timeScale().fitContent();
-  }, [bars, currentIdx, trades, isLoading]);
+  }, [bars, startIdx, currentIdx, trades, isLoading]);
 
   // 1주 진행 로직 + 뉴스 자동 감지
   const stepOneWeek = useCallback(() => {
