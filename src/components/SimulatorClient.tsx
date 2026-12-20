@@ -821,7 +821,11 @@ export default function SimulatorClient() {
                 type="button"
                 disabled={isLoading || !currentBar || shares > 0 || isFinished}
                 onClick={handleBuy}
-                className="w-full min-h-[46px] inline-flex items-center justify-center gap-1.5 bg-brand hover:bg-brand-hover disabled:bg-gray-200 disabled:text-gray-400 text-white font-black text-sm transition-colors cursor-pointer"
+                className={`w-full min-h-[46px] inline-flex items-center justify-center gap-1.5 font-black text-sm transition-colors ${
+                  isLoading || !currentBar || shares > 0 || isFinished
+                    ? 'bg-gray-200 text-gray-400 cursor-not-allowed'
+                    : 'bg-brand hover:bg-brand-hover text-white cursor-pointer'
+                }`}
               >
                 <TrendingUp className="h-4 w-4" />
                 전액 매수
@@ -830,7 +834,11 @@ export default function SimulatorClient() {
                 type="button"
                 disabled={isLoading || !currentBar || shares <= 0}
                 onClick={handleSell}
-                className="w-full min-h-[46px] inline-flex items-center justify-center gap-1.5 bg-[#222222] hover:bg-black disabled:bg-gray-200 disabled:text-gray-400 text-white font-black text-sm transition-colors cursor-pointer"
+                className={`w-full min-h-[46px] inline-flex items-center justify-center gap-1.5 font-black text-sm transition-colors ${
+                  isLoading || !currentBar || shares <= 0
+                    ? 'bg-gray-200 text-gray-400 cursor-not-allowed'
+                    : 'bg-[#222222] hover:bg-black text-white cursor-pointer'
+                }`}
               >
                 <TrendingDown className="h-4 w-4" />
                 전액 매도
