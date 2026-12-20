@@ -15,7 +15,6 @@ export default function HomeQuickGuide() {
       desc: '금리·유동성·리스크 지표와 이달의 피비 모델 포트폴리오를 확인해 자산배분의 큰 틀을 잡습니다.',
       linkText: '이달의 거시 국면 보기',
       href: '/macro',
-      accent: 'brand' as const,
     },
     {
       step: 'STEP 2',
@@ -24,7 +23,6 @@ export default function HomeQuickGuide() {
       desc: '비중에 맞춰 미국·국내 상장 글로벌 대표 ETF 308종(시장·섹터·테마·채권·대체)을 탐색합니다.',
       linkText: '글로벌 ETF 목록 보기',
       href: '/etf',
-      accent: 'dark' as const,
     },
     {
       step: 'STEP 3',
@@ -33,7 +31,6 @@ export default function HomeQuickGuide() {
       desc: '선택한 ETF 안에 어떤 종목과 국가·섹터가 담겼는지, 120주 주봉 흐름과 함께 정밀 분석합니다.',
       linkText: '대표 ETF(SPY) 투시하기',
       href: '/etf/SPY',
-      accent: 'dark' as const,
     },
     {
       step: 'STEP 4',
@@ -42,7 +39,6 @@ export default function HomeQuickGuide() {
       desc: 'ETF 속 핵심 편입종목 및 이미 보유 중인 1,000여 개 국내외 우량주의 재무와 주봉을 확인합니다.',
       linkText: '대표 우량주(NVDA) 진단',
       href: '/stock/NVDA',
-      accent: 'brand' as const,
     },
   ];
 
@@ -127,13 +123,7 @@ export default function HomeQuickGuide() {
                       <span className="text-[11px] font-bold text-gray-500 font-mono whitespace-nowrap">
                         {item.step}
                       </span>
-                      <span
-                        className={`text-[11px] font-bold px-2 py-0.5 whitespace-nowrap border ${
-                          item.accent === 'brand'
-                            ? 'bg-brand-surface text-brand-dark border-brand/30'
-                            : 'bg-[#FAF9F5] text-gray-800 border-black/15'
-                        }`}
-                      >
+                      <span className="text-[11px] font-bold px-2 py-0.5 whitespace-nowrap border bg-brand-surface text-brand-dark border-brand/30">
                         {item.badge}
                       </span>
                     </div>
