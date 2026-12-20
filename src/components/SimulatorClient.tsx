@@ -78,9 +78,9 @@ interface TradeRecord {
 const INITIAL_CAPITAL_KRW = 10_000_000;
 const ORDER_RATIOS: (25 | 50 | 100)[] = [25, 50, 100];
 const SPEED_OPTIONS: { label: string; ms: number }[] = [
-  { label: '0.5x (2초)', ms: 2000 },
-  { label: '1x (1초)', ms: 1000 },
-  { label: '2x (0.5초)', ms: 500 },
+  { label: '느리게 (4초)', ms: 4000 },
+  { label: '보통 (2.5초)', ms: 2500 },
+  { label: '빠르게 (1.2초)', ms: 1200 },
 ];
 
 function formatKrw(num: number): string {
@@ -123,7 +123,7 @@ export default function SimulatorClient() {
   const [selectedTicker, setSelectedTicker] = useState<string>('SPY');
   const [startYear, setStartYear] = useState<number>(2022);
   const [isBlindMode, setIsBlindMode] = useState<boolean>(false);
-  const [speedMs, setSpeedMs] = useState<number>(1000);
+  const [speedMs, setSpeedMs] = useState<number>(2500);
   const [pauseOnNews, setPauseOnNews] = useState<boolean>(true);
 
   const [bars, setBars] = useState<SimBar[]>([]);
