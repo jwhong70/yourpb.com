@@ -270,8 +270,48 @@ export default function SimulatorClient() {
   >([]);
   const [showAllNews, setShowAllNews] = useState<boolean>(false);
   const [showGuide, setShowGuide] = useState<boolean>(false);
+  const [isFocusMode, setIsFocusMode] = useState<boolean>(false);
   const [activeMacroKey, setActiveMacroKey] = useState<MacroKey | null>(null);
   const seenEventDatesRef = useRef<Set<string>>(new Set());
+  const macroSectionRef = useRef<HTMLElement | null>(null);
+
+  const setFocusHeader = useCallback((hidden: boolean) => {
+    window.dispatchEvent(new CustomEvent('yourpb:simulator-focus', { detail: { hidden } }));
+  }, []);
+
+  // 언마운트 또는 시뮬레이션 종료 시 헤더 자동 복구
+  useEffect(() => {
+    return () => {
+      setFocusHeader(false);
+    };
+  }, [setFocusHeader]);
+
+  useEffect(() => {
+    if (isFinished && isFocusMode) {
+      setIsFocusMode(false);
+      setFocusHeader(false);
+    }
+  }, [isFinished, isFocusMode, setFocusHeader]);
+
+  const handleTogglePlay = useCallback(() => {
+    setIsPlaying((prev) => {
+      const next = !prev;
+      if (next && !isFinished) {
+        setIsFocusMode(true);
+        setFocusHeader(true);
+        window.requestAnimationFrame(() => {
+          macroSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      }
+      return next;
+    });
+  }, [isFinished, setFocusHeader]);
+
+  const handleExitFocusMode = useCallback(() => {
+    setIsFocusMode(false);
+    setFocusHeader(false);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, [setFocusHeader]);
 
   // 차트 refs
   const chartContainerRef = useRef<HTMLDivElement | null>(null);
@@ -360,7 +400,7 @@ export default function SimulatorClient() {
 
     const chart = createChart(el, {
       width: Math.max(200, Math.floor(el.clientWidth)),
-      height: el.clientWidth < 640 ? 230 : 280,
+      height: el.clientWidth < 640 ? 185 : 230,
       layout: {
         background: { type: ColorType.Solid, color: '#FFFFFF' },
         textColor: '#4B5563',
@@ -418,7 +458,7 @@ export default function SimulatorClient() {
       if (w) {
         chart.applyOptions({
           width: Math.max(200, Math.floor(w)),
-          height: w < 640 ? 230 : 280,
+          height: w < 640 ? 185 : 230,
         });
       }
     });
@@ -849,8 +889,22 @@ export default function SimulatorClient() {
         </div>
       </section>
 
+      {/* 집중 모드 상단 슬림 메뉴 복귀 탭 (헤더가 위로 숨겨졌을 때만 표시) */}
+      {isFocusMode && (
+        <div className="fixed top-2 right-3 z-50">
+          <button
+            type="button"
+            onClick={handleExitFocusMode}
+            className="inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-[11px] font-bold text-gray-800 bg-white/75 backdrop-blur-lg backdrop-saturate-150 border border-white/90 shadow-[0_4px_16px_rgba(0,0,0,0.10)] hover:border-brand cursor-pointer transition-colors"
+          >
+            <ChevronDown className="h-3.5 w-3.5 text-brand" />
+            <span>메뉴 · 종목변경</span>
+          </button>
+        </div>
+      )}
+
       {/* 2. 당시 매크로 신호 (클릭 시 글라스 미니차트 표시) */}
-      <section className="ui-card px-3 py-2 min-w-0">
+      <section ref={macroSectionRef} className="ui-card px-3 py-2 min-w-0 scroll-mt-3">
         <div className="flex items-start justify-between gap-2 mb-1.5">
           <div className="min-w-0">
             <span className="block text-[11px] font-bold text-gray-700 leading-tight">
@@ -1255,7 +1309,7 @@ export default function SimulatorClient() {
           <button
             type="button"
             disabled={isLoading || bars.length === 0 || isFinished}
-            onClick={() => setIsPlaying((p) => !p)}
+            onClick={handleTogglePlay}
             className={`min-h-[44px] px-2 inline-flex items-center justify-center gap-1 text-xs sm:text-sm font-black transition-colors whitespace-nowrap ${
               isLoading || bars.length === 0 || isFinished
                 ? 'bg-gray-200 text-gray-400 cursor-not-allowed'

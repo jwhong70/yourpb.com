@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
@@ -20,6 +20,23 @@ export default function Header({ initialUser }: HeaderProps) {
   const pathname = usePathname();
   const user = initialUser;
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isSimulatorFocusHidden, setIsSimulatorFocusHidden] = useState(false);
+
+  // 시뮬레이터 집중 모드 연동 (/simulator 페이지에서만 헤더 슬라이드 숨김/복귀)
+  useEffect(() => {
+    if (pathname !== '/simulator') {
+      setIsSimulatorFocusHidden(false);
+      return;
+    }
+    const handler = (e: Event) => {
+      const custom = e as CustomEvent<{ hidden?: boolean }>;
+      setIsSimulatorFocusHidden(Boolean(custom.detail?.hidden));
+    };
+    window.addEventListener('yourpb:simulator-focus', handler);
+    return () => {
+      window.removeEventListener('yourpb:simulator-focus', handler);
+    };
+  }, [pathname]);
 
   const handleLogout = async () => {
     document.cookie = "demo_user=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT";
@@ -41,7 +58,11 @@ export default function Header({ initialUser }: HeaderProps) {
   return (
     <>
       <header
-        className="fixed top-0 left-0 w-full z-50 bg-white/55 backdrop-blur-lg backdrop-saturate-150 border-b border-white/70 ring-1 ring-inset ring-white/40 py-3.5 transition-all duration-300 shadow-[0_4px_24px_rgba(0,0,0,0.06)]"
+        className={`fixed top-0 left-0 w-full z-50 bg-white/55 backdrop-blur-lg backdrop-saturate-150 border-b border-white/70 ring-1 ring-inset ring-white/40 py-3.5 transition-all duration-300 shadow-[0_4px_24px_rgba(0,0,0,0.06)] ${
+          isSimulatorFocusHidden && pathname === '/simulator'
+            ? '-translate-y-full pointer-events-none'
+            : 'translate-y-0'
+        }`}
       >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-14">
