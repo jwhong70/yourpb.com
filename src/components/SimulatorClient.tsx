@@ -67,11 +67,16 @@ interface TradeRecord {
   date: string;
   price: number;
   shares: number;
+  ratioPct: number;
   valueKrw: number;
   returnPct?: number;
+  signal: 'golden' | 'dead' | 'na';
+  spreadPct: number | null;
+  vix: number | null;
 }
 
 const INITIAL_CAPITAL_KRW = 10_000_000;
+const ORDER_RATIOS: (25 | 50 | 100)[] = [25, 50, 100];
 const SPEED_OPTIONS: { label: string; ms: number }[] = [
   { label: '0.5x (2초)', ms: 2000 },
   { label: '1x (1초)', ms: 1000 },
@@ -133,6 +138,7 @@ export default function SimulatorClient() {
   // 포트폴리오 상태 (초기 시드 1,000만 원)
   const [cashKrw, setCashKrw] = useState<number>(INITIAL_CAPITAL_KRW);
   const [shares, setShares] = useState<number>(0);
+  const [orderRatio, setOrderRatio] = useState<25 | 50 | 100>(50);
   const [avgBuyPrice, setAvgBuyPrice] = useState<number | null>(null);
   const [trades, setTrades] = useState<TradeRecord[]>([]);
   const [peakEquity, setPeakEquity] = useState<number>(INITIAL_CAPITAL_KRW);
@@ -408,50 +414,128 @@ export default function SimulatorClient() {
     }
   }, [totalEquityKrw, peakEquity, maxDrawdownPct]);
 
-  // 전액 매수
+  // 분할 매수 (25% / 50% / 100%)
   const handleBuy = () => {
-    if (!currentBar || shares > 0 || cashKrw <= 0) return;
-    const buyShares = cashKrw / currentBar.close;
-    setShares(buyShares);
-    setAvgBuyPrice(currentBar.close);
-    setCashKrw(0);
+    if (!currentBar || cashKrw < 100) return;
+    const spendKrw = orderRatio === 100 ? cashKrw : cashKrw * (orderRatio / 100);
+    const addedShares = spendKrw / currentBar.close;
+    const newShares = shares + addedShares;
+    const newAvgPrice =
+      newShares > 0
+        ? (((avgBuyPrice ?? currentBar.close) * shares) + (currentBar.close * addedShares)) / newShares
+        : currentBar.close;
+    const remainCash = orderRatio === 100 ? 0 : Math.max(0, cashKrw - spendKrw);
+
+    setShares(newShares);
+    setAvgBuyPrice(newAvgPrice);
+    setCashKrw(remainCash);
     setTrades((old) => [
       ...old,
       {
         type: 'BUY',
         date: currentBar.date,
         price: currentBar.close,
-        shares: buyShares,
-        valueKrw: cashKrw,
+        shares: addedShares,
+        ratioPct: orderRatio,
+        valueKrw: spendKrw,
+        signal: currentBar.signal,
+        spreadPct: currentBar.spreadPct,
+        vix: currentBar.macro.vix,
       },
     ]);
-    toast.success(`매수 완료 ($${currentBar.close.toFixed(2)})`);
+    toast.success(`${orderRatio}% 분할 매수 ($${currentBar.close.toFixed(2)})`);
   };
 
-  // 전액 매도
+  // 분할 매도 (25% / 50% / 100%)
   const handleSell = () => {
     if (!currentBar || shares <= 0) return;
-    const proceeds = shares * currentBar.close;
+    const sellShares = orderRatio === 100 ? shares : shares * (orderRatio / 100);
+    const proceeds = sellShares * currentBar.close;
     const retPct =
       avgBuyPrice && avgBuyPrice > 0
         ? ((currentBar.close / avgBuyPrice) - 1) * 100
         : 0;
-    setCashKrw(proceeds);
-    setShares(0);
-    setAvgBuyPrice(null);
+    const remainShares = orderRatio === 100 ? 0 : Math.max(0, shares - sellShares);
+
+    setCashKrw((prev) => prev + proceeds);
+    setShares(remainShares);
+    if (remainShares <= 1e-8) {
+      setShares(0);
+      setAvgBuyPrice(null);
+    }
     setTrades((old) => [
       ...old,
       {
         type: 'SELL',
         date: currentBar.date,
         price: currentBar.close,
-        shares,
+        shares: sellShares,
+        ratioPct: orderRatio,
         valueKrw: proceeds,
         returnPct: retPct,
+        signal: currentBar.signal,
+        spreadPct: currentBar.spreadPct,
+        vix: currentBar.macro.vix,
       },
     ]);
-    toast.success(`매도 완료 (${retPct >= 0 ? '+' : ''}${retPct.toFixed(1)}%)`);
+    toast.success(`${orderRatio}% 분할 매도 (${retPct >= 0 ? '+' : ''}${retPct.toFixed(1)}%)`);
   };
+
+  // 행동재무학 편향 자동 피드백 계산
+  const behaviorInsights = useMemo(() => {
+    if (!isFinished) return [];
+    const insights: { bias: string; detail: string }[] = [];
+    const buys = trades.filter((t) => t.type === 'BUY');
+    const sells = trades.filter((t) => t.type === 'SELL');
+    const chasedBuys = buys.filter((t) => (t.spreadPct ?? 0) >= 3.0);
+    const panicSells = sells.filter((t) => (t.spreadPct ?? 0) <= -3.0 || (t.vix ?? 0) >= 28);
+    const lossSells = sells.filter((t) => (t.returnPct ?? 0) < 0);
+    const goldenBuys = buys.filter((t) => t.signal === 'golden');
+
+    if (trades.length === 0) {
+      insights.push({
+        bias: '현상유지 편향',
+        detail: '전체 기간 동안 매매가 없었습니다. 명확한 진입 기준을 세워 소액 분할 매수부터 연습해 보세요.',
+      });
+    }
+    if (chasedBuys.length > 0) {
+      insights.push({
+        bias: '포모(FOMO) · 추격 매수 주의',
+        detail: `단기 과열(+3% 이상) 구간에서 매수 ${chasedBuys.length}회가 감지되었습니다. 조정 경계 구간까지 분할 대기가 유리합니다.`,
+      });
+    }
+    if (panicSells.length > 0) {
+      insights.push({
+        bias: '손실회피 · 공포 투매 경향',
+        detail: `과매도(-3% 이하) 또는 VIX 28 이상 공포 구간에서 매도 ${panicSells.length}회가 있었습니다.`,
+      });
+    }
+    if (trades.length >= 10) {
+      insights.push({
+        bias: '과잉 확신 · 잦은 매매 주의',
+        detail: `총 ${trades.length}회 매매가 발생했습니다. 5/20주 시그널이 전환될 때만 움직이면 수수료와 심리 소모를 줄일 수 있습니다.`,
+      });
+    }
+    if (goldenBuys.length > 0 && chasedBuys.length === 0) {
+      insights.push({
+        bias: '규율 있는 추세 대응',
+        detail: '과열 추격 없이 5/20주 골든 시그널 구간에서 차분하게 진입했습니다.',
+      });
+    }
+    if (lossSells.length === 0 && sells.length > 0 && insights.length === 0) {
+      insights.push({
+        bias: '안정적 익절 관리',
+        detail: '손실 확정 매도 없이 모든 매도를 플러스 수익률로 마무리했습니다.',
+      });
+    }
+    if (insights.length === 0) {
+      insights.push({
+        bias: '균형 잡힌 매매 패턴',
+        detail: '뚜렷한 감정적 쏠림 없이 안정적으로 시뮬레이션을 마쳤습니다.',
+      });
+    }
+    return insights;
+  }, [isFinished, trades]);
 
   const handleRandomBlind = () => {
     const randEtf = ALL_SIMULATOR_ETFS[Math.floor(Math.random() * ALL_SIMULATOR_ETFS.length)];
@@ -831,32 +915,55 @@ export default function SimulatorClient() {
               </div>
             )}
 
+            {/* 분할 매매 비율 선택 */}
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-[11px] font-bold text-gray-500 whitespace-nowrap">
+                주문 비중
+              </span>
+              <div className="grid grid-cols-3 gap-1.5 flex-1">
+                {ORDER_RATIOS.map((r) => (
+                  <button
+                    key={r}
+                    type="button"
+                    onClick={() => setOrderRatio(r)}
+                    className={`min-h-[34px] text-xs font-bold border transition-colors cursor-pointer whitespace-nowrap ${
+                      orderRatio === r
+                        ? 'bg-dark-surface text-white border-dark-surface'
+                        : 'bg-white text-gray-700 border-black/15 hover:border-brand'
+                    }`}
+                  >
+                    {r}%
+                  </button>
+                ))}
+              </div>
+            </div>
+
             <div className="flex flex-col sm:flex-row gap-2">
               <button
                 type="button"
-                disabled={isLoading || !currentBar || shares > 0 || isFinished}
+                disabled={isLoading || !currentBar || cashKrw < 100 || isFinished}
                 onClick={handleBuy}
-                className={`w-full min-h-[46px] inline-flex items-center justify-center gap-1.5 font-black text-sm transition-colors ${
-                  isLoading || !currentBar || shares > 0 || isFinished
+                className={`w-full min-h-[46px] inline-flex items-center justify-center gap-1.5 font-black text-sm transition-colors whitespace-nowrap ${
+                  isLoading || !currentBar || cashKrw < 100 || isFinished
                     ? 'bg-gray-200 text-gray-400 cursor-not-allowed'
                     : 'bg-brand hover:bg-brand-hover text-white cursor-pointer'
                 }`}
               >
                 <TrendingUp className="h-4 w-4" />
-                전액 매수
+                {orderRatio}% 매수
               </button>
               <button
                 type="button"
                 disabled={isLoading || !currentBar || shares <= 0}
                 onClick={handleSell}
-                className={`w-full min-h-[46px] inline-flex items-center justify-center gap-1.5 font-black text-sm transition-colors ${
+                className={`w-full min-h-[46px] inline-flex items-center justify-center gap-1.5 font-black text-sm transition-colors whitespace-nowrap ${
                   isLoading || !currentBar || shares <= 0
                     ? 'bg-gray-200 text-gray-400 cursor-not-allowed'
                     : 'bg-[#222222] hover:bg-black text-white cursor-pointer'
                 }`}
               >
                 <TrendingDown className="h-4 w-4" />
-                전액 매도
+                {orderRatio}% 매도
               </button>
             </div>
 
@@ -948,7 +1055,7 @@ export default function SimulatorClient() {
         </div>
       </div>
 
-      {/* 종료 성적표 카드 */}
+      {/* 종료 성적표 & 행동재무학 편향 피드백 */}
       {isFinished && (
         <section className="ui-card border-2 border-brand p-5 space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
@@ -969,6 +1076,12 @@ export default function SimulatorClient() {
               >
                 {selectedEtfInfo.ticker} 실전 엑스레이 보기
               </Link>
+              <Link
+                href="/diagnosis"
+                className="w-full sm:w-auto min-h-[44px] ui-btn-dark whitespace-nowrap"
+              >
+                1분 투자 편향 진단
+              </Link>
               <button
                 type="button"
                 onClick={() => resetSimulation(bars, startYear)}
@@ -976,6 +1089,27 @@ export default function SimulatorClient() {
               >
                 다시 도전하기
               </button>
+            </div>
+          </div>
+
+          <div className="pt-3 border-t border-black/10 space-y-2">
+            <h3 className="text-sm font-bold text-gray-900">
+              행동재무학 매매 심리 피드백
+            </h3>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
+              {behaviorInsights.map((item) => (
+                <div
+                  key={item.bias}
+                  className="p-3 bg-[#FAF9F5] border border-black/10 space-y-1"
+                >
+                  <div className="text-xs font-black text-brand-dark">
+                    {item.bias}
+                  </div>
+                  <p className="text-xs text-gray-700 leading-relaxed break-keep">
+                    {item.detail}
+                  </p>
+                </div>
+              ))}
             </div>
           </div>
         </section>
