@@ -785,7 +785,7 @@ export default function SimulatorClient() {
                   setSelectedTicker(firstItem.ticker);
                 }
               }}
-              className="w-full min-h-[40px] px-2 border border-black/15 bg-white text-xs font-bold text-gray-900 focus:border-brand focus:outline-none truncate"
+              className="ui-input min-h-[40px] px-2 py-1.5 text-xs font-bold truncate"
             >
               {SIMULATOR_CATEGORIES.map((cat) => (
                 <option key={cat.key} value={cat.key}>
@@ -806,7 +806,7 @@ export default function SimulatorClient() {
                 setIsBlindMode(false);
                 setSelectedTicker(e.target.value);
               }}
-              className="w-full min-h-[40px] px-2 border border-black/15 bg-white text-xs font-bold text-gray-900 focus:border-brand focus:outline-none truncate"
+              className="ui-input min-h-[40px] px-2 py-1.5 text-xs font-bold truncate"
             >
               {activeCategoryItems.map((item) => (
                 <option key={item.ticker} value={item.ticker}>
@@ -826,7 +826,7 @@ export default function SimulatorClient() {
               id="sim-year"
               value={startYear}
               onChange={(e) => setStartYear(Number(e.target.value))}
-              className="w-full min-h-[40px] px-2 border border-black/15 bg-white text-xs font-bold text-gray-900 tabular-nums focus:border-brand focus:outline-none"
+              className="ui-input min-h-[40px] px-2 py-1.5 text-xs font-bold tabular-nums"
             >
               {availableStartYears.map((yr) => (
                 <option key={yr} value={yr}>
