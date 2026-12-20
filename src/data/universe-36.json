@@ -1,0 +1,75 @@
+{
+  "categories": [
+    {
+      "key": "market",
+      "label": "주식시장",
+      "reportTitle": "1. 주식시장 (7종)",
+      "items": [
+        { "ticker": "SPY", "name": "미국 대형주 (S&P500)" },
+        { "ticker": "QQQ", "name": "나스닥 100 기술주" },
+        { "ticker": "IWM", "name": "미국 중소형주 (러셀2000)" },
+        { "ticker": "EZU", "name": "유로존 주식" },
+        { "ticker": "EWJ", "name": "일본 주식" },
+        { "ticker": "IEMG", "name": "글로벌 신흥국 주식" },
+        { "ticker": "EWY", "name": "한국 주식 (MSCI Korea)" }
+      ]
+    },
+    {
+      "key": "sector",
+      "label": "섹터",
+      "reportTitle": "2. 산업 섹터 (11종)",
+      "items": [
+        { "ticker": "XLE", "name": "에너지 셀렉트 섹터" },
+        { "ticker": "XLB", "name": "소재 셀렉트 섹터" },
+        { "ticker": "XLI", "name": "산업재 셀렉트 섹터" },
+        { "ticker": "XLY", "name": "임의소비재 섹터" },
+        { "ticker": "XLP", "name": "필수소비재 섹터" },
+        { "ticker": "XLV", "name": "헬스케어 셀렉트 섹터" },
+        { "ticker": "XLF", "name": "금융 셀렉트 섹터" },
+        { "ticker": "XLK", "name": "기술/IT 셀렉트 섹터" },
+        { "ticker": "VOX", "name": "통신서비스 섹터" },
+        { "ticker": "XLU", "name": "유틸리티 섹터" },
+        { "ticker": "XLRE", "name": "부동산 셀렉트 섹터" }
+      ]
+    },
+    {
+      "key": "theme",
+      "label": "테마",
+      "reportTitle": "3. 혁신 테마 (10종)",
+      "items": [
+        { "ticker": "XT", "name": "기하급수기술 지수" },
+        { "ticker": "ARKW", "name": "차세대인터넷 혁신" },
+        { "ticker": "BOTZ", "name": "로봇 및 인공지능(AI)" },
+        { "ticker": "DRIV", "name": "자율주행 및 전기차" },
+        { "ticker": "ICLN", "name": "글로벌 친환경에너지" },
+        { "ticker": "IGF", "name": "글로벌 핵심 인프라" },
+        { "ticker": "BLOK", "name": "블록체인 혁신기술" },
+        { "ticker": "MOO", "name": "글로벌 농업/애그리" },
+        { "ticker": "QTUM", "name": "양자컴퓨팅 및 AI" },
+        { "ticker": "XHB", "name": "미국 주택건설 산업" }
+      ]
+    },
+    {
+      "key": "bond",
+      "label": "채권",
+      "reportTitle": "4. 국채 및 채권 (5종)",
+      "items": [
+        { "ticker": "TLT", "name": "미국 20년+ 장기국채" },
+        { "ticker": "IEF", "name": "미국 7-10년 중기국채" },
+        { "ticker": "IEI", "name": "미국 3-7년 중단기국채" },
+        { "ticker": "SHY", "name": "미국 1-3년 단기국채" },
+        { "ticker": "BIL", "name": "미국 1-3개월 초단기채" }
+      ]
+    },
+    {
+      "key": "alt",
+      "label": "대체자산",
+      "reportTitle": "5. 대체자산 (3종)",
+      "items": [
+        { "ticker": "USO", "name": "WTI 원유 선물" },
+        { "ticker": "GLD", "name": "골드(금) 실물 선물" },
+        { "ticker": "UVXY", "name": "VIX 단기선물 1.5X 레버리지" }
+      ]
+    }
+  ]
+}
