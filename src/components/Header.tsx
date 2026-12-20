@@ -49,9 +49,9 @@ export default function Header({ initialUser }: HeaderProps) {
     { name: '매크로', href: '/macro' },
     { name: 'ETF', href: '/etf' },
     { name: '주식', href: '/stock' },
-    { name: '시뮬레이터', href: '/simulator' },
     { name: '선행학습실', href: '/learning' },
     { name: '진단', href: '/diagnosis' },
+    { name: '시뮬레이터', href: '/simulator' },
     { name: '당신의 피비는?', href: '/about' },
   ];
 
