@@ -114,11 +114,11 @@ export function buildWelcomeEmailHtml(memberName?: string | null): string {
             </td>
           </tr>
 
-          <!-- 3. 초보자용 3단계 투자 가이드 -->
+          <!-- 3. 초보자용 핵심 4단계 투자 가이드 -->
           <tr>
             <td class="mobile-pad" style="padding: 16px 22px 8px 22px;">
               <h2 style="font-size: 16px; font-weight: 800; color: #1F1F1F; margin: 0 0 14px 0; padding-bottom: 8px; border-bottom: 2px solid #1F1F1F;">
-                초보자도 5분 만에 따라 하는 3단계 투자 가이드
+                초보자도 5분 만에 따라 하는 핵심 4단계 투자 가이드
               </h2>
 
               <!-- STEP 1 -->
@@ -190,72 +190,51 @@ export function buildWelcomeEmailHtml(memberName?: string | null): string {
                 </tr>
               </table>
 
+              <!-- STEP 4: 개별종목 리서치 -->
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color: #F9F8F6; border: 1px solid #E5E7EB; margin-bottom: 20px;">
+                <tr>
+                  <td style="padding: 18px 16px;">
+                    <div style="margin-bottom: 8px;">
+                      <span style="display: inline-block; background-color: #EA580C; color: #FFFFFF; font-size: 11px; font-weight: 800; padding: 3px 8px; margin-right: 6px;">STEP 4</span>
+                      <span style="display: inline-block; background-color: #FFF7ED; color: #9A3412; border: 1px solid #FDBA74; font-size: 11px; font-weight: 700; padding: 2px 8px;">개별종목 리서치 · 나무 보기</span>
+                    </div>
+                    <h3 style="font-size: 15px; font-weight: 800; color: #1F1F1F; margin: 0 0 8px 0; line-height: 1.4;">
+                      ETF 속 핵심 우량주와 보유 대형주를 진단하세요
+                    </h3>
+                    <p style="font-size: 13.5px; color: #4B5563; line-height: 1.65; margin: 0 0 14px 0;">
+                      검색창에 종목명이나 티커를 입력하시면 1,000여 개 국내외 우량주의 재무 건전성과 120주 주봉 흐름을 바로 확인하실 수 있습니다.
+                    </p>
+                    <a href="https://yourpb.vercel.app/stock/NVDA" target="_blank" class="mobile-btn" style="display: inline-block; background-color: #1F1F1F; color: #FFFFFF; font-size: 12.5px; font-weight: 700; text-decoration: none; padding: 10px 16px;">
+                      4단계 · 대표 개별종목(NVDA) 진단하기 →
+                    </a>
+                  </td>
+                </tr>
+              </table>
+
               <!-- 4. 플러스 활용 가이드 (PLUS 1~3) -->
               <h2 style="font-size: 16px; font-weight: 800; color: #1F1F1F; margin: 0 0 14px 0; padding-bottom: 8px; border-bottom: 2px solid #1F1F1F;">
-                함께 활용하면 더 강력한 플러스 도구 3가지
+                자기주도 투자 역량을 키우는 PLUS 도구 3가지
               </h2>
 
-              <!-- PLUS 1: 개별종목 엑스레이 -->
+              <!-- PLUS 1: 선행학습 & 60초 릴스 -->
               <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color: #FFFFFF; border: 1px solid #E5E7EB; margin-bottom: 14px;">
                 <tr>
                   <td style="padding: 18px 16px;">
                     <div style="margin-bottom: 8px;">
                       <span style="display: inline-block; background-color: #EA580C; color: #FFFFFF; font-size: 11px; font-weight: 800; padding: 3px 8px; margin-right: 6px;">PLUS 1</span>
-                      <span style="display: inline-block; background-color: #FFF7ED; color: #9A3412; border: 1px solid #FDBA74; font-size: 11px; font-weight: 700; padding: 2px 8px;">개별종목 엑스레이</span>
+                      <span style="display: inline-block; background-color: #FFF7ED; color: #9A3412; border: 1px solid #FDBA74; font-size: 11px; font-weight: 700; padding: 2px 8px;">이론 학습 · 50강</span>
                     </div>
                     <h3 style="font-size: 15px; font-weight: 800; color: #1F1F1F; margin: 0 0 8px 0; line-height: 1.4;">
-                      이미 보유 중인 개별 우량주도 정밀 진단하세요
+                      선행학습실 50강 &amp; 저녁 7시 60초 릴스로 가볍게 시작하세요
                     </h3>
                     <p style="font-size: 13.5px; color: #4B5563; line-height: 1.65; margin: 0 0 14px 0;">
-                      검색창에 종목명이나 티커를 입력하시면 1,000여 개 글로벌 우량주의 재무 건전성과 120주 주봉 흐름을 바로 확인하실 수 있습니다.
-                    </p>
-                    <a href="https://yourpb.vercel.app/stock/NVDA" target="_blank" class="mobile-btn" style="display: inline-block; background-color: #1F1F1F; color: #FFFFFF; font-size: 12.5px; font-weight: 700; text-decoration: none; padding: 10px 16px;">
-                      PLUS 1 · 대표 개별종목(NVDA) 엑스레이 투시하기 →
-                    </a>
-                  </td>
-                </tr>
-              </table>
-
-              <!-- PLUS 2: 심리 점검 -->
-              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color: #FFFFFF; border: 1px solid #E5E7EB; margin-bottom: 14px;">
-                <tr>
-                  <td style="padding: 18px 16px;">
-                    <div style="margin-bottom: 8px;">
-                      <span style="display: inline-block; background-color: #1F1F1F; color: #FFFFFF; font-size: 11px; font-weight: 800; padding: 3px 8px; margin-right: 6px;">PLUS 2</span>
-                      <span style="display: inline-block; background-color: #F9F8F6; color: #1F1F1F; border: 1px solid #D1D5DB; font-size: 11px; font-weight: 700; padding: 2px 8px;">심리 점검 · 행동재무학</span>
-                    </div>
-                    <h3 style="font-size: 15px; font-weight: 800; color: #1F1F1F; margin: 0 0 8px 0; line-height: 1.4;">
-                      내 투자 심리를 마지막으로 점검하세요
-                    </h3>
-                    <p style="font-size: 13.5px; color: #4B5563; line-height: 1.65; margin: 0 0 14px 0;">
-                      매수 전 CFA 기반 행동재무학 진단실(19대 투자 편향)로 흔들리는 심리와 뇌동매매를 미리 예방합니다.
-                    </p>
-                    <a href="https://yourpb.vercel.app/diagnosis" target="_blank" class="mobile-btn" style="display: inline-block; background-color: #1F1F1F; color: #FFFFFF; font-size: 12.5px; font-weight: 700; text-decoration: none; padding: 10px 16px;">
-                      PLUS 2 · 행동재무학 진단실 둘러보기 →
-                    </a>
-                  </td>
-                </tr>
-              </table>
-
-              <!-- PLUS 3: 선행학습 & 60초 릴스 -->
-              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color: #FFFFFF; border: 1px solid #E5E7EB; border-left: 4px solid #EA580C; margin-bottom: 10px;">
-                <tr>
-                  <td style="padding: 18px 16px;">
-                    <div style="margin-bottom: 8px;">
-                      <span style="display: inline-block; background-color: #EA580C; color: #FFFFFF; font-size: 11px; font-weight: 800; padding: 3px 8px; margin-right: 6px;">PLUS 3</span>
-                      <span style="display: inline-block; background-color: #FFF7ED; color: #9A3412; border: 1px solid #FDBA74; font-size: 11px; font-weight: 700; padding: 2px 8px;">선행학습 · 60초 릴스</span>
-                    </div>
-                    <h3 style="font-size: 15px; font-weight: 800; color: #1F1F1F; margin: 0 0 8px 0; line-height: 1.4;">
-                      매일 저녁 7시 60초 릴스 &amp; 50일 선행학습으로 가볍게 시작하세요
-                    </h3>
-                    <p style="font-size: 13.5px; color: #4B5563; line-height: 1.65; margin: 0 0 14px 0;">
-                      글과 표가 아직 낯설다면 퇴근길 인스타그램 60초 릴스와 사이트 내 <strong>선행학습(/learning)</strong> 코너를 함께 보세요. 시장 흐름과 ETF 원리를 부담 없이 익히실 수 있습니다.
+                      자산관리 기초부터 절세·리밸런싱까지 50일 코스로 부담 없이 익히시고, 퇴근길 인스타그램 60초 릴스(월~금·일, 토요일 휴식)도 함께 보세요.
                     </p>
                     <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
                       <tr>
                         <td style="padding-bottom: 8px;">
                           <a href="https://yourpb.vercel.app/learning" target="_blank" class="mobile-btn" style="display: inline-block; background-color: #1F1F1F; color: #FFFFFF; font-size: 12.5px; font-weight: 700; text-decoration: none; padding: 10px 16px;">
-                            PLUS 3 · 선행학습 바로가기 →
+                            PLUS 1 · 선행학습실 바로가기 →
                           </a>
                         </td>
                       </tr>
@@ -267,6 +246,48 @@ export function buildWelcomeEmailHtml(memberName?: string | null): string {
                         </td>
                       </tr>
                     </table>
+                  </td>
+                </tr>
+              </table>
+
+              <!-- PLUS 2: 행동 편향 진단 -->
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color: #FFFFFF; border: 1px solid #E5E7EB; margin-bottom: 14px;">
+                <tr>
+                  <td style="padding: 18px 16px;">
+                    <div style="margin-bottom: 8px;">
+                      <span style="display: inline-block; background-color: #1F1F1F; color: #FFFFFF; font-size: 11px; font-weight: 800; padding: 3px 8px; margin-right: 6px;">PLUS 2</span>
+                      <span style="display: inline-block; background-color: #F9F8F6; color: #1F1F1F; border: 1px solid #D1D5DB; font-size: 11px; font-weight: 700; padding: 2px 8px;">심리 점검 · 19대 편향</span>
+                    </div>
+                    <h3 style="font-size: 15px; font-weight: 800; color: #1F1F1F; margin: 0 0 8px 0; line-height: 1.4;">
+                      내 투자 심리와 무의식 실수 원인을 1분 만에 점검하세요
+                    </h3>
+                    <p style="font-size: 13.5px; color: #4B5563; line-height: 1.65; margin: 0 0 14px 0;">
+                      매수 전 CFA 기반 행동재무학 진단실(19대 투자 편향)로 흔들리는 심리와 뇌동매매를 미리 예방합니다.
+                    </p>
+                    <a href="https://yourpb.vercel.app/diagnosis" target="_blank" class="mobile-btn" style="display: inline-block; background-color: #1F1F1F; color: #FFFFFF; font-size: 12.5px; font-weight: 700; text-decoration: none; padding: 10px 16px;">
+                      PLUS 2 · 1분 편향 진단하기 →
+                    </a>
+                  </td>
+                </tr>
+              </table>
+
+              <!-- PLUS 3: ETF 투자 시뮬레이터 -->
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color: #FFFFFF; border: 1px solid #E5E7EB; border-left: 4px solid #EA580C; margin-bottom: 10px;">
+                <tr>
+                  <td style="padding: 18px 16px;">
+                    <div style="margin-bottom: 8px;">
+                      <span style="display: inline-block; background-color: #EA580C; color: #FFFFFF; font-size: 11px; font-weight: 800; padding: 3px 8px; margin-right: 6px;">PLUS 3</span>
+                      <span style="display: inline-block; background-color: #FFF7ED; color: #9A3412; border: 1px solid #FDBA74; font-size: 11px; font-weight: 700; padding: 2px 8px;">실전 연습 · 시뮬레이터</span>
+                    </div>
+                    <h3 style="font-size: 15px; font-weight: 800; color: #1F1F1F; margin: 0 0 8px 0; line-height: 1.4;">
+                      36종 ETF · 매크로 · 월별 핵심 뉴스로 실전 매매 타이밍을 훈련하세요
+                    </h3>
+                    <p style="font-size: 13.5px; color: #4B5563; line-height: 1.65; margin: 0 0 14px 0;">
+                      실제 2022~2026년 매크로 신호·월별 핵심 뉴스·5/20주 시그널을 보며 25/50/100% 분할 매매와 블라인드 도전을 연습하실 수 있습니다.
+                    </p>
+                    <a href="https://yourpb.vercel.app/simulator" target="_blank" class="mobile-btn" style="display: inline-block; background-color: #EA580C; color: #FFFFFF; font-size: 12.5px; font-weight: 700; text-decoration: none; padding: 10px 16px;">
+                      PLUS 3 · ETF 투자 시뮬레이터 실행하기 →
+                    </a>
                   </td>
                 </tr>
               </table>
