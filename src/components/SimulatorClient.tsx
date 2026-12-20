@@ -72,7 +72,6 @@ interface TradeRecord {
 }
 
 const INITIAL_CAPITAL_KRW = 10_000_000;
-const START_YEAR_OPTIONS = [2021, 2022, 2023, 2024, 2025];
 const SPEED_OPTIONS: { label: string; ms: number }[] = [
   { label: '0.5x (2초)', ms: 2000 },
   { label: '1x (1초)', ms: 1000 },
@@ -157,6 +156,18 @@ export default function SimulatorClient() {
     () => ALL_SIMULATOR_ETFS.find((i) => i.ticker === selectedTicker) ?? ALL_SIMULATOR_ETFS[0],
     [selectedTicker]
   );
+
+  // 데이터에 실제 존재하는 연도 목록에서 시작 연도 버튼을 동적 생성 (2020 백필 및 2027+ 자동 확장)
+  const availableStartYears = useMemo(() => {
+    const years = Array.from(
+      new Set(
+        bars
+          .map((b) => Number(b.date.slice(0, 4)))
+          .filter((y) => Number.isFinite(y) && y >= 2000)
+      )
+    ).sort((a, b) => a - b);
+    return years.length > 0 ? years : [2021, 2022, 2023, 2024, 2025, 2026];
+  }, [bars]);
 
   // 데이터 로드
   const loadTickerData = useCallback(async (ticker: string) => {
@@ -444,7 +455,11 @@ export default function SimulatorClient() {
 
   const handleRandomBlind = () => {
     const randEtf = ALL_SIMULATOR_ETFS[Math.floor(Math.random() * ALL_SIMULATOR_ETFS.length)];
-    const randYear = START_YEAR_OPTIONS[Math.floor(Math.random() * (START_YEAR_OPTIONS.length - 1))];
+    const candidateYears =
+      availableStartYears.length > 1
+        ? availableStartYears.slice(0, -1)
+        : availableStartYears;
+    const randYear = candidateYears[Math.floor(Math.random() * candidateYears.length)];
     setIsBlindMode(true);
     setSelectedCat(randEtf.category);
     setStartYear(randYear);
@@ -581,7 +596,7 @@ export default function SimulatorClient() {
             <span className="text-xs font-bold text-gray-500 whitespace-nowrap mr-1">
               시작 연도:
             </span>
-            {START_YEAR_OPTIONS.map((yr) => (
+            {availableStartYears.map((yr) => (
               <button
                 key={yr}
                 type="button"
