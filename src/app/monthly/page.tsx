@@ -369,33 +369,64 @@ export default async function MonthlyBriefPage() {
                 </div>
               </div>
 
-              {/* 포트폴리오 핵심 설계 원칙 콜아웃 박스 */}
-              <div className="p-5 print:p-3 bg-box-bg border border-[#000000] rounded-none space-y-3 print:space-y-1.5">
-                <div className="flex items-center gap-2 text-sm print:text-[11px] font-extrabold text-gray-900">
-                  <Shield className="w-4 h-4 print:w-3.5 print:h-3.5 text-black shrink-0" />
-                  <h3>당신의 피비 3단 방패 자산배분 설계 원칙</h3>
-                </div>
-                <div className="grid grid-cols-1 sm:grid-cols-3 print:grid-cols-3 gap-3 print:gap-2 text-xs print:text-[9.5px] text-gray-800">
-                  <div className="p-3 print:p-1.5 bg-white border border-gray-300 space-y-1 print:space-y-0.5">
-                    <strong className="block text-black font-extrabold">1. 핵심 자산 (MAGS 20%)</strong>
-                    <p className="text-gray-600 print:text-gray-700 leading-snug">
-                      글로벌 시장을 주도하는 메가캡 성장주를 편입하여 장기 자산 증식 동력을 확보합니다.
-                    </p>
+              {/* 포트폴리오 핵심 설계 원칙 콜아웃 박스 (PB_MODEL_PORTFOLIO 자동 연동) */}
+              {(() => {
+                const formatShieldSummary = (rows: typeof PB_MODEL_PORTFOLIO) => {
+                  const active = rows.filter((r) => r.pct > 0);
+                  if (active.length === 0) return '편입 없음 0%';
+                  return active.map((r) => `${r.ticker || r.type} ${r.pct}%`).join(' + ');
+                };
+
+                const coreRows = PB_MODEL_PORTFOLIO.filter((r) => r.type.startsWith('시장'));
+                const satelliteRows = PB_MODEL_PORTFOLIO.filter(
+                  (r) => r.type.startsWith('섹터') || r.type.startsWith('테마')
+                );
+                const safeRows = PB_MODEL_PORTFOLIO.filter(
+                  (r) =>
+                    r.type.startsWith('채권') ||
+                    r.type.startsWith('대체') ||
+                    r.type.startsWith('현금')
+                );
+
+                const shields = [
+                  {
+                    title: `1. 핵심 자산 (${formatShieldSummary(coreRows)})`,
+                    desc: '글로벌 및 국내 대표 시장 지수 ETF를 중심으로 포트폴리오의 장기 성장 기반을 구축합니다.',
+                  },
+                  {
+                    title: `2. 위성 자산 (${formatShieldSummary(satelliteRows)})`,
+                    desc: '매크로 국면과 산업 사이클에 따라 유망 섹터·테마 ETF의 비중을 탄력적으로 조절합니다.',
+                  },
+                  {
+                    title: `3. 안전 자산 (${formatShieldSummary(safeRows)})`,
+                    desc: '채권·대체 헤지 자산과 현금 유동성 버퍼로 시장 변동성과 하방 위험에 선제 대응합니다.',
+                  },
+                ];
+
+                return (
+                  <div className="p-5 print:p-3 bg-box-bg border border-[#000000] rounded-none space-y-3 print:space-y-1.5">
+                    <div className="flex items-center gap-2 text-sm print:text-[11px] font-extrabold text-gray-900">
+                      <Shield className="w-4 h-4 print:w-3.5 print:h-3.5 text-black shrink-0" />
+                      <h3>당신의 피비 3단 방패 자산배분 설계 원칙</h3>
+                    </div>
+                    <div className="grid grid-cols-1 sm:grid-cols-3 print:grid-cols-3 gap-3 print:gap-2 text-xs print:text-[9.5px] text-gray-800">
+                      {shields.map((item) => (
+                        <div
+                          key={item.title}
+                          className="p-3 print:p-1.5 bg-white border border-gray-300 space-y-1 print:space-y-0.5"
+                        >
+                          <strong className="block text-black font-extrabold break-keep">
+                            {item.title}
+                          </strong>
+                          <p className="text-gray-600 print:text-gray-700 leading-snug break-keep">
+                            {item.desc}
+                          </p>
+                        </div>
+                      ))}
+                    </div>
                   </div>
-                  <div className="p-3 print:p-1.5 bg-white border border-gray-300 space-y-1 print:space-y-0.5">
-                    <strong className="block text-black font-extrabold">2. 위성 자산 (XLE 50%)</strong>
-                    <p className="text-gray-600 print:text-gray-700 leading-snug">
-                      실물 매크로 국면과 원자재 강세 사이클의 직접 수혜 섹터에 과감히 비중을 확대합니다.
-                    </p>
-                  </div>
-                  <div className="p-3 print:p-1.5 bg-white border border-gray-300 space-y-1 print:space-y-0.5">
-                    <strong className="block text-black font-extrabold">3. 안전 자산 (UVXY 20% + 현금 10%)</strong>
-                    <p className="text-gray-600 print:text-gray-700 leading-snug">
-                      VIX 레버리지 헤지와 유동성 버퍼로 돌발 금융 충격 시 하방 위험을 선제 방어합니다.
-                    </p>
-                  </div>
-                </div>
-              </div>
+                );
+              })()}
 
             </div>
 
