@@ -2,6 +2,7 @@ import React from 'react';
 import { getSessionUser } from '@/app/actions/auth';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
+import { SITE_CONFIG } from '@/config/site';
 
 export default async function PrivacyPage() {
   const user = await getSessionUser();
@@ -67,8 +68,8 @@ export default async function PrivacyPage() {
                 <p>회사는 회원의 개인정보를 보호하고 관련 불만을 처리하기 위하여 아래와 같이 개인정보보호책임자를 지정하고 있습니다.</p>
                 <ul className="list-disc pl-5 space-y-0.5 mt-1">
                   <li><strong>개인정보보호책임자:</strong> 홍정웅 (대표)</li>
-                  <li><strong>연락처:</strong> 070-4507-4460</li>
-                  <li><strong>이메일:</strong> jwhong70@gmail.com</li>
+                  <li><strong>연락처:</strong> {SITE_CONFIG.phone}</li>
+                  <li><strong>이메일:</strong> {SITE_CONFIG.email}</li>
                 </ul>
               </div>
             </section>

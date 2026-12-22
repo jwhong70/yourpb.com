@@ -12,7 +12,7 @@ export interface LearningEpisode {
   dialogueSummary: {
     manager: string; // 처제 한과장
     director: string; // 아내 한실장
-    hong: string; // 수석 피비 홍선생
+    hong: string; // 당신의 피비 홍선생
   };
   prescription: string; // 홍선생의 원포인트 처방
   keyPoints: string[];

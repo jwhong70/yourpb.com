@@ -1,6 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
+import { SITE_CONFIG } from '@/config/site';
 
 export default function Footer() {
   return (
@@ -54,9 +55,9 @@ export default function Footer() {
             <span><strong>개인정보보호책임자:</strong> 홍정웅</span>
           </p>
           <p className="flex flex-wrap gap-x-3 gap-y-1 justify-center md:justify-start">
-            <span><strong>고객센터:</strong> <a href="tel:070-4507-4460" className="hover:underline">070-4507-4460</a></span>
+            <span><strong>고객센터:</strong> <a href={`tel:${SITE_CONFIG.phone}`} className="hover:underline">{SITE_CONFIG.phone}</a></span>
             <span className="hidden md:inline text-black/20">|</span>
-            <span><strong>이메일:</strong> jwhong70@gmail.com</span>
+            <span><strong>이메일:</strong> {SITE_CONFIG.email}</span>
           </p>
         </div>
       </div>

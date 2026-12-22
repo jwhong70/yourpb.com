@@ -3,6 +3,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { Lock, Sparkles, CheckCircle2, ArrowRight, Mail } from 'lucide-react';
+import { SITE_CONFIG } from '@/config/site';
 
 interface PremiumPaywallProps {
   isLoggedIn?: boolean;
@@ -114,7 +115,7 @@ export default function PremiumPaywall({ isLoggedIn = false, returnUrl = '/' }: 
       {/* 푸터 안내 */}
       <p className="text-white/30 text-xs mt-8 flex items-center justify-center gap-1.5">
         <Mail className="w-3.5 h-3.5" />
-        문의 및 지원: support@yourpb.com (이메일을 통한 수동 승인 후 가입 가능)
+        문의 및 지원: {SITE_CONFIG.email} (이메일을 통한 수동 승인 후 가입 가능)
       </p>
     </div>
   );

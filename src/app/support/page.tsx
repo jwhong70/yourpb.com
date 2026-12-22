@@ -4,6 +4,7 @@ import { Phone, Mail, Clock, ArrowLeft, Headphones } from 'lucide-react';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { getSessionUser } from '@/app/actions/auth';
+import { SITE_CONFIG } from '@/config/site';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
@@ -54,7 +55,7 @@ export default async function SupportPage() {
                 
                 {/* 1. 전화 문의 */}
                 <a
-                  href="tel:070-4507-4460"
+                  href={`tel:${SITE_CONFIG.phone}`}
                   className="group block p-6 bg-white/5 hover:bg-white/10 border border-white/10 transition-all text-left cursor-pointer"
                 >
                   <div className="flex items-center gap-3 mb-3">
@@ -65,7 +66,7 @@ export default async function SupportPage() {
                   </div>
                   <div className="space-y-1">
                     <span className="text-lg font-black text-white block group-hover:text-[#EA580C] transition-colors">
-                      070-4507-4460
+                      {SITE_CONFIG.phone}
                     </span>
                     <span className="text-xs text-white/40 block">클릭 시 즉시 통화 연결</span>
                   </div>
@@ -73,7 +74,7 @@ export default async function SupportPage() {
 
                 {/* 2. 이메일 문의 */}
                 <a
-                  href="mailto:jwhong70@gmail.com"
+                  href={`mailto:${SITE_CONFIG.email}`}
                   className="group block p-6 bg-white/5 hover:bg-white/10 border border-white/10 transition-all text-left cursor-pointer"
                 >
                   <div className="flex items-center gap-3 mb-3">
@@ -84,7 +85,7 @@ export default async function SupportPage() {
                   </div>
                   <div className="space-y-1">
                     <span className="text-base font-black text-white block group-hover:text-[#EA580C] transition-colors break-all">
-                      jwhong70@gmail.com
+                      {SITE_CONFIG.email}
                     </span>
                     <span className="text-xs text-white/40 block">제휴 및 일반 서면 피드백</span>
                   </div>

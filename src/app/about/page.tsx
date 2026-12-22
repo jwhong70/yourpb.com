@@ -4,6 +4,7 @@ import Image from 'next/image';
 import { getSessionUser } from '@/app/actions/auth';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
+import { SITE_CONFIG } from '@/config/site';
 
 export const metadata = {
   title: '당신의 피비, 홍선생 프로필 - 당신의 피비',
@@ -223,7 +224,7 @@ export default async function AboutPage() {
 
               {/* 이메일 카드 */}
               <a
-                href="mailto:jwhong70@gmail.com"
+                href={`mailto:${SITE_CONFIG.email}`}
                 className="flex flex-col items-center justify-center p-6 bg-brand hover:bg-brand-hover rounded-none text-center transition-all hover:shadow-lg group cursor-pointer text-white"
               >
                 <div className="text-white mb-4 group-hover:scale-110 transition-transform">
@@ -231,14 +232,14 @@ export default async function AboutPage() {
                 </div>
                 <span className="text-sm text-white font-extrabold tracking-wider uppercase mb-1">E-mail</span>
                 <strong className="text-base text-white font-sans transition-colors break-all">
-                  jwhong70@gmail.com
+                  {SITE_CONFIG.email}
                 </strong>
                 <span className="text-sm text-white/85 font-semibold mt-2">클릭하여 메일 발송하기 &rarr;</span>
               </a>
 
               {/* 전화 문의 카드 */}
               <a
-                href="tel:070-4507-4460"
+                href={`tel:${SITE_CONFIG.phone}`}
                 className="flex flex-col items-center justify-center p-6 bg-brand hover:bg-brand-hover rounded-none text-center transition-all hover:shadow-lg group cursor-pointer text-white"
               >
                 <div className="text-white mb-4 group-hover:scale-110 transition-transform">
@@ -246,14 +247,14 @@ export default async function AboutPage() {
                 </div>
                 <span className="text-sm text-white font-extrabold tracking-wider uppercase mb-1">Phone</span>
                 <strong className="text-base text-white font-sans transition-colors break-all">
-                  070-4507-4460
+                  {SITE_CONFIG.phone}
                 </strong>
                 <span className="text-sm text-white/85 font-semibold mt-2">클릭하여 전화 걸기 &rarr;</span>
               </a>
 
               {/* 인스타그램 카드 */}
               <a
-                href="https://www.instagram.com/yourpb_hong/"
+                href={SITE_CONFIG.instagramUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex flex-col items-center justify-center p-6 bg-brand hover:bg-brand-hover rounded-none text-center transition-all hover:shadow-lg group cursor-pointer text-white"

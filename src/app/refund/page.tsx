@@ -2,6 +2,7 @@ import React from 'react';
 import { getSessionUser } from '@/app/actions/auth';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
+import { SITE_CONFIG } from '@/config/site';
 
 export default async function RefundPage() {
   const user = await getSessionUser();
@@ -59,7 +60,7 @@ export default async function RefundPage() {
               </h2>
               <div className="text-sm leading-relaxed text-gray-700 space-y-2 pl-4">
                 <p>
-                  고객센터(유선 연락처: 070-4507-4460 또는 이메일: jwhong70@gmail.com)로 주문 정보 및 회원 계정 정보를 전달하여 환불을 신청합니다.
+                  고객센터(유선 연락처: {SITE_CONFIG.phone} 또는 이메일: {SITE_CONFIG.email})로 주문 정보 및 회원 계정 정보를 전달하여 환불을 신청합니다.
                 </p>
                 <p>
                   환불 요건 충족 여부를 확인한 후 결제 취소를 진행하며, 승인 완료 후 3~5영업일 이내에 기존 결제 수단(신용카드, 간편결제 등)을 통해 대금이 환불 처리됩니다.

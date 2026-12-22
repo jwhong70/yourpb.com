@@ -1,4 +1,5 @@
 import nodemailer from 'nodemailer';
+import { SITE_CONFIG } from '@/config/site';
 
 export interface SendWelcomeEmailParams {
   to: string;
@@ -378,8 +379,8 @@ export function buildWelcomeEmailHtml(memberName?: string | null): string {
             <td style="background-color: #F9F8F6; padding: 18px 22px; border-top: 1px solid #E5E7EB; text-align: left;">
               <p style="font-size: 11.5px; color: #4B5563; line-height: 1.65; margin: 0 0 8px 0;">
                 <strong>당신의 피비</strong> | 글로벌 ETF 자산배분 플랫폼<br/>
-                웹사이트: <a href="https://yourpb.vercel.app" style="color: #9A3412; text-decoration: underline;">https://yourpb.vercel.app</a><br/>
-                고객센터: 070-4507-4460 &nbsp;|&nbsp; 이메일: jwhong70@gmail.com
+                웹사이트: <a href="${SITE_CONFIG.siteUrl}" style="color: #9A3412; text-decoration: underline;">${SITE_CONFIG.siteUrl}</a><br/>
+                고객센터: ${SITE_CONFIG.phone} &nbsp;|&nbsp; 이메일: ${SITE_CONFIG.email}
               </p>
               <p style="font-size: 10.5px; color: #6B7280; line-height: 1.55; margin: 0;">
                 본 메일은 당신의 피비 신규 회원가입 안내를 위해 발송되었습니다. 본 메일에 포함된 정보는 투자 판단의 참고 자료이며, 최종 투자 결정과 책임은 투자자 본인에게 있습니다.

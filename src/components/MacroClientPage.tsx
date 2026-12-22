@@ -459,7 +459,7 @@ export default function MacroClientPage({ data, brief, isLoggedIn = false }: Cli
         )}
       </div>
 
-      {/* 🌲 2. [2026년 11월호 피비 총평] 불릿/좌우배치 제거 & 완전 1열(Full-Width) 수직 스택 아코디언 */}
+      {/* 🌲 2. [최신 월간호 피비 총평] 불릿/좌우배치 제거 & 완전 1열(Full-Width) 수직 스택 아코디언 */}
       {brief && (
         <div className="ui-card-accent p-5 sm:p-7 text-gray-900 space-y-4">
           {/* 1행: 헤더 (좌우 분할 제거, 완전 1열 수직 스택) */}

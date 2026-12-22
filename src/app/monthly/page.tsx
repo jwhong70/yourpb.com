@@ -20,6 +20,7 @@ import { getSessionUser } from '@/app/actions/auth';
 import { supabase as publicSupabase } from '@/lib/supabase';
 import { PB_MODEL_PORTFOLIO } from '@/config/portfolio';
 import { getMonthlyBrief } from '@/lib/monthly-brief';
+import { SITE_CONFIG } from '@/config/site';
 
 export async function generateMetadata(): Promise<Metadata> {
   const brief = getMonthlyBrief();
@@ -442,11 +443,11 @@ export default async function MonthlyBriefPage() {
 
                 {/* 2행: 웹사이트, 문의처, 고객센터 번호 */}
                 <div className="flex items-center gap-2 text-[10px] font-semibold text-gray-700">
-                  <span>웹사이트: https://yourpb.vercel.app</span>
+                  <span>웹사이트: {SITE_CONFIG.siteUrl}</span>
                   <span className="text-gray-300 font-normal">|</span>
-                  <span>문의: jwhong70@gmail.com</span>
+                  <span>문의: {SITE_CONFIG.email}</span>
                   <span className="text-gray-300 font-normal">|</span>
-                  <span>고객센터: 070-4507-4460</span>
+                  <span>고객센터: {SITE_CONFIG.phone}</span>
                 </div>
 
                 {/* 면책 조항 및 페이지 번호 */}
