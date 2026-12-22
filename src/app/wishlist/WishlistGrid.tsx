@@ -2,7 +2,6 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
 import { HeartOff, LogIn } from 'lucide-react';
 import WishlistButton from '@/components/WishlistButton';
 
@@ -20,13 +19,8 @@ interface WishlistGridProps {
 }
 
 export default function WishlistGrid({ wishlist, isLoggedIn }: WishlistGridProps) {
-  const [imageErrors, setImageErrors] = useState<Record<string, boolean>>({});
   const scrollRef = React.useRef<HTMLDivElement>(null);
   const [activeIndex, setActiveIndex] = useState(0);
-
-  const handleImageError = (ticker: string) => {
-    setImageErrors((prev) => ({ ...prev, [ticker]: true }));
-  };
 
   // 모바일 가로 스크롤 시 활성 인덱스 계산
   const handleScroll = () => {
@@ -40,16 +34,20 @@ export default function WishlistGrid({ wishlist, isLoggedIn }: WishlistGridProps
     }
   };
 
-  const getGradientClass = (category: string) => {
+  const getCategoryAccentClass = (category: string) => {
     switch (category) {
       case '시장':
-        return 'from-blue-primary/40 to-sky-primary/20 border-blue-primary/30';
+        return 'bg-blue-primary';
       case '섹터':
-        return 'from-red-accent/40 to-coral/20 border-red-accent/30';
+        return 'bg-red-accent';
       case '테마':
-        return 'from-brand-surface to-orange-100/50 border-brand-light';
+        return 'bg-brand';
+      case '채권':
+        return 'bg-green-accent';
+      case '대체':
+        return 'bg-navy';
       default:
-        return 'from-[#EA580C]/40 to-silver/20 border-[#EA580C]/30';
+        return 'bg-brand';
     }
   };
 
@@ -102,79 +100,55 @@ export default function WishlistGrid({ wishlist, isLoggedIn }: WishlistGridProps
       </div>
 
       {/* 모바일 560px 이하 flex-nowrap 스냅 레이아웃, 초과 시 grid 레이아웃 분기 */}
-      <div 
+      <div
         ref={scrollRef}
         onScroll={handleScroll}
-        className="flex flex-nowrap overflow-x-auto min-[561px]:grid min-[561px]:grid-cols-3 lg:grid-cols-6 gap-6 snap-x snap-mandatory scroll-smooth pb-4 scrollbar-none"
+        className="flex flex-nowrap overflow-x-auto min-[561px]:grid min-[561px]:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-4 max-[560px]:gap-3 snap-x snap-mandatory scroll-smooth pb-4 scrollbar-none"
       >
         {wishlist.map((etf) => {
-          const isError = imageErrors[etf.ticker];
-          const storageUrl = `https://vypehsjeufupmrpgcsbd.supabase.co/storage/v1/object/public/upload/poster-etf/${etf.ticker.toUpperCase()}.png`;
-
           return (
             <div
               key={etf.ticker}
-              className="cv-card w-[calc(50%-12px)] shrink-0 min-[561px]:w-auto snap-start group flex flex-col bg-white border border-black/10 rounded-none shadow-xs hover:-translate-y-1 hover:border-brand/50 hover:shadow-lg transition-all duration-200"
+              className="cv-card w-[calc(50%-6px)] shrink-0 min-[561px]:w-auto snap-start group flex flex-col justify-between bg-white border border-black/10 rounded-none shadow-xs hover:-translate-y-0.5 hover:border-brand/60 hover:shadow-md transition-all duration-200"
             >
-              <Link href={`/etf/${etf.ticker}`} className="block relative aspect-2/3 w-full overflow-hidden bg-navy/60">
-                {/* poster 상단 테두리 위에 이름 표시 */}
-                <div className="absolute top-0 left-0 right-0 z-10 px-3 py-1.5 bg-linear-to-b from-black/80 to-transparent">
-                  <span className="text-xs font-bold text-silver truncate block">
-                    {etf.ticker}
+              {/* 상단 카테고리 포인트 라인 */}
+              <div className={`h-1 w-full ${getCategoryAccentClass(etf.category)}`} />
+
+              <Link
+                href={`/etf/${etf.ticker}`}
+                className="p-3.5 flex flex-col gap-2 grow group-hover:text-brand-dark transition-colors"
+              >
+                <div className="flex items-center justify-between gap-1.5 min-h-[20px]">
+                  <span className="text-[11px] font-bold text-gray-600 bg-canvas border border-black/10 px-1.5 py-0.5 whitespace-nowrap">
+                    {etf.category}
                   </span>
+                  {etf.leverage && (
+                    <span className="text-[10px] font-bold text-white bg-red-accent px-1.5 py-0.5 whitespace-nowrap">
+                      {etf.leverage}
+                    </span>
+                  )}
                 </div>
 
-                {!isError ? (
-                  <Image
-                    src={storageUrl}
-                    alt={`${etf.ticker} Poster`}
-                    fill
-                    sizes="(max-width: 768px) 50vw, 25vw"
-                    className="object-cover group-hover:scale-105 transition-transform duration-300"
-                    onError={() => handleImageError(etf.ticker)}
-                  />
-                ) : (
-                  /* Fallback 글래스모피즘 플레이스홀더 */
-                  <div className={`w-full h-full bg-linear-to-br ${getGradientClass(etf.category)} flex flex-col items-center justify-center p-4 text-center border-b`}>
-                    <span className="text-2xl font-extrabold tracking-wider text-white/20 select-none uppercase mb-2">
-                      {etf.category}
-                    </span>
-                    <span className="text-base font-bold text-white tracking-wide truncate max-w-full">
-                      {etf.ticker}
-                    </span>
-                    <span className="text-xs text-white/50 truncate max-w-full mt-1">
-                      {etf.name}
-                    </span>
-                    {etf.leverage && (
-                      <span className="text-[10px] font-bold text-white bg-red-accent/80 border border-red-500/20 px-1.5 py-0.5 rounded mt-2">
-                        {etf.leverage}
-                      </span>
-                    )}
-                  </div>
-                )}
+                <div className="space-y-1">
+                  <span className="text-base font-extrabold text-body-dark tracking-tight block font-mono leading-none">
+                    {etf.ticker}
+                  </span>
+                  <h3 className="text-sm font-semibold text-gray-800 line-clamp-2 leading-snug break-keep min-h-[2.6em]">
+                    {etf.name}
+                  </h3>
+                </div>
               </Link>
 
               {/* 하단 정보 영역 */}
-              <div className="p-3 flex flex-col justify-between grow gap-2 bg-white">
-                <Link href={`/etf/${etf.ticker}`} className="block group-hover:text-brand-dark transition-colors">
-                  <span className="text-sm font-bold text-gray-900 tracking-wide block mb-0.5 font-mono">
-                    {etf.ticker}
-                  </span>
-                  <h3 className="text-base font-semibold line-clamp-2 leading-snug break-keep">
-                    {etf.name}
-                  </h3>
-                </Link>
-
-                <div className="flex items-center justify-between border-t border-black/10 pt-2 mt-auto">
-                  <span className="text-sm text-gray-600 font-medium">
-                    {etf.category}
-                  </span>
-                  <WishlistButton
-                    ticker={etf.ticker}
-                    initialIsWished={true} // 이 그리드는 모두 찜한 ETF들만 보여줌
-                    isLoggedIn={isLoggedIn}
-                  />
-                </div>
+              <div className="px-3.5 py-2.5 flex items-center justify-between gap-2 border-t border-black/10 bg-canvas/50">
+                <span className="text-xs text-gray-500 font-medium truncate">
+                  {etf.report || etf.category}
+                </span>
+                <WishlistButton
+                  ticker={etf.ticker}
+                  initialIsWished={true} // 이 그리드는 모두 찜한 ETF들만 보여줌
+                  isLoggedIn={isLoggedIn}
+                />
               </div>
             </div>
           );

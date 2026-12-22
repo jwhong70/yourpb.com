@@ -1,7 +1,6 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import Image from 'next/image';
 import {
   Compass,
   Shield,
@@ -461,50 +460,52 @@ export default async function MonthlyBriefPage() {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
               {featuredEtfs.map((item) => {
-                const storageUrl = `https://vypehsjeufupmrpgcsbd.supabase.co/storage/v1/object/public/upload/poster-etf/${item.ticker}.png`;
+                const accentClass =
+                  item.category === '시장'
+                    ? 'bg-blue-primary'
+                    : item.category === '섹터'
+                    ? 'bg-red-accent'
+                    : item.category === '채권'
+                    ? 'bg-green-accent'
+                    : item.category === '대체'
+                    ? 'bg-navy'
+                    : 'bg-brand';
 
                 return (
                   <div
                     key={item.ticker}
-                    className="flex flex-col justify-between bg-white border border-[#000000] rounded-none shadow-xs hover:shadow-xl transition-all group overflow-hidden"
+                    className="flex flex-col justify-between bg-white border border-black rounded-none shadow-xs hover:border-brand hover:shadow-md transition-all group overflow-hidden"
                   >
                     <div>
-                      {/* 포스터 이미지 & 비중 뱃지 */}
-                      <Link
-                        href={`/etf/${item.ticker}?from=monthly`}
-                        className="block relative aspect-2/3 w-full bg-navy/60 overflow-hidden"
-                      >
-                        <div className="absolute top-2 left-2 z-10 flex items-center gap-1.5">
-                          <span className="px-2 py-0.5 text-xs font-extrabold bg-black text-white">
-                            {item.type} {item.pct}%
-                          </span>
-                        </div>
-                        <Image
-                          src={storageUrl}
-                          alt={`${item.ticker} 포스터`}
-                          fill
-                          sizes="(max-width: 768px) 100vw, 33vw"
-                          className="object-cover group-hover:scale-105 transition-transform duration-300"
-                        />
-                      </Link>
+                      {/* 상단 카테고리 포인트 라인 */}
+                      <div className={`h-1.5 w-full ${accentClass}`} />
 
                       {/* 정보 영역 */}
-                      <div className="p-4 space-y-3">
-                        <div>
-                          <div className="flex items-center justify-between text-xs font-bold text-gray-500 mb-1">
-                            <span>{item.category}</span>
+                      <div className="p-5 space-y-4">
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="px-2 py-0.5 text-xs font-extrabold bg-dark-surface text-white whitespace-nowrap">
+                            {item.type} {item.pct}%
+                          </span>
+                          <div className="flex items-center gap-1.5">
+                            <span className="text-xs font-bold text-gray-600 bg-canvas border border-black/10 px-1.5 py-0.5 whitespace-nowrap">
+                              {item.category}
+                            </span>
                             {item.leverage && (
-                              <span className="text-[10px] px-1 bg-red-accent/80 text-white font-bold">
+                              <span className="text-[10px] px-1.5 py-0.5 bg-red-accent text-white font-bold whitespace-nowrap">
                                 {item.leverage}
                               </span>
                             )}
                           </div>
-                          <Link href={`/etf/${item.ticker}?from=monthly`}>
-                            <h3 className="text-base font-extrabold group-hover:text-blue-primary transition-colors line-clamp-1">
-                              {item.name} ({item.ticker})
-                            </h3>
-                          </Link>
                         </div>
+
+                        <Link href={`/etf/${item.ticker}?from=monthly`} className="block space-y-1">
+                          <span className="text-xl font-black font-mono tracking-tight text-body-dark group-hover:text-brand-dark transition-colors block">
+                            {item.ticker}
+                          </span>
+                          <h3 className="text-sm font-bold text-gray-800 leading-snug break-keep line-clamp-2 min-h-[2.6em]">
+                            {item.name}
+                          </h3>
+                        </Link>
 
                         {/* 최근 수익률 지표 */}
                         <div className="grid grid-cols-2 gap-2 p-2.5 bg-box-bg text-xs border border-gray-200">
