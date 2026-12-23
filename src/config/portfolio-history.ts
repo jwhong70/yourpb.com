@@ -19,6 +19,32 @@ export interface RebalancingHistoryItem {
 
 export const PB_PORTFOLIO_HISTORY: RebalancingHistoryItem[] = [
   {
+    id: 'rebalance-20261223',
+    date: '2026.12.23',
+    title: '변동성 확대 대비 UVXY 비중 추가 확대 및 신규 성장 모멘텀 대응 리밸런싱',
+    summary: '변동성 확대에 대비한 UVXY 비중 추가 확대 후 한국 및 반도체, AI 전력 인프라 신규 편입으로 주도 성장 모멘텀을 강화하기 위해 보유 현금 10%를 추가 투입하여 대체자산(UVXY) 비중을 기존 40%에서 50%로 확대했습니다.',
+    trades: [
+      {
+        action: '비중확대',
+        ticker: 'UVXY',
+        name: 'ProShares Ultra VIX Short-Term Futures ETF',
+        prevPct: 40,
+        newPct: 50,
+        country: '미국 상장 ETF',
+      },
+      {
+        action: '비중축소',
+        ticker: '',
+        name: '현금 자산 (KRW/USD)',
+        prevPct: 60,
+        newPct: 50,
+        country: '현금',
+      },
+    ],
+    previousPortfolio: '[ 대체(UVXY):40, 현금:60 ]',
+    newPortfolio: '[ 대체(UVXY):50, 현금:50 ]',
+  },
+  {
     id: 'rebalance-20261216',
     date: '2026.12.16',
     title: 'XLE 전량 차익실현 및 신규 주도주 편입 대비 현금 60% 확보 리밸런싱',
