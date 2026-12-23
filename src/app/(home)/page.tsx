@@ -1,22 +1,11 @@
 import React from 'react';
 import Link from 'next/link';
-import { unstable_cache } from 'next/cache';
 import dynamic from 'next/dynamic';
 import { ArrowRight, Layers } from 'lucide-react';
-import { supabase as publicSupabase } from '@/lib/supabase';
 import PortfolioPieChart from '@/components/PortfolioPieChart';
 import HomeQuickGuide from '@/components/HomeQuickGuide';
 import { PB_MODEL_PORTFOLIO } from '@/config/portfolio';
 import { getMonthlyBrief } from '@/lib/monthly-brief';
-
-const PortfolioCalculator = dynamic(() => import('@/components/PortfolioCalculator'), {
-  loading: () => (
-    <div className="p-6 bg-white border border-black/10 shadow-xs animate-pulse">
-      <div className="h-6 w-48 bg-black/10 mb-4" />
-      <div className="h-10 bg-black/5" />
-    </div>
-  ),
-});
 
 const PortfolioHistoryTimeline = dynamic(() => import('@/components/PortfolioHistoryTimeline'), {
   loading: () => (
@@ -27,43 +16,8 @@ const PortfolioHistoryTimeline = dynamic(() => import('@/components/PortfolioHis
   ),
 });
 
-const getCachedPortfolioPrices = unstable_cache(
-  async (tickers: string[]) => {
-    if (!tickers || tickers.length === 0) return {};
-    const priceMap: Record<string, { close: number; date: string }> = {};
-
-    await Promise.all(
-      tickers.map(async (ticker) => {
-        const { data } = await publicSupabase
-          .from('etf_prices')
-          .select('ticker, date, close')
-          .eq('ticker', ticker)
-          .order('date', { ascending: false })
-          .limit(1)
-          .maybeSingle();
-
-        if (data) {
-          priceMap[data.ticker] = {
-            close: Number(data.close) || 0,
-            date: data.date ? String(data.date) : '',
-          };
-        }
-      })
-    );
-
-    return priceMap;
-  },
-  ['home-portfolio-prices-cache-v2'],
-  { revalidate: 3600, tags: ['home-page'] }
-);
-
 export default async function Home() {
   const portfolioData = PB_MODEL_PORTFOLIO;
-  const modelPortfolioTickers = portfolioData
-    .map(item => item.ticker)
-    .filter(Boolean);
-
-  const portfolioPrices = await getCachedPortfolioPrices(modelPortfolioTickers);
 
   // 월간 브리프 데이터 로드 (monthly-brief.md 연동)
   const brief = getMonthlyBrief();
@@ -202,14 +156,6 @@ export default async function Home() {
 
         </div>
         
-        {/* 2-1. 당신의 피비 모델 포트폴리오 1초 배분 계산기 */}
-        <div className="pt-2">
-          <PortfolioCalculator
-            portfolioData={portfolioData}
-            prices={portfolioPrices}
-          />
-        </div>
-
         {/* 포트폴리오 리밸런싱 및 매매 집행 히스토리 타임라인 */}
         <div className="pt-2">
           <PortfolioHistoryTimeline />
