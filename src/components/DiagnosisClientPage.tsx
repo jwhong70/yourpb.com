@@ -1017,112 +1017,163 @@ export default function DiagnosisClientPage({ initialUser }: DiagnosisClientPage
       )}
 
       {/* ============================================================ */}
-      {/* 6. [PRINT ONLY] 고해상도 A4 PDF 인쇄 전용 레이아웃 */}
+      {/* 6. [PRINT ONLY] 브로셔 디자인 통일 고해상도 A4 PDF 인쇄 전용 레이아웃 */}
       {/* ============================================================ */}
-      <div className="hidden print:block text-black bg-white max-w-[210mm] mx-auto font-sans leading-normal">
+      <div className="hidden print:block text-[#111111] bg-white max-w-[210mm] mx-auto font-sans leading-normal">
         {/* 인쇄 1페이지: 표지 및 19개 종합 진단 현황표 */}
         <div className="space-y-3">
-          {/* 리포트 상단 헤더 */}
-          <div className="border-b-2 border-black pb-2 flex items-end justify-between">
-            <div>
-              <div className="text-[10px] font-bold tracking-widest text-gray-600 uppercase">
-                당신의 피비 행동재무학 컨설팅 리포트
-              </div>
-              <h1 className="text-xl font-black pt-0.5">
-                투자 행동 편향 정밀 진단 및 행동 교정 처방전
-              </h1>
-            </div>
-            <div className="text-right text-[10px] text-gray-600 space-y-0.5">
-              <div>발행일자: {new Date().toLocaleDateString('ko-KR')}</div>
-              <div>고객명: <strong>{initialUser?.name || '고객'}</strong> 님</div>
-            </div>
+          {/* 상단 기관용 블랙 마스트헤드 바 */}
+          <div className="bg-[#111111] px-4 py-1.5 flex items-center justify-between">
+            <span className="text-[9px] font-extrabold tracking-[0.14em] text-[#EA580C] uppercase">
+              BEHAVIORAL FINANCE CONSULTING REPORT
+            </span>
+            <span className="text-[9px] font-bold text-white/80 tracking-wide">
+              https://yourpb.vercel.app
+            </span>
           </div>
 
-          {/* 인트로 총평 박스 */}
-          <div className="p-2.5 bg-gray-50 border border-gray-300 space-y-1 text-[11px] leading-relaxed">
-            <div className="font-bold text-xs text-black">
-              📌 투자 행동 편향 정밀 진단 종합 총평
-            </div>
-            <p className="text-gray-700">
-              본 보고서는 고객님의 무의식적 투자 심리 및 인지적 오류를 교정하기 위해 작성된 맞춤형 컨설팅 처방전입니다.
-              진단 결과, 총 19개 핵심 편향 중 <strong>{totalBiasedCount}개</strong>의 심리 편향에 주의가 필요한 것으로 분석되었습니다.
+          {/* 리포트 타이틀 & 오렌지 구분선 */}
+          <div className="border-b-2 border-[#EA580C] pb-2.5 space-y-0.5">
+            <h1 className="text-[22px] font-black tracking-tight text-[#111111] leading-tight">
+              당신의 피비
+            </h1>
+            <p className="text-[12px] font-extrabold text-[#EA580C] leading-snug">
+              투자 행동 편향 정밀 진단 및 행동 교정 처방전
+            </p>
+            <p className="text-[9.5px] font-medium text-[#374151]">
+              CFA Level III 기반 19대 투자 심리 편향 정량 진단 및 맞춤 교정 리포트
             </p>
           </div>
 
-          {/* 19개 편향 매트릭스 표 (현황표 소제목 생략) */}
-          <table className="w-full text-[9px] border-collapse border-y border-gray-300">
-            <thead>
-              <tr className="bg-gray-100 text-gray-800">
-                <th className="border-y border-gray-300 py-1 px-1.5 text-center w-8">No</th>
-                <th className="border-y border-gray-300 py-1 px-1.5 text-left">편향 명칭</th>
-                <th className="border-y border-gray-300 py-1 px-1.5 text-center w-16">구분</th>
-                <th className="border-y border-gray-300 py-1 px-1.5 text-center w-20">진단 결과</th>
-              </tr>
-            </thead>
-            <tbody>
-              {evaluatedQuestions.map((q) => (
-                <tr key={q.id} className={q.isBiased ? 'bg-red-50/60' : ''}>
-                  <td className="border-y border-gray-300 py-0.5 px-1 text-center font-bold">{q.id}</td>
-                  <td className="border-y border-gray-300 py-0.5 px-1.5 font-medium">{q.name} ({q.englishName})</td>
-                  <td className="border-y border-gray-300 py-0.5 px-1 text-center text-gray-600">{q.categoryLabel}</td>
-                  <td className="border-y border-gray-300 py-0.5 px-1 text-center font-bold">
-                    {q.isBiased ? (
-                      <span className="text-red-600">⚠️ 주의 판정</span>
-                    ) : (
-                      <span className="text-emerald-700">✅ 정상</span>
-                    )}
-                  </td>
+          {/* 메타데이터 스트립 */}
+          <div className="bg-[#F9FAFB] border border-[#E5E7EB] px-3 py-1.5 flex items-center justify-between text-[9.5px] text-[#374151]">
+            <div className="flex items-center gap-2">
+              <span>공식 웹사이트: <strong className="text-[#111111]">https://yourpb.vercel.app</strong></span>
+              <span className="text-[#D1D5DB]">|</span>
+              <span>발행일자: <strong className="text-[#111111]">{new Date().toLocaleDateString('ko-KR')}</strong></span>
+            </div>
+            <div className="flex items-center gap-2">
+              <span>고객명: <strong className="text-[#111111]">{initialUser?.name || '고객'} 님</strong></span>
+              <span className="text-[#D1D5DB]">|</span>
+              <span>주의 편향: <strong className="text-[#9A3412]">{totalBiasedCount}개 / 19개</strong></span>
+            </div>
+          </div>
+
+          {/* 총평 콜아웃 박스 */}
+          <div className="bg-[#FFF7ED] border border-[#E5E7EB] border-l-4 border-l-[#EA580C] px-3.5 py-2.5 space-y-1">
+            <div className="text-[10.5px] font-extrabold text-[#9A3412] tracking-wide uppercase">
+              EXECUTIVE SUMMARY (종합 진단 총평)
+            </div>
+            <p className="text-[10px] text-[#222222] leading-relaxed">
+              본 리포트는 고객님의 무의식적 투자 심리 및 인지적 오류를 정량 진단하고 교정하기 위해 발행된 맞춤형 처방전입니다.
+              진단 결과, 총 19개 핵심 편향 중 <strong className="text-[#9A3412]">{totalBiasedCount}개</strong>의 심리 편향에 집중 관리가 필요한 것으로 분석되었습니다.
+            </p>
+          </div>
+
+          {/* 19개 편향 매트릭스 표 */}
+          <div className="space-y-1">
+            <div className="border-b border-[#111111] pb-1 text-[10.5px] font-extrabold text-[#111111]">
+              19대 행동재무학 편향 진단 결과표
+            </div>
+            <table className="w-full text-[9px] border-collapse border border-[#E5E7EB]">
+              <thead>
+                <tr className="bg-[#111111] text-white">
+                  <th className="py-1.5 px-1.5 text-center w-9 font-bold">No</th>
+                  <th className="py-1.5 px-2 text-left font-bold">편향 명칭</th>
+                  <th className="py-1.5 px-1.5 text-center w-20 font-bold">구분</th>
+                  <th className="py-1.5 px-1.5 text-center w-20 font-bold">진단 결과</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {evaluatedQuestions.map((q, idx) => (
+                  <tr
+                    key={q.id}
+                    className={
+                      q.isBiased
+                        ? 'bg-[#FFF7ED]'
+                        : idx % 2 === 1
+                        ? 'bg-[#F9FAFB]'
+                        : 'bg-white'
+                    }
+                  >
+                    <td className="border-b border-[#E5E7EB] py-1 px-1.5 text-center font-bold text-[#374151]">{q.id}</td>
+                    <td className="border-b border-[#E5E7EB] py-1 px-2 font-medium text-[#111111]">
+                      {q.name} <span className="text-[#6B7280]">({q.englishName})</span>
+                    </td>
+                    <td className="border-b border-[#E5E7EB] py-1 px-1.5 text-center text-[#374151]">{q.categoryLabel}</td>
+                    <td className="border-b border-[#E5E7EB] py-1 px-1.5 text-center font-bold">
+                      {q.isBiased ? (
+                        <span className="text-[#9A3412]">주의 판정</span>
+                      ) : (
+                        <span className="text-[#374151]">정상</span>
+                      )}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
 
           {/* 1페이지 하단 푸터 */}
-          <div className="border-t border-gray-300 pt-2 mt-2 flex items-center justify-between text-[9px] text-gray-500">
-            <span>당신의 피비 글로벌 리서치 & 행동재무학 컨설팅 센터</span>
-            <span>Page 1 / 2</span>
+          <div className="border-t border-[#E5E7EB] pt-2 mt-2 flex items-center justify-between text-[8.5px] text-[#6B7280]">
+            <span>당신의 피비 (https://yourpb.vercel.app)  |  행동재무학 정밀 진단실</span>
+            <span className="font-bold text-[#374151]">Page 1 / 2</span>
           </div>
         </div>
 
         {/* 인쇄 2페이지: 취약 편향별 맞춤 실천 솔루션 */}
-        <div className="space-y-3 pt-6 break-before-page">
-          <div className="border-b-2 border-black pb-2">
-            <h2 className="text-lg font-black">
+        <div className="space-y-3 pt-4 break-before-page">
+          <div className="bg-[#111111] px-4 py-1.5 flex items-center justify-between">
+            <span className="text-[9px] font-extrabold tracking-[0.14em] text-[#EA580C] uppercase">
+              ACTION PLANS &amp; BEHAVIORAL PRESCRIPTION
+            </span>
+            <span className="text-[9px] font-bold text-white/80">
+              {initialUser?.name || '고객'} 님 맞춤 처방전
+            </span>
+          </div>
+
+          <div className="border-b-2 border-[#EA580C] pb-2">
+            <h2 className="text-[17px] font-black text-[#111111]">
               취약 행동 편향 집중 처방 강령 (Action Plans)
             </h2>
-            <p className="text-[10px] text-gray-600 pt-0.5">
-              아래 항목들은 고객님의 장기 복리 수익률을 훼손할 수 있는 핵심 심리 약점입니다. 매매 실행 전 반드시 상기하십시오.
+            <p className="text-[9.5px] text-[#374151] pt-0.5">
+              아래 항목들은 고객님의 장기 복리 수익률을 훼손할 수 있는 핵심 심리 약점입니다. 매매 실행 전 반드시 점검하십시오.
             </p>
           </div>
 
           {biasedList.length === 0 ? (
-            <div className="p-8 border border-gray-300 text-center space-y-2">
-              <div className="text-sm font-bold text-emerald-800">우수한 심리 통제력 유지 중</div>
-              <p className="text-xs text-gray-600">
+            <div className="p-8 bg-[#FFF7ED] border border-[#E5E7EB] border-l-4 border-l-[#EA580C] text-center space-y-2">
+              <div className="text-sm font-extrabold text-[#9A3412]">우수한 심리 통제력 유지 중</div>
+              <p className="text-xs text-[#374151]">
                 주의 판정을 받은 편향이 없습니다. 현재의 룰 기반 분산투자 원칙을 꾸준히 고수하십시오.
               </p>
             </div>
           ) : (
             <div className="space-y-2.5">
               {biasedList.map((q) => (
-                <div key={q.id} className="p-2.5 border border-gray-300 bg-gray-50/50 space-y-1 break-inside-avoid">
-                  <div className="flex items-center justify-between border-b border-gray-200 pb-1">
-                    <span className="font-black text-xs text-black">
-                      #{q.id}. {q.name} ({q.categoryLabel})
+                <div
+                  key={q.id}
+                  className="p-3 border border-[#E5E7EB] border-l-4 border-l-[#EA580C] bg-[#F9FAFB] space-y-1.5 break-inside-avoid"
+                >
+                  <div className="flex items-center justify-between border-b border-[#E5E7EB] pb-1">
+                    <span className="font-extrabold text-[11px] text-[#111111]">
+                      #{q.id}. {q.name} <span className="text-[#6B7280] font-semibold">({q.categoryLabel})</span>
                     </span>
-                    <span className="text-[10px] text-red-600 font-bold">⚠️ 집중 관리</span>
+                    <span className="text-[9px] bg-[#FFF7ED] text-[#9A3412] border border-[#EA580C]/40 px-1.5 py-0.5 font-bold">
+                      집중 관리
+                    </span>
                   </div>
-                  <p className="text-[10px] text-gray-700 leading-snug">
-                    <strong>본질:</strong> {q.concept.definition}
+                  <p className="text-[9.5px] text-[#374151] leading-snug">
+                    <strong className="text-[#111111]">본질:</strong> {q.concept.definition}
                   </p>
                   <div className="space-y-0.5 pt-0.5">
-                    <div className="text-[9.5px] font-bold text-black uppercase">
-                      🛡️ 실천 극복 행동 체크리스트:
+                    <div className="text-[9px] font-extrabold text-[#9A3412] uppercase tracking-wide">
+                      실천 극복 행동 체크리스트
                     </div>
-                    <div className="grid grid-cols-1 gap-0.5 text-[9.5px] text-gray-800 pl-2">
+                    <div className="grid grid-cols-1 gap-0.5 text-[9.5px] text-[#222222] pl-1">
                       {q.actionPlans.map((plan, i) => (
-                        <div key={i} className="flex items-start gap-1">
-                          <span className="text-emerald-700 font-bold shrink-0">✓</span>
+                        <div key={i} className="flex items-start gap-1.5">
+                          <span className="text-[#EA580C] font-bold shrink-0">•</span>
                           <span>{plan}</span>
                         </div>
                       ))}
@@ -1133,10 +1184,15 @@ export default function DiagnosisClientPage({ initialUser }: DiagnosisClientPage
             </div>
           )}
 
+          {/* 하단 면책 공고 */}
+          <div className="p-2.5 bg-[#F9FAFB] border border-[#E5E7EB] text-[8px] text-[#6B7280] leading-relaxed">
+            <strong className="text-[#374151]">[면책 공고 및 저작권 안내]</strong> 본 처방전은 투자 심리 학습 및 리스크 관리 참고 자료이며, 특정 유가증권의 매수·매도를 권유하거나 원금 및 수익률을 보장하지 않습니다. Copyright © 2026 당신의 피비. All Rights Reserved.
+          </div>
+
           {/* 2페이지 하단 푸터 */}
-          <div className="border-t border-gray-300 pt-2 mt-3 flex items-center justify-between text-[9px] text-gray-500">
+          <div className="border-t border-[#E5E7EB] pt-2 mt-2 flex items-center justify-between text-[8.5px] text-[#6B7280]">
             <span>당신의 피비 (https://yourpb.vercel.app)  |  CONFIDENTIAL &amp; PROPRIETARY</span>
-            <span>Page 2 / 2</span>
+            <span className="font-bold text-[#374151]">Page 2 / 2</span>
           </div>
         </div>
       </div>

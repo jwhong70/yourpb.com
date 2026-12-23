@@ -184,97 +184,116 @@ export default async function MonthlyBriefPage() {
           <div className="print-page-1 space-y-8 print:space-y-0">
             <div>
               {/* 1. 상단 타이틀 배너 & 호수 */}
-              <header className="space-y-6 text-left pt-2 print:pt-0 print:space-y-3">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#000000] pb-4 print:pb-2">
+              <header className="space-y-6 text-left pt-2 print:pt-0 print:space-y-2.5">
+                {/* 인쇄 전용 기관용 블랙 마스트헤드 바 (브로셔 디자인 통일) */}
+                <div className="hidden print:flex bg-[#111111] px-4 py-1.5 items-center justify-between">
+                  <span className="text-[9px] font-extrabold tracking-[0.14em] text-[#EA580C] uppercase">
+                    MONTHLY ASSET ALLOCATION BRIEF
+                  </span>
+                  <span className="text-[9px] font-bold text-white/80">
+                    https://yourpb.vercel.app
+                  </span>
+                </div>
+
+                {/* 웹 전용 헤더 바 */}
+                <div className="flex print:hidden flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#000000] pb-4">
                   <div className="flex items-center gap-2">
-                    <span className="inline-flex items-center gap-1.5 text-xs print:text-[11px] font-black uppercase tracking-widest px-3 py-1 print:px-2.5 print:py-1 bg-[#000000] text-white shrink-0">
+                    <span className="inline-flex items-center gap-1.5 text-xs font-black uppercase tracking-widest px-3 py-1 bg-[#111111] text-white shrink-0">
                       <Compass className="w-3.5 h-3.5 text-[#EA580C]" />
                       월간 자산배분 브리프
                     </span>
                   </div>
                   <div className="flex flex-wrap items-center justify-between sm:justify-end gap-3 shrink-0">
-                    <div className="flex items-center gap-2 text-xs print:text-[11px] font-bold text-gray-700 print:text-black whitespace-nowrap">
+                    <div className="flex items-center gap-2 text-xs font-bold text-gray-700 whitespace-nowrap">
                       <Calendar className="w-3.5 h-3.5 text-black shrink-0" />
                       <span>발행일: {brief.published_date}</span>
-                      <span className="text-gray-300 print:text-gray-400">|</span>
+                      <span className="text-gray-300">|</span>
                       <span className="text-black font-extrabold">{brief.edition}</span>
                     </div>
                     <PrintButton />
                   </div>
                 </div>
 
-                <div className="space-y-2 print:space-y-1">
-                  <h1 className="ui-section-heading w-full text-xl sm:text-2xl print:text-2xl font-extrabold tracking-tight leading-tight select-none">
+                <div className="space-y-2 print:space-y-0.5 print:border-b-2 print:border-[#EA580C] print:pb-2">
+                  <h1 className="ui-section-heading w-full text-xl sm:text-2xl print:text-[22px] print:font-black font-extrabold tracking-tight leading-tight select-none print:text-[#111111]">
                     {brief.title}
                   </h1>
-                  <p className="text-sm sm:text-base print:text-xs font-bold text-gray-500 print:text-gray-700">
-                    {brief.edition} 정기 프라이빗 자산관리 나침반
+                  <p className="text-sm sm:text-base print:text-[11px] font-bold text-gray-500 print:text-[#EA580C]">
+                    {brief.edition} 정기 자산배분 전략 및 글로벌 거시경제 나침반
                   </p>
                 </div>
 
+                {/* 인쇄 전용 메타데이터 스트립 */}
+                <div className="hidden print:flex items-center justify-between bg-[#F9FAFB] border border-[#E5E7EB] px-3 py-1.5 text-[9.5px] text-[#374151]">
+                  <span>공식 웹사이트: <strong className="text-[#111111]">https://yourpb.vercel.app</strong></span>
+                  <span>발행 호수: <strong className="text-[#111111]">{brief.edition}</strong></span>
+                  <span>발행일: <strong className="text-[#111111]">{brief.published_date}</strong></span>
+                </div>
+
                 {/* 핵심 헤드라인 콜아웃 박스 */}
-                <div className="p-5 sm:p-6 print:p-3.5 bg-box-bg border border-t-[#000000] border-b-[#000000] border-l-white border-r-white shadow-xs space-y-2 print:space-y-1">
-                  <span className="text-[11px] print:text-[10px] font-extrabold text-gray-400 print:text-gray-600 uppercase tracking-wider block">
+                <div className="p-5 sm:p-6 print:p-3 bg-box-bg print:bg-[#FFF7ED] border border-t-[#000000] border-b-[#000000] border-l-white border-r-white print:border-[#E5E7EB] print:border-l-4 print:border-l-[#EA580C] shadow-xs print:shadow-none space-y-2 print:space-y-1">
+                  <span className="text-[11px] print:text-[9.5px] font-extrabold text-gray-400 print:text-[#9A3412] uppercase tracking-wider block">
                     한줄 시장 테마
                   </span>
-                  <p className="text-base sm:text-lg print:text-sm font-black text-gray-900 leading-snug">
+                  <p className="text-base sm:text-lg print:text-[12.5px] font-black text-gray-900 print:text-[#111111] leading-snug">
                     &ldquo;{brief.headline}&rdquo;
                   </p>
                 </div>
               </header>
 
-              {/* 2. 섹션 1: 월간 금융시장 시황 총평 (4단 프레임워크 - 한줄 테마 박스와 충분한 여백 확보) */}
-              <section className="space-y-6 print:space-y-3 mt-8 sm:mt-10 print:mt-4">
-                <div className="ui-section-heading flex items-center gap-2.5">
-                  <span className="w-6 h-6 print:w-5 print:h-5 rounded-full bg-black text-white text-xs print:text-[10px] font-bold flex items-center justify-center">
+              {/* 2. 섹션 1: 월간 금융시장 시황 총평 (4단 프레임워크) */}
+              <section className="space-y-6 print:space-y-2.5 mt-8 sm:mt-10 print:mt-4">
+                <div className="ui-section-heading flex items-center gap-2.5 print:border-b print:border-[#111111] print:pb-1">
+                  <span className="w-6 h-6 print:w-5 print:h-5 rounded-full bg-black text-white text-xs print:text-[10px] font-bold flex items-center justify-center print:hidden">
                     1
                   </span>
-                  <h2 className="text-lg sm:text-xl print:text-base font-extrabold tracking-tight">
+                  <h2 className="text-lg sm:text-xl print:text-[13px] print:text-[#111111] font-extrabold tracking-tight">
+                    <span className="hidden print:inline text-[#EA580C] mr-1.5">01</span>
                     월간 금융시장 시황 총평
                   </h2>
                 </div>
 
-                <div className="space-y-4 print:space-y-2.5">
+                <div className="space-y-4 print:space-y-2">
                   {/* 1) 매크로 경기 & 물가 */}
-                  <article className="p-5 print:p-3 bg-white border border-[#000000] rounded-none shadow-xs space-y-2 print:space-y-1">
-                    <div className="flex items-center gap-2 text-sm print:text-[11.5px] font-extrabold text-gray-900">
-                      <span className="w-2 h-2 rounded-full bg-blue-primary" />
-                      <h3>글로벌 매크로 & 경기/물가 사이클 진단</h3>
+                  <article className="p-5 print:p-3 bg-white border border-[#000000] print:border-[#E5E7EB] rounded-none shadow-xs print:shadow-none space-y-2 print:space-y-1">
+                    <div className="flex items-center gap-2 text-sm print:text-[11px] font-extrabold text-[#111111]">
+                      <span className="w-2 h-2 rounded-full bg-blue-primary print:hidden" />
+                      <h3>글로벌 매크로 &amp; 경기/물가 사이클 진단</h3>
                     </div>
-                    <p className="text-sm sm:text-base print:text-[10.5px] text-gray-700 print:text-black leading-relaxed print:leading-[1.6] font-normal whitespace-pre-line pl-4 print:pl-2.5 border-l-2 border-blue-primary/30">
+                    <p className="text-sm sm:text-base print:text-[10px] text-gray-700 print:text-[#374151] leading-relaxed print:leading-[1.58] font-normal whitespace-pre-line pl-4 print:pl-2.5 border-l-2 border-blue-primary/30 print:border-[#E5E7EB]">
                       {brief.sections.macro}
                     </p>
                   </article>
 
                   {/* 2) 금리 & 유동성 리스크 */}
-                  <article className="p-5 print:p-3 bg-white border border-[#000000] rounded-none shadow-xs space-y-2 print:space-y-1">
-                    <div className="flex items-center gap-2 text-sm print:text-[11.5px] font-extrabold text-gray-900">
-                      <span className="w-2 h-2 rounded-full bg-[#EA580C]" />
+                  <article className="p-5 print:p-3 bg-white border border-[#000000] print:border-[#E5E7EB] rounded-none shadow-xs print:shadow-none space-y-2 print:space-y-1">
+                    <div className="flex items-center gap-2 text-sm print:text-[11px] font-extrabold text-[#111111]">
+                      <span className="w-2 h-2 rounded-full bg-[#EA580C] print:hidden" />
                       <h3>금리·유동성 및 금융시장 리스크 지형</h3>
                     </div>
-                    <p className="text-sm sm:text-base print:text-[10.5px] text-gray-700 print:text-black leading-relaxed print:leading-[1.6] font-normal whitespace-pre-line">
+                    <p className="text-sm sm:text-base print:text-[10px] text-gray-700 print:text-[#374151] leading-relaxed print:leading-[1.58] font-normal whitespace-pre-line print:pl-2.5 print:border-l-2 print:border-[#EA580C]/40">
                       {brief.sections.liquidity}
                     </p>
                   </article>
 
                   {/* 3) 자산군 및 주식 모멘텀 */}
-                  <article className="p-5 print:p-3 bg-white border border-[#000000] rounded-none shadow-xs space-y-2 print:space-y-1">
-                    <div className="flex items-center gap-2 text-sm print:text-[11.5px] font-extrabold text-gray-900">
-                      <span className="w-2 h-2 rounded-full bg-coral" />
+                  <article className="p-5 print:p-3 bg-white border border-[#000000] print:border-[#E5E7EB] rounded-none shadow-xs print:shadow-none space-y-2 print:space-y-1">
+                    <div className="flex items-center gap-2 text-sm print:text-[11px] font-extrabold text-[#111111]">
+                      <span className="w-2 h-2 rounded-full bg-coral print:hidden" />
                       <h3>자산군 및 주식·섹터·테마 모멘텀</h3>
                     </div>
-                    <p className="text-sm sm:text-base print:text-[10.5px] text-gray-700 print:text-black leading-relaxed print:leading-[1.6] font-normal whitespace-pre-line pl-4 print:pl-2.5 border-l-2 border-coral/30">
+                    <p className="text-sm sm:text-base print:text-[10px] text-gray-700 print:text-[#374151] leading-relaxed print:leading-[1.58] font-normal whitespace-pre-line pl-4 print:pl-2.5 border-l-2 border-coral/30 print:border-[#E5E7EB]">
                       {brief.sections.momentum}
                     </p>
                   </article>
 
                   {/* 4) 이달의 자산배분 전략 총평 */}
-                  <article className="p-5 print:p-3 bg-box-bg print:bg-gray-50 border border-[#000000] rounded-none shadow-xs space-y-2 print:space-y-1">
-                    <div className="flex items-center gap-2 text-sm print:text-[11.5px] font-extrabold text-gray-900">
-                      <span className="w-2 h-2 rounded-full bg-green-accent" />
+                  <article className="p-5 print:p-3 bg-box-bg print:bg-[#FFF7ED] border border-[#000000] print:border-[#E5E7EB] print:border-l-4 print:border-l-[#EA580C] rounded-none shadow-xs print:shadow-none space-y-2 print:space-y-1">
+                    <div className="flex items-center gap-2 text-sm print:text-[11px] font-extrabold text-[#111111] print:text-[#9A3412]">
+                      <span className="w-2 h-2 rounded-full bg-green-accent print:hidden" />
                       <h3>이달의 당신의 피비 자산배분 전략 총평</h3>
                     </div>
-                    <p className="text-sm sm:text-base print:text-[10.5px] text-gray-900 font-semibold leading-relaxed print:leading-[1.6] whitespace-pre-line pl-4 print:pl-2.5 border-l-2 border-green-accent">
+                    <p className="text-sm sm:text-base print:text-[10px] text-gray-900 print:text-[#111111] font-semibold leading-relaxed print:leading-[1.58] whitespace-pre-line pl-4 print:pl-0 border-l-2 border-green-accent print:border-0">
                       {brief.sections.strategy}
                     </p>
                   </article>
@@ -283,40 +302,41 @@ export default async function MonthlyBriefPage() {
             </div>
 
             {/* 1페이지 하단 인쇄 푸터 */}
-            <div className="hidden print:flex items-center justify-between pt-2 border-t border-gray-300 text-[9px] text-gray-500">
-              <span>당신의 피비 | 월간 자산배분 브리프 - {brief.edition}</span>
-              <span>1 / 2 페이지</span>
+            <div className="hidden print:flex items-center justify-between pt-2 border-t border-[#E5E7EB] text-[8.5px] text-[#6B7280]">
+              <span>당신의 피비 (https://yourpb.vercel.app)  |  월간 자산배분 브리프 - {brief.edition}</span>
+              <span className="font-bold text-[#374151]">Page 1 / 2</span>
             </div>
           </div>
 
           {/* ============================================================ */}
           {/* [PAGE 2] 2섹션: 당신의 피비 추천 포트폴리오 (A4 2장째 꽉 채움) */}
           {/* ============================================================ */}
-          <div className="print-page-2 space-y-8 print:space-y-0 print:pt-2">
+          <div className="print-page-2 space-y-8 print:space-y-0 print:pt-0">
             <div className="space-y-6 print:space-y-4">
               
-              {/* 2페이지 상단 헤더 */}
-              <div className="hidden print:flex items-center justify-between border-b border-[#000000] pb-2">
-                <span className="text-xs font-black uppercase tracking-widest text-black">
-                  당신의 피비 포트폴리오 전략 | {brief.edition}
+              {/* 2페이지 상단 기관용 블랙 마스트헤드 바 */}
+              <div className="hidden print:flex bg-[#111111] px-4 py-1.5 items-center justify-between">
+                <span className="text-[9px] font-extrabold tracking-[0.14em] text-[#EA580C] uppercase">
+                  MODEL PORTFOLIO ALLOCATION | {brief.edition}
                 </span>
-                <span className="text-[10px] font-bold text-gray-600">
+                <span className="text-[9px] font-bold text-white/80">
                   {brief.published_date} 기준
                 </span>
               </div>
 
               {/* 섹션 2 타이틀 */}
-              <div className="ui-section-heading flex items-center gap-2.5">
-                <span className="w-6 h-6 print:w-5 print:h-5 rounded-full bg-black text-white text-xs print:text-[10px] font-bold flex items-center justify-center">
+              <div className="ui-section-heading flex items-center gap-2.5 print:border-b-2 print:border-[#EA580C] print:pb-1.5">
+                <span className="w-6 h-6 print:w-5 print:h-5 rounded-full bg-black text-white text-xs print:text-[10px] font-bold flex items-center justify-center print:hidden">
                   2
                 </span>
-                <h2 className="text-lg sm:text-xl print:text-base font-extrabold tracking-tight">
+                <h2 className="text-lg sm:text-xl print:text-[16px] print:font-black print:text-[#111111] font-extrabold tracking-tight">
+                  <span className="hidden print:inline text-[#EA580C] mr-1.5">02</span>
                   당신의 피비 추천 포트폴리오 비중
                 </h2>
               </div>
 
               {/* 포트폴리오 메인 대시보드 (차트 + 비중 표) - 웹 및 인쇄 모두 좌측 차트, 우측 비중 카드 배치 */}
-              <div className="grid grid-cols-1 md:grid-cols-12 print:grid-cols-12 gap-6 print:gap-4 items-center p-6 print:p-3 bg-white border border-[#000000] rounded-none shadow-xs">
+              <div className="grid grid-cols-1 md:grid-cols-12 print:grid-cols-12 gap-6 print:gap-4 items-center p-6 print:p-3.5 bg-white border border-[#000000] print:border-[#E5E7EB] rounded-none shadow-xs print:shadow-none">
                 {/* 원형 차트 (좌측 5컬럼) */}
                 <div className="col-span-1 md:col-span-5 print:col-span-5 flex items-center justify-center p-2 print:p-0">
                   <PortfolioPieChart data={PB_MODEL_PORTFOLIO} />
@@ -329,7 +349,7 @@ export default async function MonthlyBriefPage() {
                     return (
                       <div
                         key={row.type}
-                        className={`flex flex-col sm:flex-row print:flex-row sm:items-center print:items-center justify-between p-3.5 print:p-1.5 bg-white border border-[#000000] rounded-none gap-2 sm:gap-3 print:gap-1.5 transition-all duration-200 ${
+                        className={`flex flex-col sm:flex-row print:flex-row sm:items-center print:items-center justify-between p-3.5 print:p-1.5 bg-white border border-[#000000] print:border-[#E5E7EB] rounded-none gap-2 sm:gap-3 print:gap-1.5 transition-all duration-200 ${
                           isZero ? 'opacity-30 bg-gray-50' : 'hover:bg-gray-50'
                         }`}
                       >
@@ -405,21 +425,21 @@ export default async function MonthlyBriefPage() {
                 ];
 
                 return (
-                  <div className="p-5 print:p-3 bg-box-bg border border-[#000000] rounded-none space-y-3 print:space-y-1.5">
-                    <div className="flex items-center gap-2 text-sm print:text-[11px] font-extrabold text-gray-900">
-                      <Shield className="w-4 h-4 print:w-3.5 print:h-3.5 text-black shrink-0" />
+                  <div className="p-5 print:p-3 bg-box-bg print:bg-[#FFF7ED] border border-[#000000] print:border-[#E5E7EB] print:border-l-4 print:border-l-[#EA580C] rounded-none space-y-3 print:space-y-1.5">
+                    <div className="flex items-center gap-2 text-sm print:text-[11px] font-extrabold text-gray-900 print:text-[#9A3412]">
+                      <Shield className="w-4 h-4 print:w-3.5 print:h-3.5 text-black print:text-[#EA580C] shrink-0" />
                       <h3>당신의 피비 3단 방패 자산배분 설계 원칙</h3>
                     </div>
                     <div className="grid grid-cols-1 sm:grid-cols-3 print:grid-cols-3 gap-3 print:gap-2 text-xs print:text-[9.5px] text-gray-800">
                       {shields.map((item) => (
                         <div
                           key={item.title}
-                          className="p-3 print:p-1.5 bg-white border border-gray-300 space-y-1 print:space-y-0.5"
+                          className="p-3 print:p-2 bg-white border border-gray-300 print:border-[#E5E7EB] space-y-1 print:space-y-0.5"
                         >
-                          <strong className="block text-black font-extrabold break-keep">
+                          <strong className="block text-black print:text-[#111111] font-extrabold break-keep">
                             {item.title}
                           </strong>
-                          <p className="text-gray-600 print:text-gray-700 leading-snug break-keep">
+                          <p className="text-gray-600 print:text-[#374151] leading-snug break-keep">
                             {item.desc}
                           </p>
                         </div>
@@ -432,34 +452,34 @@ export default async function MonthlyBriefPage() {
             </div>
 
             {/* 2페이지 하단 공식 리서치 서명 푸터 */}
-            <div className="hidden print:flex items-center justify-between pt-2.5 border-t-2 border-black mt-auto">
-              <div className="flex flex-col gap-1 text-gray-700">
+            <div className="hidden print:flex items-center justify-between pt-2.5 border-t-2 border-[#EA580C] mt-auto">
+              <div className="flex flex-col gap-1 text-[#374151]">
                 {/* 1행: 상호 및 서비스 */}
-                <div className="flex items-center gap-2 font-black text-black text-[11px]">
+                <div className="flex items-center gap-2 font-black text-[#111111] text-[11px]">
                   <span>당신의 피비</span>
-                  <span className="text-gray-300 font-normal">|</span>
-                  <span>글로벌 ETF 자산배분 플랫폼</span>
+                  <span className="text-[#D1D5DB] font-normal">|</span>
+                  <span className="text-[#9A3412]">글로벌 ETF 자산배분 플랫폼</span>
                 </div>
 
                 {/* 2행: 웹사이트, 문의처, 고객센터 번호 */}
-                <div className="flex items-center gap-2 text-[10px] font-semibold text-gray-700">
+                <div className="flex items-center gap-2 text-[9.5px] font-semibold text-[#374151]">
                   <span>웹사이트: {SITE_CONFIG.siteUrl}</span>
-                  <span className="text-gray-300 font-normal">|</span>
+                  <span className="text-[#D1D5DB] font-normal">|</span>
                   <span>문의: {SITE_CONFIG.email}</span>
-                  <span className="text-gray-300 font-normal">|</span>
+                  <span className="text-[#D1D5DB] font-normal">|</span>
                   <span>고객센터: {SITE_CONFIG.phone}</span>
                 </div>
 
                 {/* 면책 조항 및 페이지 번호 */}
-                <div className="flex items-center gap-2 text-[8.5px] text-gray-500 pt-0.5">
+                <div className="flex items-center gap-2 text-[8.5px] text-[#6B7280] pt-0.5">
                   <span>본 자료는 투자 판단을 위한 참고용 브리프이며, 최종 투자 판단과 손익에 대한 책임은 투자자 본인에게 있습니다.</span>
-                  <span className="text-gray-300">|</span>
-                  <span className="font-bold text-gray-700">2 / 2 페이지</span>
+                  <span className="text-[#D1D5DB]">|</span>
+                  <span className="font-bold text-[#374151]">Page 2 / 2</span>
                 </div>
               </div>
 
               {/* 우측 QR 코드 (당신의피비.png 인라인 임베딩) */}
-              <div className="flex flex-col items-center justify-center shrink-0 pl-3 border-l border-gray-300">
+              <div className="flex flex-col items-center justify-center shrink-0 pl-3 border-l border-[#E5E7EB]">
                 <div className="relative w-11 h-11 bg-white p-0.5 border border-gray-400 flex items-center justify-center">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img

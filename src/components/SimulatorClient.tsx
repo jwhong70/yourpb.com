@@ -91,6 +91,31 @@ function formatKrw(num: number): string {
   return `${Math.round(num).toLocaleString('ko-KR')}원`;
 }
 
+function formatManwon(num: number, withSign = false): string {
+  const abs = Math.abs(num);
+  const sign = num < 0 ? '-' : withSign && num > 0 ? '+' : '';
+  if (abs >= 100_000) {
+    return `${sign}${Math.round(abs / 10_000).toLocaleString('ko-KR')}만 원`;
+  }
+  if (abs >= 10_000) {
+    const val = (abs / 10_000).toFixed(1).replace(/\.0$/, '');
+    return `${sign}${val}만 원`;
+  }
+  return `${sign}${Math.round(abs).toLocaleString('ko-KR')}원`;
+}
+
+function formatVsText(diffPct: number): { main: string; sub: string; positive: boolean } {
+  const diffKrw = (INITIAL_CAPITAL_KRW * diffPct) / 100;
+  const positive = diffPct >= 0;
+  const absKrwText = formatManwon(Math.abs(diffKrw));
+  const absPctText = Math.abs(diffPct).toFixed(1);
+  return {
+    main: positive ? `${absKrwText} 더 벌었어요` : `${absKrwText} 덜 벌었어요`,
+    sub: `${positive ? '+' : '-'}${absPctText}%p`,
+    positive,
+  };
+}
+
 function getTrendBadge(spreadPct: number | null): {
   label: string;
   cls: string;
@@ -1348,101 +1373,145 @@ export default function SimulatorClient({ initialTicker = '' }: { initialTicker?
         )}
       </section>
 
-      {/* 종료 성적표 & 행동재무학 편향 피드백 */}
-      {isFinished && (
-        <section className="ui-card border-2 border-brand p-4 space-y-3 min-w-0">
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-            <div className="min-w-0">
-              <h2 className="text-base font-bold text-gray-900 break-keep">
-                시뮬레이션 최종 성적표 — {selectedEtfInfo.ticker} ({selectedEtfInfo.name})
-              </h2>
-              <p className="text-sm text-gray-600 mt-0.5 break-keep">
-                {alphaPct >= 0
-                  ? `단순 보유 대비 +${alphaPct.toFixed(1)}%p 초과 성과를 기록했습니다!`
-                  : `단순 보유 대비 ${alphaPct.toFixed(1)}%p 낮았습니다. 매크로·5/20주 시그널을 다시 점검해 보세요.`}
-              </p>
-            </div>
-            <div className="flex flex-col sm:flex-row gap-2 w-full sm:w-auto shrink-0">
-              <Link
-                href={`/etf/${encodeURIComponent(selectedEtfInfo.ticker)}`}
-                className="w-full sm:w-auto min-h-[44px] ui-btn-primary whitespace-nowrap"
-              >
-                {selectedEtfInfo.ticker} 실전 엑스레이
-              </Link>
-              <Link
-                href="/diagnosis"
-                className="w-full sm:w-auto min-h-[44px] ui-btn-dark whitespace-nowrap"
-              >
-                1분 투자 편향 진단
-              </Link>
-              <button
-                type="button"
-                onClick={() => resetSimulation(bars, startYear)}
-                className="w-full sm:w-auto min-h-[44px] ui-btn-outline whitespace-nowrap"
-              >
-                다시 도전
-              </button>
-            </div>
-          </div>
+      {/* 종료 성적표: 4단계 초보자 친화 리포트 & 행동재무학 한 줄 복기 */}
+      {isFinished && (() => {
+        const profitKrw = totalEquityKrw - INITIAL_CAPITAL_KRW;
+        const holdProfitKrw = (INITIAL_CAPITAL_KRW * buyAndHoldReturnPct) / 100;
+        const mddKrw = (INITIAL_CAPITAL_KRW * maxDrawdownPct) / 100;
+        const holdVs = formatVsText(alphaPct);
+        const kodexVs = kodexReturnPct === null ? null : formatVsText(totalReturnPct - kodexReturnPct);
+        const acwiVs = acwiReturnPct === null ? null : formatVsText(totalReturnPct - acwiReturnPct);
 
-          {/* 벤치마크 4칸 비교: 내 수익률 | 종목 단순 보유 | ACWI (글로벌) | KODEX 200 (국내) */}
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-2 pt-2">
-            <div className="p-3 bg-brand-surface border border-brand/40 text-center">
-              <div className="text-[11px] font-bold text-brand-dark">내 매매 수익률</div>
-              <div className="mt-1 text-lg sm:text-xl font-black tabular-nums text-gray-900">
-                {totalReturnPct >= 0 ? '+' : ''}
-                {totalReturnPct.toFixed(1)}%
+        return (
+          <section className="ui-card border-2 border-brand p-4 sm:p-5 space-y-4 min-w-0">
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-black/10 pb-3">
+              <div className="min-w-0">
+                <h2 className="text-base sm:text-lg font-bold text-gray-900 break-keep">
+                  시뮬레이션 최종 성적표 — {selectedEtfInfo.ticker} ({selectedEtfInfo.name})
+                </h2>
+                <p className="text-xs sm:text-sm text-gray-600 mt-0.5 break-keep">
+                  {holdVs.positive
+                    ? `중간에 사고팔지 않고 계속 들고 있었을 때보다 ${holdVs.main}!`
+                    : `중간에 사고팔지 않고 계속 들고 있었을 때보다 ${holdVs.main}. 아래 복기를 확인해 보세요.`}
+                </p>
               </div>
-            </div>
-            <div className="p-3 bg-[#FAF9F5] border border-black/10 text-center">
-              <div className="text-[11px] font-bold text-gray-600 truncate">
-                {selectedEtfInfo.ticker} 단순 보유
-              </div>
-              <div className="mt-1 text-lg sm:text-xl font-black tabular-nums text-gray-900">
-                {buyAndHoldReturnPct >= 0 ? '+' : ''}
-                {buyAndHoldReturnPct.toFixed(1)}%
-              </div>
-            </div>
-            <div className="p-3 bg-[#FAF9F5] border border-black/10 text-center">
-              <div className="text-[11px] font-bold text-gray-600">ACWI (글로벌)</div>
-              <div className="mt-1 text-lg sm:text-xl font-black tabular-nums text-gray-900">
-                {acwiReturnPct === null
-                  ? '-'
-                  : `${acwiReturnPct >= 0 ? '+' : ''}${acwiReturnPct.toFixed(1)}%`}
-              </div>
-            </div>
-            <div className="p-3 bg-[#FAF9F5] border border-black/10 text-center">
-              <div className="text-[11px] font-bold text-gray-600">KODEX 200 (국내)</div>
-              <div className="mt-1 text-lg sm:text-xl font-black tabular-nums text-gray-900">
-                {kodexReturnPct === null
-                  ? '-'
-                  : `${kodexReturnPct >= 0 ? '+' : ''}${kodexReturnPct.toFixed(1)}%`}
-              </div>
-            </div>
-          </div>
-
-          <div className="pt-3 border-t border-black/10 space-y-2">
-            <h3 className="text-sm font-bold text-gray-900">
-              행동재무학 매매 심리 피드백
-            </h3>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
-              {behaviorInsights.map((item) => (
-                <div
-                  key={item.bias}
-                  className="p-3 bg-[#FAF9F5] border border-black/10 space-y-1"
+              <div className="flex flex-col sm:flex-row gap-2 w-full sm:w-auto shrink-0">
+                <Link
+                  href={`/etf/${encodeURIComponent(selectedEtfInfo.ticker)}`}
+                  className="w-full sm:w-auto min-h-[44px] ui-btn-primary whitespace-nowrap"
                 >
-                  <div className="text-xs font-black text-brand-dark">
-                    {item.bias}
-                  </div>
-                  <p className="text-xs text-gray-700 leading-relaxed break-keep">
-                    {item.detail}
-                  </p>
-                </div>
-              ))}
+                  {selectedEtfInfo.ticker} 실전 엑스레이
+                </Link>
+                <Link
+                  href="/diagnosis"
+                  className="w-full sm:w-auto min-h-[44px] ui-btn-dark whitespace-nowrap"
+                >
+                  1분 투자 편향 진단
+                </Link>
+                <button
+                  type="button"
+                  onClick={() => resetSimulation(bars, startYear)}
+                  className="w-full sm:w-auto min-h-[44px] ui-btn-outline whitespace-nowrap"
+                >
+                  다시 도전
+                </button>
+              </div>
             </div>
-          </div>
-        </section>
-      )}
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+              {/* 1. 내 돈이 얼마 벌고/잃었나? */}
+              <div className="p-4 bg-brand-surface border border-brand/40 space-y-1.5">
+                <div className="text-xs font-bold text-brand-dark">
+                  1. 내 돈이 얼마 벌고/잃었나?
+                </div>
+                <div className="text-sm font-medium text-gray-700 tabular-nums">
+                  {formatManwon(INITIAL_CAPITAL_KRW)} → <span className="font-bold text-gray-900">{formatManwon(totalEquityKrw)}</span>
+                </div>
+                <div className="text-xl sm:text-2xl font-black tabular-nums text-gray-900 break-keep">
+                  {formatManwon(profitKrw, true)}{' '}
+                  <span className={`text-base sm:text-lg font-extrabold ${totalReturnPct >= 0 ? 'text-brand-dark' : 'text-gray-700'}`}>
+                    ({totalReturnPct >= 0 ? '+' : ''}{totalReturnPct.toFixed(1)}%)
+                  </span>
+                </div>
+                <p className="text-xs text-gray-600 tabular-nums break-keep pt-0.5">
+                  중간에 제일 많이 빠졌을 때: {formatManwon(mddKrw)} ({maxDrawdownPct.toFixed(1)}%)
+                </p>
+              </div>
+
+              {/* 2. 남들보다는 더 벌었나? */}
+              <div className="p-4 bg-[#FAF9F5] border border-black/10 space-y-2">
+                <div className="text-xs font-bold text-gray-900">
+                  2. 남들보다는 더 벌었나?
+                </div>
+                <div className="space-y-1.5 text-sm text-gray-700 break-keep">
+                  <div className="flex flex-col gap-0.5">
+                    <span className="text-xs text-gray-500">코스피(KODEX 200)에 투자했을 때보다</span>
+                    {kodexVs ? (
+                      <span className="font-bold tabular-nums text-gray-900">
+                        <span className={kodexVs.positive ? 'text-brand-dark' : 'text-gray-800'}>
+                          {kodexVs.main}
+                        </span>{' '}
+                        <span className="text-xs font-semibold text-gray-500">({kodexVs.sub})</span>
+                      </span>
+                    ) : (
+                      <span className="text-xs text-gray-400">비교 데이터 없음</span>
+                    )}
+                  </div>
+                  <div className="flex flex-col gap-0.5 pt-1 border-t border-black/5">
+                    <span className="text-xs text-gray-500">글로벌 지수(ACWI)에 투자했을 때보다</span>
+                    {acwiVs ? (
+                      <span className="font-bold tabular-nums text-gray-900">
+                        <span className={acwiVs.positive ? 'text-brand-dark' : 'text-gray-800'}>
+                          {acwiVs.main}
+                        </span>{' '}
+                        <span className="text-xs font-semibold text-gray-500">({acwiVs.sub})</span>
+                      </span>
+                    ) : (
+                      <span className="text-xs text-gray-400">비교 데이터 없음</span>
+                    )}
+                  </div>
+                </div>
+              </div>
+
+              {/* 3. 중간에 사고팔지 않았을 때는 어땠을까? */}
+              <div className="p-4 bg-[#FAF9F5] border border-black/10 space-y-1.5">
+                <div className="text-xs font-bold text-gray-900">
+                  3. 중간에 사고팔지 않았을 때는 어땠을까?
+                </div>
+                <p className="text-sm sm:text-base font-bold text-gray-900 break-keep leading-snug">
+                  처음부터 끝까지 들고 있었을 때보다{' '}
+                  <span className={holdVs.positive ? 'text-brand-dark' : 'text-gray-900'}>
+                    {holdVs.main}
+                  </span>{' '}
+                  <span className="text-xs font-semibold text-gray-500 tabular-nums">({holdVs.sub})</span>
+                </p>
+                <p className="text-xs text-gray-600 tabular-nums break-keep">
+                  {selectedEtfInfo.ticker} 계속 들고 있었을 때: {formatManwon(holdProfitKrw, true)} ({buyAndHoldReturnPct >= 0 ? '+' : ''}{buyAndHoldReturnPct.toFixed(1)}%)
+                </p>
+              </div>
+
+              {/* 4. 언제 흔들렸나? + 행동재무학 복기 한 줄 진단 */}
+              <div className="p-4 bg-[#FAF9F5] border border-black/10 space-y-2">
+                <div className="text-xs font-bold text-gray-900">
+                  4. 언제 흔들렸나? (행동재무학 복기)
+                </div>
+                <div className="space-y-1.5">
+                  {behaviorInsights.map((item) => (
+                    <div key={item.bias} className="space-y-0.5">
+                      <div className="text-xs font-black text-brand-dark break-keep">
+                        {item.bias}
+                      </div>
+                      <p className="text-xs text-gray-700 leading-relaxed break-keep">
+                        {item.detail}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </section>
+        );
+      })()}
 
       {/* 하단 고정 글라스 플로팅 컨트롤 바 (스크롤 위치 무관 즉시 정지/매매) */}
       <div className="fixed bottom-0 inset-x-0 z-40 border-t border-white/80 bg-white/65 backdrop-blur-xl backdrop-saturate-150 shadow-[0_-6px_24px_rgba(0,0,0,0.08)]">
