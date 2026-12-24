@@ -10,7 +10,6 @@ import {
 } from 'lucide-react';
 
 import dynamic from 'next/dynamic';
-import Image from 'next/image';
 import { unstable_cache } from 'next/cache';
 import { supabase as publicSupabase } from '@/lib/supabase';
 import { getSessionUser } from '@/app/actions/auth';
@@ -20,6 +19,8 @@ import PremiumPaywall from '@/components/PremiumPaywall';
 import MemberPaywall from '@/components/MemberPaywall';
 import BackToListButton from '@/components/BackToListButton';
 import TickerFaqAccordion from '@/components/TickerFaqAccordion';
+import MasterSignalGrid, { type SignalCardItem } from '@/components/MasterSignalGrid';
+import { getMasterProfile, isMasterClickable } from '@/data/masterProfiles';
 import type { Metadata } from 'next';
 
 // 차트 컴포넌트 Dynamic Import (초기 렌더링 최적화)
@@ -526,6 +527,7 @@ export default async function StockDetailPage({ params }: PageProps) {
                     </h2>
                     <p className="text-sm font-semibold text-gray-500 mt-1 leading-relaxed text-pretty break-keep">
                       전설적인 투자 대가들의 투자원칙과 AI 모델의 투자전략을 적용한 이 종목에 대한 투자 의견 및 세부 판단입니다.<br />
+                      투자 대가 카드를 클릭하면 생애와 이 종목에 적용된 투자철학을 확인할 수 있습니다. (프리미엄 회원 전용)<br />
                       <strong className="text-red-600 font-extrabold">※ 참고용으로만 활용하십시오. 제시되는 투자 의견은 수익률을 보장하는 것이 아닙니다.</strong>
                     </p>
                   </div>
@@ -561,75 +563,23 @@ export default async function StockDetailPage({ params }: PageProps) {
                     </div>
                   </div>
 
-                  {/* 하단: 카드 그리드 (유료 회원은 전체, 무료 회원은 상위 3명 맛보기) */}
-                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                    {signals.map((sig, idx) => {
-                      // 시그널별 뱃지 스타일 정의
-                      let badgeBg = 'bg-gray-100 text-gray-800 border-gray-300';
-                      let badgeText = '중립';
-                      if (sig.signal === 'Bullish') {
-                        badgeBg = 'bg-green-100 text-green-800 border-green-300';
-                        badgeText = '매수';
-                      } else if (sig.signal === 'Bearish') {
-                        badgeBg = 'bg-red-100 text-red-800 border-red-300';
-                        badgeText = '매도';
-                      }
-
-                      return (
-                        <div key={idx} className="cv-card p-5 bg-white border border-black/10 rounded-none shadow-xs flex flex-col justify-between hover:border-brand/40 hover:shadow-md transition-all relative overflow-hidden group">
-                          {/* 탑 헤더 영역 */}
-                          <div>
-                            <div className="flex items-start justify-between mb-4 gap-3">
-                              {/* 좌측: 대가 이름 및 매수/매도 뱃지 */}
-                              <div className="flex flex-col justify-center gap-1.5 min-w-0">
-                                <span className="text-base font-extrabold text-gray-900 tracking-tight">
-                                  {getKoreanName(sig.analyst_name)}
-                                </span>
-                                <div className="flex items-center">
-                                  <span className={`px-2.5 py-0.5 text-xs font-black border uppercase tracking-wider rounded-none ${badgeBg}`}>
-                                    {badgeText}
-                                  </span>
-                                </div>
-                              </div>
-
-                              {/* 우측: 3D 픽사 아바타 (좌측 텍스트를 응시하는 시선 구도) */}
-                              <div className="shrink-0 relative group-hover:scale-105 transition-transform duration-300">
-                                <Image
-                                  src={getMasterAvatar(sig.analyst_name)}
-                                  alt={getKoreanName(sig.analyst_name)}
-                                  width={44}
-                                  height={44}
-                                  className="w-11 h-11 rounded-full object-cover border-2 border-[#EA580C]/80 shadow-sm bg-gray-900"
-                                  loading="lazy"
-                                />
-                              </div>
-                            </div>
-                            
-                            {/* 신뢰도 게이지 바 */}
-                            <div className="mb-4">
-                              <div className="flex justify-between items-center text-xs font-bold text-gray-500 mb-1 tabular-nums">
-                                <span>AI 분석 신뢰도</span>
-                                <span>{sig.confidence}%</span>
-                              </div>
-                              <div className="w-full bg-gray-200 h-1.5 rounded-none overflow-hidden">
-                                <div 
-                                  className={`h-full transition-all duration-500 ${
-                                    sig.signal === 'Bullish' ? 'bg-green-600' : sig.signal === 'Bearish' ? 'bg-red-600' : 'bg-amber-500'
-                                  }`} 
-                                  style={{ width: `${sig.confidence}%` }}
-                                />
-                              </div>
-                            </div>
-
-                            {/* 분석 세부 내용 */}
-                            <p className="text-gray-700 text-sm font-semibold leading-relaxed font-sans whitespace-pre-line italic text-pretty break-keep">
-                              &ldquo;{sig.reasoning}&rdquo;
-                            </p>
-                          </div>
-                        </div>
-                      );
-                    })}
-                  </div>
+                  {/* 하단: 카드 그리드 (유료 회원은 전체, 무료 회원은 상위 3명 맛보기 / 대가 19인 팝업은 프리미엄 전용) */}
+                  <MasterSignalGrid
+                    items={signals.map((sig): SignalCardItem => ({
+                      analystName: sig.analyst_name,
+                      displayName: getKoreanName(sig.analyst_name),
+                      avatarUrl: getMasterAvatar(sig.analyst_name),
+                      signal: sig.signal,
+                      confidence: sig.confidence,
+                      reasoning: sig.reasoning,
+                      canOpenProfile: isMasterClickable(sig.analyst_name),
+                      profile: isPremium ? getMasterProfile(sig.analyst_name) : null,
+                    }))}
+                    isPremium={isPremium}
+                    ticker={actualTicker}
+                    stockName={stock?.name_ko || stock?.name || actualTicker}
+                    returnUrl={`/stock/${ticker}`}
+                  />
 
                   {/* 무료 회원에게만 노출: 나머지 투자 대가 및 AI 세부 판단 유료 잠금 (B안) */}
                   {!isPremium && totalSignalCount > signals.length && (
