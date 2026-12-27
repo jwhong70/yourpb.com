@@ -174,10 +174,10 @@ function EtfTableContent({
         <div className="ui-table-wrap">
           <table className="w-full text-left border-collapse text-xs font-sans table-fixed">
             <thead>
-              <tr className="bg-dark-surface text-white font-bold text-xs uppercase tracking-wider select-none">
+              <tr className="bg-[#F4F2EE] text-gray-800 border-b border-black/15 font-bold text-xs uppercase tracking-wider select-none">
                 <th
                   onClick={() => handleSort('name')}
-                  className="py-2.5 px-3 sm:px-6 cursor-pointer hover:bg-dark-surface-hover transition-colors"
+                  className="py-2.5 px-3 sm:px-6 cursor-pointer hover:bg-black/5 transition-colors"
                 >
                   <div className="flex flex-col items-start leading-tight">
                     <span>종목명</span>
@@ -186,7 +186,7 @@ function EtfTableContent({
                 </th>
                 <th
                   onClick={() => handleSort(`yield_${selectedPeriod}` as keyof EtfWithPrice)}
-                  className="py-2.5 px-1 sm:px-6 text-right cursor-pointer hover:bg-dark-surface-hover transition-colors w-13.5 sm:w-28"
+                  className="py-2.5 px-1 sm:px-6 text-right cursor-pointer hover:bg-black/5 transition-colors w-13.5 sm:w-28"
                 >
                   <div className="flex flex-col items-end leading-tight">
                     <span className="whitespace-nowrap">수익률</span>
@@ -404,11 +404,11 @@ export default function EtfSearchClient({
 
   // 정렬 아이콘 렌더링 (헤더 2단 구조)
   const renderSortIcon = useCallback((column: keyof EtfWithPrice) => {
-    if (sortColumn !== column) return <span className="text-white/40 text-[10px] select-none">↕</span>;
+    if (sortColumn !== column) return <span className="text-gray-400 text-xs select-none">↕</span>;
     return sortDirection === 'asc' ? (
-      <span className="text-white text-[10px] select-none">▲</span>
+      <span className="text-brand-dark text-xs select-none">▲</span>
     ) : (
-      <span className="text-white text-[10px] select-none">▼</span>
+      <span className="text-brand-dark text-xs select-none">▼</span>
     );
   }, [sortColumn, sortDirection]);
 

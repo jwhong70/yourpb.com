@@ -342,11 +342,11 @@ export default function Filter({
 
   // 정렬 화살표 아이콘 렌더링 (헤더 2단 구조 및 화이트 톤)
   const renderSortIcon = (column: keyof StockWithPrice) => {
-    if (sortColumn !== column) return <span className="text-white/40 text-[10px] select-none">↕</span>;
+    if (sortColumn !== column) return <span className="text-gray-400 text-xs select-none">↕</span>;
     return sortDirection === 'asc' ? (
-      <span className="text-white text-[10px] select-none">▲</span>
+      <span className="text-brand-dark text-xs select-none">▲</span>
     ) : (
-      <span className="text-white text-[10px] select-none">▼</span>
+      <span className="text-brand-dark text-xs select-none">▼</span>
     );
   };
 
