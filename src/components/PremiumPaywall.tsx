@@ -48,7 +48,7 @@ export default function PremiumPaywall({ isLoggedIn = false, returnUrl = '/' }: 
             className="absolute inset-0 rounded-full border-2 border-dashed border-[#EA580C]/30 scale-110 pointer-events-none animate-slow-spin"
           />
         </div>
-        <div className="absolute top-0 right-1/3 text-sky-primary animate-bounce">
+        <div className="absolute top-0 right-1/3 text-sky-primary opacity-90">
           <Sparkles className="w-5 h-5" />
         </div>
       </div>

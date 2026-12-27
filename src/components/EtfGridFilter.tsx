@@ -242,7 +242,7 @@ export default function Filter({
               }}
               className={`w-28 py-1.5 text-xs font-bold rounded-none transition-all cursor-pointer ${
                 interestFilter === 'all'
-                  ? 'bg-dark-surface text-white shadow-xs'
+                  ? 'bg-brand text-white shadow-xs'
                   : 'text-gray-500 hover:text-gray-950'
               }`}
             >
@@ -258,7 +258,7 @@ export default function Filter({
               }}
               className={`w-28 py-1.5 text-xs font-bold rounded-none transition-all cursor-pointer ${
                 interestFilter === 'y'
-                  ? 'bg-dark-surface text-white shadow-xs'
+                  ? 'bg-brand text-white shadow-xs'
                   : 'text-gray-500 hover:text-gray-950'
               }`}
             >
@@ -268,15 +268,15 @@ export default function Filter({
         </div>
 
         {/* 1단계: 레버리지 토글 */}
-        <div className="flex flex-col sm:flex-row sm:items-center gap-3 border-t border-dark-surface pt-4">
-          <span className="text-xs text-[#000000] font-bold uppercase tracking-wider w-20">레버리지</span>
+        <div className="flex flex-col sm:flex-row sm:items-center gap-3 border-t border-black/15 pt-4">
+          <span className="text-xs text-gray-700 font-bold uppercase tracking-wider w-20">레버리지</span>
           <div className="flex gap-2 w-full sm:w-auto">
             <button
               onClick={() => { setLeverageFilter('exclude'); setSelectedCategory('all'); setSelectedReport('all'); setSearchTerm(''); }}
               className={`flex-1 sm:flex-initial sm:w-36 py-1.5 rounded-none text-xs font-bold transition-all cursor-pointer border text-center ${
                 leverageFilter === 'exclude'
-                  ? 'bg-dark-surface text-white border-dark-surface shadow-md'
-                  : 'bg-white text-gray-800 border-black/20 hover:bg-black/5 shadow-sm'
+                  ? 'bg-brand-surface text-brand-dark border-brand/50 shadow-xs'
+                  : 'bg-white text-gray-700 border-black/15 hover:bg-black/5 shadow-xs'
               }`}
             >
               레버리지 제외
@@ -285,8 +285,8 @@ export default function Filter({
               onClick={() => { setLeverageFilter('include'); setSelectedCategory('all'); setSelectedReport('all'); setSearchTerm(''); }}
               className={`flex-1 sm:flex-initial sm:w-36 py-1.5 rounded-none text-xs font-bold transition-all cursor-pointer border text-center ${
                 leverageFilter === 'include'
-                  ? 'bg-dark-surface text-white border-dark-surface shadow-md'
-                  : 'bg-white text-gray-800 border-black/20 hover:bg-black/5 shadow-sm'
+                  ? 'bg-brand-surface text-brand-dark border-brand/50 shadow-xs'
+                  : 'bg-white text-gray-700 border-black/15 hover:bg-black/5 shadow-xs'
               }`}
             >
               레버리지 포함
@@ -295,15 +295,15 @@ export default function Filter({
         </div>
 
         {/* 2단계: 대분류 */}
-        <div className="flex flex-col sm:flex-row sm:items-center gap-3 border-t border-dark-surface pt-4">
-          <span className="text-xs text-[#000000] font-bold uppercase tracking-wider w-20">대분류</span>
+        <div className="flex flex-col sm:flex-row sm:items-center gap-3 border-t border-black/15 pt-4">
+          <span className="text-xs text-gray-700 font-bold uppercase tracking-wider w-20">대분류</span>
           <div className="flex flex-wrap gap-2">
             <button
               onClick={() => handleCategoryClick('all')}
               className={`px-4 py-1.5 rounded-none text-xs font-bold transition-all cursor-pointer border ${
                 selectedCategory === 'all'
-                  ? 'bg-dark-surface text-white border-dark-surface shadow-md'
-                  : 'bg-white text-gray-800 border-black/20 hover:bg-black/5 shadow-sm'
+                  ? 'bg-brand-surface text-brand-dark border-brand/50 shadow-xs'
+                  : 'bg-white text-gray-700 border-black/15 hover:bg-black/5 shadow-xs'
               }`}
             >
               전체
@@ -314,8 +314,8 @@ export default function Filter({
                 onClick={() => handleCategoryClick(category)}
                 className={`px-4 py-1.5 rounded-none text-xs font-bold transition-all cursor-pointer border ${
                   selectedCategory === category
-                    ? 'bg-dark-surface text-white border-dark-surface shadow-md'
-                    : 'bg-white text-gray-800 border-black/20 hover:bg-black/5 shadow-sm'
+                    ? 'bg-brand-surface text-brand-dark border-brand/50 shadow-xs'
+                    : 'bg-white text-gray-700 border-black/15 hover:bg-black/5 shadow-xs'
                 }`}
               >
                 {category}
@@ -325,8 +325,8 @@ export default function Filter({
         </div>
 
         {/* 3단계: 중분류 */}
-        <div className="flex flex-col sm:flex-row sm:items-center gap-3 border-t border-dark-surface pt-4">
-          <span className="text-xs text-[#000000] font-bold uppercase tracking-wider w-20">중분류</span>
+        <div className="flex flex-col sm:flex-row sm:items-center gap-3 border-t border-black/15 pt-4">
+          <span className="text-xs text-gray-700 font-bold uppercase tracking-wider w-20">중분류</span>
           <div className="relative w-full sm:max-w-xs">
             <select
               value={selectedReport}
@@ -454,7 +454,7 @@ export default function Filter({
               {/* 모바일 위치 인디케이터 (화면 너비 560px 이하) */}
               {filteredEtfs.length > 2 && (
                 <div className="flex min-[561px]:hidden justify-center items-center gap-2 pt-4">
-                  <div className="px-3.5 py-1 bg-dark-surface text-[#EA580C] text-xs font-mono font-bold tabular-nums rounded-full border border-[#EA580C]/40 shadow-sm select-none">
+                  <div className="px-3.5 py-1 bg-brand-surface text-brand-dark text-xs font-mono font-bold tabular-nums rounded-full border border-brand/40 shadow-xs select-none">
                     {Math.min(Math.floor(activeIndex / 2) + 1, Math.ceil(filteredEtfs.length / 2))} / {Math.ceil(filteredEtfs.length / 2)}
                   </div>
                 </div>

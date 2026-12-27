@@ -33,7 +33,7 @@ export default async function SubscribeSuccessPage({ searchParams }: SuccessPage
           <div className="max-w-md mx-auto px-4 text-center">
             <div className="bg-box-bg border border-red-500/20 p-8 shadow-xl space-y-6">
               <div className="flex justify-center">
-                <AlertTriangle className="w-16 h-16 text-red-500 animate-bounce" />
+                <AlertTriangle className="w-16 h-16 text-red-500" />
               </div>
               <h1 className="text-xl sm:text-2xl font-extrabold tracking-tight select-none">유효하지 않은 결제 정보</h1>
               <p className="text-sm text-gray-500 leading-relaxed">

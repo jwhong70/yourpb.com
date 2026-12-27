@@ -21,15 +21,15 @@ import type { Metadata } from 'next';
 // 차트 컴포넌트 Dynamic Import (모바일 초기 렌더링 최적화)
 const EtfAllocationCharts = dynamic(() => import('@/components/EtfAllocationCharts'), {
   ssr: true,
-  loading: () => <div className="h-64 bg-box-bg border border-black animate-pulse" />
+  loading: () => <div className="h-64 bg-box-bg border border-black/15 animate-pulse" />
 });
 const AssetCandleChart = dynamic(() => import('@/components/AssetCandleChart'), {
   ssr: true,
-  loading: () => <div className="h-64 bg-box-bg border border-black animate-pulse" />
+  loading: () => <div className="h-64 bg-box-bg border border-black/15 animate-pulse" />
 });
 const PerformanceChart = dynamic(() => import('@/components/PerformanceChart'), {
   ssr: true,
-  loading: () => <div className="h-64 bg-box-bg border border-black animate-pulse" />
+  loading: () => <div className="h-64 bg-box-bg border border-black/15 animate-pulse" />
 });
 
 interface PageProps {

@@ -22,20 +22,20 @@ export default function EtfDetailLoading() {
 
           {/* 2단 그리드 스켈레톤 (기초정보, 개요) */}
           <div className="grid grid-cols-1 min-[480px]:grid-cols-2 gap-8">
-            <div className="h-72 bg-box-bg border border-black p-5 animate-pulse" />
-            <div className="h-72 bg-box-bg border border-black p-5 animate-pulse" />
+            <div className="h-72 bg-box-bg border border-black/15 p-5 animate-pulse" />
+            <div className="h-72 bg-box-bg border border-black/15 p-5 animate-pulse" />
           </div>
 
           {/* 3D 자산배분 & 상위 10종목 스켈레톤 */}
           <div className="grid grid-cols-1 min-[480px]:grid-cols-2 gap-8">
-            <div className="h-80 bg-box-bg border border-black p-5 animate-pulse" />
-            <div className="h-80 bg-box-bg border border-black p-5 animate-pulse" />
+            <div className="h-80 bg-box-bg border border-black/15 p-5 animate-pulse" />
+            <div className="h-80 bg-box-bg border border-black/15 p-5 animate-pulse" />
           </div>
 
           {/* 차트 2단 스켈레톤 */}
           <div className="grid grid-cols-1 min-[480px]:grid-cols-2 gap-8">
-            <div className="h-64 bg-box-bg border border-black animate-pulse" />
-            <div className="h-64 bg-box-bg border border-black animate-pulse" />
+            <div className="h-64 bg-box-bg border border-black/15 animate-pulse" />
+            <div className="h-64 bg-box-bg border border-black/15 animate-pulse" />
           </div>
         </div>
       </main>

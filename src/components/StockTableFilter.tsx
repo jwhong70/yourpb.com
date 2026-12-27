@@ -384,7 +384,7 @@ export default function Filter({
               }}
               className={`w-28 py-1.5 text-xs font-bold rounded-none transition-all cursor-pointer ${
                 interestFilter === 'all'
-                  ? 'bg-dark-surface text-white shadow-xs'
+                  ? 'bg-brand text-white shadow-xs'
                   : 'text-gray-500 hover:text-gray-950'
               }`}
             >
@@ -399,7 +399,7 @@ export default function Filter({
               }}
               className={`w-28 py-1.5 text-xs font-bold rounded-none transition-all cursor-pointer ${
                 interestFilter === 'y'
-                  ? 'bg-dark-surface text-white shadow-xs'
+                  ? 'bg-brand text-white shadow-xs'
                   : 'text-gray-500 hover:text-gray-950'
               }`}
             >
@@ -409,16 +409,16 @@ export default function Filter({
         </div>
 
         {/* 1단계: 대분류 */}
-        <div className="flex flex-col sm:flex-row sm:items-center gap-3 border-t border-dark-surface pt-4">
-          <span className="text-xs text-[#000000] font-bold uppercase tracking-wider w-20">대분류</span>
+        <div className="flex flex-col sm:flex-row sm:items-center gap-3 border-t border-black/15 pt-4">
+          <span className="text-xs text-gray-700 font-bold uppercase tracking-wider w-20">대분류</span>
           <div className="flex flex-wrap gap-2">
             <button
               type="button"
               onClick={() => handleSectorClick('all')}
               className={`px-4 py-1.5 rounded-none text-xs font-bold transition-all cursor-pointer border ${
                 selectedSector === 'all'
-                  ? 'bg-dark-surface text-white border-dark-surface shadow-md'
-                  : 'bg-white text-gray-800 border-black/20 hover:bg-black/5 shadow-sm'
+                  ? 'bg-brand-surface text-brand-dark border-brand/50 shadow-xs'
+                  : 'bg-white text-gray-700 border-black/15 hover:bg-black/5 shadow-xs'
               }`}
             >
               전체
@@ -430,8 +430,8 @@ export default function Filter({
                 onClick={() => handleSectorClick(sector)}
                 className={`px-4 py-1.5 rounded-none text-xs font-bold transition-all cursor-pointer border ${
                   selectedSector === sector
-                    ? 'bg-dark-surface text-white border-dark-surface shadow-md'
-                    : 'bg-white text-gray-800 border-black/20 hover:bg-black/5 shadow-sm'
+                    ? 'bg-brand-surface text-brand-dark border-brand/50 shadow-xs'
+                    : 'bg-white text-gray-700 border-black/15 hover:bg-black/5 shadow-xs'
                 }`}
               >
                 {sector}
@@ -441,8 +441,8 @@ export default function Filter({
         </div>
 
         {/* 2단계: 중분류 */}
-        <div className="flex flex-col sm:flex-row sm:items-center gap-3 border-t border-dark-surface pt-4">
-          <label htmlFor="industry-select" className="text-xs text-[#000000] font-bold uppercase tracking-wider w-20">
+        <div className="flex flex-col sm:flex-row sm:items-center gap-3 border-t border-black/15 pt-4">
+          <label htmlFor="industry-select" className="text-xs text-gray-700 font-bold uppercase tracking-wider w-20">
             중분류
           </label>
           <div className="relative w-full sm:max-w-xs">
@@ -538,10 +538,10 @@ export default function Filter({
           <div className="ui-table-wrap">
             <table className="w-full text-left border-collapse text-xs font-sans table-fixed">
               <thead>
-                <tr className="bg-dark-surface text-white font-bold text-xs uppercase tracking-wider select-none">
+                <tr className="bg-[#F4F2EE] text-gray-800 border-b border-black/15 font-bold text-xs uppercase tracking-wider select-none">
                   <th
                     onClick={() => handleSort('name')}
-                    className="py-2.5 px-3 sm:px-6 cursor-pointer hover:bg-dark-surface-hover transition-colors"
+                    className="py-2.5 px-3 sm:px-6 cursor-pointer hover:bg-black/5 transition-colors"
                   >
                     <div className="flex flex-col items-start leading-tight">
                       <span>종목명</span>
@@ -550,7 +550,7 @@ export default function Filter({
                   </th>
                   <th
                     onClick={() => handleSort(`yield_${selectedPeriod}` as keyof StockWithPrice)}
-                    className="py-2.5 px-2 sm:px-6 text-right cursor-pointer hover:bg-dark-surface-hover transition-colors w-20 sm:w-28"
+                    className="py-2.5 px-2 sm:px-6 text-right cursor-pointer hover:bg-black/5 transition-colors w-20 sm:w-28"
                   >
                     <div className="flex flex-col items-end leading-tight">
                       <span className="whitespace-nowrap">수익률</span>

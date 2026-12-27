@@ -26,11 +26,11 @@ import type { Metadata } from 'next';
 // 차트 컴포넌트 Dynamic Import (초기 렌더링 최적화)
 const AssetCandleChart = dynamic(() => import('@/components/AssetCandleChart'), {
   ssr: true,
-  loading: () => <div className="h-64 bg-box-bg border border-black animate-pulse" />
+  loading: () => <div className="h-64 bg-box-bg border border-black/15 animate-pulse" />
 });
 const PerformanceChart = dynamic(() => import('@/components/PerformanceChart'), {
   ssr: true,
-  loading: () => <div className="h-64 bg-box-bg border border-black animate-pulse" />
+  loading: () => <div className="h-64 bg-box-bg border border-black/15 animate-pulse" />
 });
 
 const MASTER_NAME_KO: Record<string, string> = {
@@ -594,7 +594,7 @@ export default async function StockDetailPage({ params }: PageProps) {
                       </div>
                       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 blur-md pointer-events-none opacity-40 select-none">
                         {[1, 2, 3].map((item) => (
-                          <div key={item} className="p-5 bg-box-bg border border-black rounded-none shadow-md space-y-4">
+                          <div key={item} className="p-5 bg-box-bg border border-black/15 rounded-none shadow-md space-y-4">
                             <div className="flex items-center justify-between">
                               <div className="space-y-2">
                                 <div className="h-4 w-28 bg-gray-300" />

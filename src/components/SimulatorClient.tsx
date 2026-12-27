@@ -255,7 +255,7 @@ function MacroMiniChartSvg({ values, unit }: { values: { date: string; value: nu
         <path d={lineD} fill="none" stroke="#EA580C" strokeWidth="2.2" strokeLinejoin="round" strokeLinecap="round" />
         <circle cx={last.x} cy={last.y} r="4" fill="#EA580C" stroke="#FFFFFF" strokeWidth="1.5" />
       </svg>
-      <div className="flex items-center justify-between text-[11px] text-gray-600 tabular-nums px-1">
+      <div className="flex items-center justify-between text-xs text-gray-600 tabular-nums px-1">
         <span>최저 {minV.toFixed(minV >= 100 ? 0 : 2)}{unit}</span>
         <span className="font-black text-brand-dark">현재 {lastVal.toFixed(lastVal >= 100 ? 0 : 2)}{unit}</span>
         <span>최고 {maxV.toFixed(maxV >= 100 ? 0 : 2)}{unit}</span>
@@ -953,7 +953,7 @@ export default function SimulatorClient({ initialTicker = '' }: { initialTicker?
               <span>{isLoadingUniverse ? '불러오는 중...' : `전체 종목 (${allCategories ? activeAllEtfs.length : '230'})`}</span>
             </button>
           </div>
-          <p className="text-[10px] text-gray-500 sm:text-right break-keep">
+          <p className="text-xs text-gray-500 sm:text-right break-keep">
             대표 36종: 주간 리포트 핵심 · 전체 종목: 순수 1배수 전 종목
           </p>
         </div>
@@ -963,7 +963,7 @@ export default function SimulatorClient({ initialTicker = '' }: { initialTicker?
       <section className="ui-card p-2.5 sm:p-3 min-w-0">
         <div className="grid grid-cols-3 gap-2">
           <div className="min-w-0">
-            <label htmlFor="sim-cat" className="block text-[10px] font-bold text-gray-500 mb-1">
+            <label htmlFor="sim-cat" className="block text-xs font-bold text-gray-500 mb-1">
               대분류 (자산군)
             </label>
             <select
@@ -988,7 +988,7 @@ export default function SimulatorClient({ initialTicker = '' }: { initialTicker?
           </div>
 
           <div className="min-w-0">
-            <label htmlFor="sim-ticker" className="block text-[10px] font-bold text-gray-500 mb-1">
+            <label htmlFor="sim-ticker" className="block text-xs font-bold text-gray-500 mb-1">
               중분류 (ETF)
             </label>
             <select
@@ -1006,7 +1006,7 @@ export default function SimulatorClient({ initialTicker = '' }: { initialTicker?
           </div>
 
           <div className="min-w-0">
-            <label htmlFor="sim-year" className="block text-[10px] font-bold text-gray-500 mb-1">
+            <label htmlFor="sim-year" className="block text-xs font-bold text-gray-500 mb-1">
               소분류 (시작)
             </label>
             <select
@@ -1031,7 +1031,7 @@ export default function SimulatorClient({ initialTicker = '' }: { initialTicker?
           <button
             type="button"
             onClick={handleExitFocusMode}
-            className="inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-[11px] font-bold text-gray-800 bg-white/75 backdrop-blur-lg backdrop-saturate-150 border border-white/90 shadow-[0_4px_16px_rgba(0,0,0,0.10)] hover:border-brand cursor-pointer transition-colors"
+            className="inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-xs font-bold text-gray-800 bg-white/75 backdrop-blur-lg backdrop-saturate-150 border border-white/90 shadow-[0_4px_16px_rgba(0,0,0,0.10)] hover:border-brand cursor-pointer transition-colors"
           >
             <ChevronDown className="h-3.5 w-3.5 text-brand" />
             <span>메뉴 · 종목변경</span>
@@ -1043,14 +1043,14 @@ export default function SimulatorClient({ initialTicker = '' }: { initialTicker?
       <section ref={macroSectionRef} className="ui-card px-3 py-2 min-w-0 scroll-mt-3">
         <div className="flex items-start justify-between gap-2 mb-1.5">
           <div className="min-w-0">
-            <span className="block text-[11px] font-bold text-gray-700 leading-tight">
+            <span className="block text-xs font-bold text-gray-700 leading-tight">
               당시 매크로 신호
             </span>
-            <span className="block text-[10px] font-normal text-gray-400 leading-tight mt-0.5 break-keep">
+            <span className="block text-xs font-normal text-gray-400 leading-tight mt-0.5 break-keep">
               (터치: 추세 차트 · 주황: 경계 구간)
             </span>
           </div>
-          <span className="text-[11px] font-bold text-brand-dark bg-brand-surface border border-brand/30 px-2 py-0.5 rounded-full tabular-nums whitespace-nowrap shrink-0">
+          <span className="text-xs font-bold text-brand-dark bg-brand-surface border border-brand/30 px-2 py-0.5 rounded-full tabular-nums whitespace-nowrap shrink-0">
             {currentBar?.date || '-'}
           </span>
         </div>
@@ -1069,11 +1069,11 @@ export default function SimulatorClient({ initialTicker = '' }: { initialTicker?
                     : 'bg-[#FAF9F5] border-black/10 hover:border-brand/60'
                 }`}
               >
-                <span className="text-[10px] font-medium text-gray-500 whitespace-nowrap truncate">
+                <span className="text-xs font-medium text-gray-500 whitespace-nowrap truncate">
                   {meta.shortLabel}
                 </span>
                 <span
-                  className={`text-[11px] font-black tabular-nums whitespace-nowrap ${
+                  className={`text-xs font-black tabular-nums whitespace-nowrap ${
                     isWarn ? 'text-brand-dark' : 'text-gray-900'
                   }`}
                 >
@@ -1098,7 +1098,7 @@ export default function SimulatorClient({ initialTicker = '' }: { initialTicker?
             <button
               type="button"
               onClick={() => setShowAllNews((v) => !v)}
-              className="text-[11px] font-bold text-brand-dark hover:underline cursor-pointer whitespace-nowrap"
+              className="text-xs font-bold text-brand-dark hover:underline cursor-pointer whitespace-nowrap"
             >
               {showAllNews ? '이전 뉴스 접기' : `이전 뉴스 (${pastEvents.length}건)`}
             </button>
@@ -1124,11 +1124,11 @@ export default function SimulatorClient({ initialTicker = '' }: { initialTicker?
                 <span className="text-brand-dark mr-1">[{latestEvent.tag}]</span>
                 {latestEvent.title}
               </div>
-              <span className="text-[10px] text-gray-500 tabular-nums whitespace-nowrap shrink-0 mt-0.5">
+              <span className="text-xs text-gray-500 tabular-nums whitespace-nowrap shrink-0 mt-0.5">
                 {latestEvent.barDate}
               </span>
             </div>
-            <p className="mt-0.5 text-[11px] text-gray-600 leading-snug break-keep">
+            <p className="mt-0.5 text-xs text-gray-600 leading-snug break-keep">
               {latestEvent.summary}
             </p>
           </div>
@@ -1137,12 +1137,12 @@ export default function SimulatorClient({ initialTicker = '' }: { initialTicker?
         {showAllNews && pastEvents.length > 0 && (
           <div className="space-y-1.5 max-h-40 overflow-y-auto pt-1 border-t border-black/10">
             {pastEvents.map((ev) => (
-              <div key={ev.date} className="text-[11px] flex items-start justify-between gap-2">
+              <div key={ev.date} className="text-xs flex items-start justify-between gap-2">
                 <span className="text-gray-700 break-keep min-w-0">
                   <strong className="text-brand-dark mr-1">[{ev.tag}]</strong>
                   {ev.title}
                 </span>
-                <span className="text-[10px] text-gray-400 tabular-nums whitespace-nowrap shrink-0">
+                <span className="text-xs text-gray-400 tabular-nums whitespace-nowrap shrink-0">
                   {ev.barDate}
                 </span>
               </div>
@@ -1158,7 +1158,7 @@ export default function SimulatorClient({ initialTicker = '' }: { initialTicker?
             <h2 className="text-sm sm:text-base font-bold text-gray-900 truncate">
               {`${selectedEtfInfo.ticker} · ${selectedEtfInfo.name}`}
             </h2>
-            <div className="mt-1 flex flex-wrap items-center gap-1 text-[11px]">
+            <div className="mt-1 flex flex-wrap items-center gap-1 text-xs">
               <span
                 className={`px-1.5 py-0.5 font-bold border whitespace-nowrap ${
                   currentBar?.signal === 'golden'
@@ -1180,7 +1180,7 @@ export default function SimulatorClient({ initialTicker = '' }: { initialTicker?
             <div className="text-base sm:text-lg font-black text-gray-900 tabular-nums leading-tight">
               {currentBar ? `$${currentBar.close.toFixed(2)}` : '-'}
             </div>
-            <div className="text-[10px] font-medium text-gray-500 whitespace-nowrap">
+            <div className="text-xs font-medium text-gray-500 whitespace-nowrap">
               5W(주황) · 20W(점선)
             </div>
           </div>
@@ -1209,7 +1209,7 @@ export default function SimulatorClient({ initialTicker = '' }: { initialTicker?
               style={{ width: `${progressPct}%` }}
             />
           </div>
-          <div className="flex flex-wrap items-center justify-between gap-2 text-[11px]">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
             <span className="text-gray-500 tabular-nums whitespace-nowrap">
               {Math.max(0, currentIdx - startIdx + 1)}/{Math.max(1, bars.length - startIdx)}주 ({progressPct}%)
             </span>
@@ -1219,7 +1219,7 @@ export default function SimulatorClient({ initialTicker = '' }: { initialTicker?
                   key={sp.ms}
                   type="button"
                   onClick={() => setSpeedMs(sp.ms)}
-                  className={`min-h-[28px] px-2 py-0.5 text-[11px] font-bold border whitespace-nowrap cursor-pointer transition-colors ${
+                  className={`min-h-[28px] px-2 py-0.5 text-xs font-bold border whitespace-nowrap cursor-pointer transition-colors ${
                     speedMs === sp.ms
                       ? 'bg-brand-surface border-brand text-brand-dark'
                       : 'bg-[#FAF9F5] border-black/10 text-gray-700 hover:border-brand/60'
@@ -1230,7 +1230,7 @@ export default function SimulatorClient({ initialTicker = '' }: { initialTicker?
               ))}
               <label
                 title="체크 시 월별 핵심 뉴스가 나오는 주에 자동으로 일시정지됩니다."
-                className="inline-flex items-center gap-1 text-[11px] font-semibold text-gray-700 ml-1 cursor-pointer whitespace-nowrap"
+                className="inline-flex items-center gap-1 text-xs font-semibold text-gray-700 ml-1 cursor-pointer whitespace-nowrap"
               >
                 <input
                   type="checkbox"
@@ -1243,7 +1243,7 @@ export default function SimulatorClient({ initialTicker = '' }: { initialTicker?
               <button
                 type="button"
                 onClick={() => resetSimulation(bars, startYear)}
-                className="min-h-[28px] inline-flex items-center gap-1 px-2 py-0.5 text-[11px] font-bold border border-black/15 bg-white text-gray-700 hover:border-brand cursor-pointer whitespace-nowrap"
+                className="min-h-[28px] inline-flex items-center gap-1 px-2 py-0.5 text-xs font-bold border border-black/15 bg-white text-gray-700 hover:border-brand cursor-pointer whitespace-nowrap"
               >
                 <RotateCcw className="h-3 w-3" />
                 초기화
@@ -1259,13 +1259,13 @@ export default function SimulatorClient({ initialTicker = '' }: { initialTicker?
           <h2 className="text-sm sm:text-base font-bold text-gray-900">모의 계좌</h2>
           <div className="flex items-center gap-1.5">
             {avgBuyPrice !== null && currentBar && (
-              <span className="text-[11px] font-bold text-brand-dark tabular-nums whitespace-nowrap">
+              <span className="text-xs font-bold text-brand-dark tabular-nums whitespace-nowrap">
                 평단 ${avgBuyPrice.toFixed(2)} ({((currentBar.close / avgBuyPrice - 1) * 100 >= 0 ? '+' : '')}
                 {((currentBar.close / avgBuyPrice - 1) * 100).toFixed(1)}%)
               </span>
             )}
             <span
-              className={`text-[11px] font-bold px-2 py-0.5 rounded-full whitespace-nowrap ${
+              className={`text-xs font-bold px-2 py-0.5 rounded-full whitespace-nowrap ${
                 shares > 0
                   ? 'bg-brand-surface text-brand-dark border border-brand/30'
                   : 'bg-gray-100 text-gray-600'
@@ -1278,13 +1278,13 @@ export default function SimulatorClient({ initialTicker = '' }: { initialTicker?
 
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs sm:text-sm">
           <div className="p-2 bg-[#FAF9F5] border border-black/10 min-w-0">
-            <div className="text-[10px] text-gray-500">총 평가금액</div>
+            <div className="text-xs text-gray-500">총 평가금액</div>
             <div className="mt-0.5 font-black text-gray-900 tabular-nums truncate">
               {formatKrw(totalEquityKrw)}
             </div>
           </div>
           <div className="p-2 bg-[#FAF9F5] border border-black/10 min-w-0">
-            <div className="text-[10px] text-gray-500">누적 수익률</div>
+            <div className="text-xs text-gray-500">누적 수익률</div>
             <div
               className={`mt-0.5 font-black tabular-nums ${
                 totalReturnPct >= 0 ? 'text-brand' : 'text-gray-900'
@@ -1295,14 +1295,14 @@ export default function SimulatorClient({ initialTicker = '' }: { initialTicker?
             </div>
           </div>
           <div className="p-2 bg-[#FAF9F5] border border-black/10 min-w-0">
-            <div className="text-[10px] text-gray-500">단순보유 수익률</div>
+            <div className="text-xs text-gray-500">단순보유 수익률</div>
             <div className="mt-0.5 font-bold text-gray-700 tabular-nums">
               {buyAndHoldReturnPct >= 0 ? '+' : ''}
               {buyAndHoldReturnPct.toFixed(1)}%
             </div>
           </div>
           <div className="p-2 bg-[#FAF9F5] border border-black/10 min-w-0">
-            <div className="text-[10px] text-gray-500">최대 낙폭 (MDD)</div>
+            <div className="text-xs text-gray-500">최대 낙폭 (MDD)</div>
             <div className="mt-0.5 font-bold text-gray-900 tabular-nums">
               {maxDrawdownPct.toFixed(1)}%
             </div>
@@ -1334,7 +1334,7 @@ export default function SimulatorClient({ initialTicker = '' }: { initialTicker?
 
         {trades.length > 0 && (
           <div className="pt-2 border-t border-black/10 space-y-1 max-h-32 overflow-y-auto">
-            <div className="text-[11px] font-bold text-gray-500">
+            <div className="text-xs font-bold text-gray-500">
               매매 기록 ({trades.length}건)
             </div>
             {[...trades].reverse().map((tr, i) => (
@@ -1593,7 +1593,7 @@ export default function SimulatorClient({ initialTicker = '' }: { initialTicker?
                 <h3 className="text-sm sm:text-base font-bold text-gray-900">
                   {activeMacroMeta.fullLabel}
                 </h3>
-                <p className="text-[11px] text-gray-600 mt-0.5 break-keep">
+                <p className="text-xs text-gray-600 mt-0.5 break-keep">
                   최근 {activeMacroSeries.length}주 추세 (스포일러 없이 현재 시점까지만 표시)
                 </p>
               </div>
