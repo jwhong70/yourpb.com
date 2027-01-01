@@ -1,7 +1,6 @@
 'use server';
 
 import { revalidatePath } from 'next/cache';
-import { cookies } from 'next/headers';
 import { createClient } from '@/lib/supabase-server';
 import { createAdminClient } from '@/lib/supabase-admin';
 
@@ -60,11 +59,7 @@ async function upgradeToPremium(plan: '1month' | '6months', paymentKey?: string)
       });
     }
 
-    // 5. 헤더 뱃지 및 로컬 렌더링 즉시 반영을 위한 멤버십 데모 쿠키 동시 갱신
-    const cookieStore = await cookies();
-    cookieStore.set('demo_membership_status', 'premium', { path: '/' });
-
-    // 6. 캐시 강제 재검증 처리
+    // 5. 캐시 강제 재검증 처리
     revalidatePath('/');
     revalidatePath('/subscribe');
     revalidatePath('/mypage');
@@ -197,11 +192,7 @@ export async function cancelSubscription(cancelReason: string = '사용자 요�
       }
     });
 
-    // 4. 데모 쿠키 초기화
-    const cookieStore = await cookies();
-    cookieStore.set('demo_membership_status', '', { expires: new Date(0), path: '/' });
-
-    // 5. 캐시 갱신
+    // 4. 캐시 갱신
     revalidatePath('/');
     revalidatePath('/subscribe');
     revalidatePath('/mypage');

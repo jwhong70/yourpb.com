@@ -39,8 +39,6 @@ export default function Header({ initialUser }: HeaderProps) {
   }, [pathname]);
 
   const handleLogout = async () => {
-    document.cookie = "demo_user=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT";
-    document.cookie = "demo_membership_status=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT";
     await signOut();
   };
 
