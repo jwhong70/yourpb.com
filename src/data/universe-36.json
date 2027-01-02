@@ -38,8 +38,8 @@
       "reportTitle": "3. 혁신 테마 (10종)",
       "items": [
         { "ticker": "XT", "name": "기하급수기술 지수" },
-        { "ticker": "ARKW", "name": "차세대인터넷 혁신" },
-        { "ticker": "BOTZ", "name": "로봇 및 인공지능(AI)" },
+        { "ticker": "BUG", "name": "글로벌 사이버보안" },
+        { "ticker": "HOID", "name": "휴머노이드 로봇" },
         { "ticker": "DRIV", "name": "자율주행 및 전기차" },
         { "ticker": "ICLN", "name": "글로벌 친환경에너지" },
         { "ticker": "IGF", "name": "글로벌 핵심 인프라" },
